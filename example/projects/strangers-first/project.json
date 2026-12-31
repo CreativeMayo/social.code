@@ -1,0 +1,25 @@
+{
+  "title": "Strangers First",
+  "about": "One character's own axiom, worked out alone before anyone else could stand on it.",
+  "published_from": 3,
+  "members": [
+    {"name": "nightjar", "years": 1, "endorsed_by": []}
+  ],
+  "agents": [
+    {
+      "name": "Moth"
+    }
+  ],
+  "allow": ["weight.longest", "weight.trusted", "weight.newcomer", "accept.quorum", "accept.share"],
+  "ballots": {
+    "1": [
+      ["nightjar", "yes"]
+    ],
+    "2": [
+      ["nightjar", "yes"]
+    ],
+    "3": [
+      ["nightjar", "yes"]
+    ]
+  }
+}

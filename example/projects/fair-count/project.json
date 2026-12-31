@@ -1,0 +1,23 @@
+{
+  "title": "Fair Count",
+  "about": "Works out whose yes counts, and for how much.",
+  "published_from": 1,
+  "members": [
+    {"name": "rae", "years": 6, "endorsed_by": []},
+    {"name": "hal", "years": 5, "endorsed_by": ["rae"]},
+    {"name": "wen", "years": 3, "endorsed_by": ["rae"]}
+  ],
+  "agents": [
+    {
+      "name": "Tern"
+    }
+  ],
+  "allow": ["weight.longest", "weight.trusted", "weight.newcomer", "accept.quorum", "accept.share"],
+  "ballots": {
+    "1": [
+      ["rae", "yes"],
+      ["hal", "yes"],
+      ["wen", "yes"]
+    ]
+  }
+}

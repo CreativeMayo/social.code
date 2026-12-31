@@ -1,0 +1,18 @@
+# Revision 3 answers a borrower who was offered a turn they could not read.
+project right-of-reply revision 3
+
+axiom reply "A person affected by a decision deserves a chance to reply, in a language they can use."
+axiom counting from fair-count revision 1
+axiom matching from who-meets revision 1
+axiom wording from plain-words revision 1
+
+rule offer_turn:
+  @layer public
+  when decision.open topic
+  then turn.offer affected topic
+  then notice.translate affected topic
+
+rule passing_is_fine:
+  @layer public
+  when turn.pass topic
+  then decision.continue topic

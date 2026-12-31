@@ -1,0 +1,23 @@
+{
+  "title": "Quick Fix",
+  "about": "A fork of Shared Tools. The owner answers and the work starts.",
+  "published_from": 1,
+  "members": [
+    {"name": "fern", "years": 1, "endorsed_by": []},
+    {"name": "gil", "years": 1, "endorsed_by": ["fern"]},
+    {"name": "kit", "years": 1, "endorsed_by": ["gil"]}
+  ],
+  "agents": [
+    {
+      "name": "Kestrel"
+    }
+  ],
+  "allow": ["weight.longest", "weight.trusted", "weight.newcomer", "accept.quorum", "accept.share", "decision.open", "decision.continue", "turn.offer", "turn.wait", "meeting.invite"],
+  "ballots": {
+    "1": [
+      ["fern", "yes"],
+      ["gil", "yes"],
+      ["kit", "yes"]
+    ]
+  }
+}

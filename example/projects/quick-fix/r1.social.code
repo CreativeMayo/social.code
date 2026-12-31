@@ -1,0 +1,13 @@
+# Quick Fix left Shared Tools. Here the owner answers and the work starts.
+project quick-fix revision 1 from shared-tools revision 1
+
+axiom counting from fair-count revision 1
+axiom reply from right-of-reply revision 2
+axiom matching from who-meets revision 1
+
+means affected owner
+
+rule fix_or_replace:
+  when tool.breaks tool
+  then decision.open tool
+  then turn.wait 2

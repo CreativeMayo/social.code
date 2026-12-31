@@ -1,0 +1,34 @@
+{
+  "title": "Who Meets",
+  "about": "Works out who gets brought together, and when.",
+  "published_from": 1,
+  "members": [
+    {"name": "hal", "years": 5, "endorsed_by": []},
+    {"name": "wen", "years": 3, "endorsed_by": ["hal", "sol"]},
+    {"name": "sol", "years": 2, "endorsed_by": ["hal"]},
+    {"name": "uma", "years": 1, "endorsed_by": ["hal"]}
+  ],
+  "agents": [
+    {
+      "name": "Swift"
+    },
+    {
+      "name": "Martin"
+    }
+  ],
+  "allow": ["weight.longest", "weight.trusted", "weight.newcomer", "accept.quorum", "accept.share", "meeting.invite", "turn.offer", "notice.translate", "decision.continue"],
+  "ballots": {
+    "1": [
+      ["hal", "yes"],
+      ["wen", "yes"],
+      ["sol", "yes"],
+      ["uma", "yes"]
+    ],
+    "2": [
+      ["hal", "yes"],
+      ["wen", "yes"],
+      ["uma", "yes"],
+      ["sol", "no", "Three groups in one room may be too many."]
+    ]
+  }
+}

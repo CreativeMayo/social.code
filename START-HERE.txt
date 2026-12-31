@@ -4,19 +4,26 @@ FOR A CLAUDE PROJECT
 
 1. Open https://claude.ai/projects and create a project called social.code.
 2. In project knowledge or Files, add SOCIAL-CODE.txt and SKETCHBOOK.pdf.
-   The text contains the current design, original photo labels, historical notes
-   and example code. The PDF contains a short visual guide and all 18 photos.
-   If space is tight, begin with the text. Extract the ZIP before choosing files.
-3. Paste CLAUDE.md into the project instructions. Its text also appears at the
-   start of SOCIAL-CODE.txt. Save it, then start a conversation in the project.
+   The text is the whole project in one file. The PDF is a short visual guide
+   and all 18 notebook photos. If space is tight, begin with the text.
+   Extract the ZIP before choosing files.
+3. Paste CLAUDE.md into the project instructions. Its text is also at the start
+   of SOCIAL-CODE.txt. Save it, then start a conversation in the project.
 
 First message to copy
 
-Walk me through Ari and Bea meeting under R8. Let me play Ari. Give me one
-choice at a time as I define an axiom, make a social impression and assemble
-a response without a chat box. Show what fires if I go offline, what remains
-private and what changes if Bea refuses. Then help us propose a new matching
-rule. Show how our own proposal could change who gets to discuss the next one.
+Help me start a social project. Ask me what I hold to be true, one question at
+a time, until we have an axiom worth arguing with. Show me which existing
+projects I could stand on and what each has already settled. Then write my
+first social.code with me, read it back aloud, and find the word that two
+agents would read differently. Show what each agent would do. Let me settle it.
+Then show who might take my axiom as their own, and what would change for them.
+
+To look around first, copy this instead
+
+Show me the example network as a map. Pick one project and let me walk from it
+to everything it stands on and everything that stands on it. Then change one
+word in one project and show me what the agents would do differently, and where.
 
 FOR A RUNNABLE CLOUD SESSION
 
@@ -24,15 +31,17 @@ Where Claude Code cloud access is available, open https://claude.ai/code or
 the Claude app’s Code tab. Connect GitHub if needed and select
 CreativeMayo/social.code. Give the session the following task.
 
-Read CLAUDE.md. Run python3 example/encounter.py and python3 -m unittest
-discover -s example -v. Explain the trace. In a separate branch, build the
-smallest phone-friendly solo instrument described in docs/06-build.md.
-Let me change the gain, wait, hear or read a draft, save and replay it.
-Keep all people and actions simulated. Report the tests and preview steps.
-Do not deploy, merge or send any messages.
+Read CLAUDE.md. Run python3 example/story.py and python3 -m unittest discover
+-s example -v, and explain what happened. In a separate branch, build the
+first item in docs/07-build.md: a phone-friendly registry people can walk
+around in, made only from the files in example. Let me open a project, read
+its social.code aloud, see what it stands on and who stands on it, read what
+its agents changed, and follow any step back to the rule that asked for it.
+Never show that two characters are the same person. Keep everything simulated.
+Report the tests and how to preview it. Do not deploy, merge or send anything.
 
-The project holds the reference material. The Code session can run the
-example against the repository. Neither step deploys an always-on server.
+The Claude project holds the reference material. The Code session can run the
+example against the repository. Neither step deploys anything.
 
 Repository   https://github.com/CreativeMayo/social.code
 Project help https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects

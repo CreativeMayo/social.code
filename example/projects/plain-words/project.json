@@ -1,0 +1,23 @@
+{
+  "title": "Plain Words",
+  "about": "Works out whether an axiom still says the same thing in another language.",
+  "published_from": 1,
+  "members": [
+    {"name": "wen", "years": 6, "endorsed_by": []},
+    {"name": "ines", "years": 2, "endorsed_by": ["wen"]},
+    {"name": "uma", "years": 1, "endorsed_by": ["wen"]}
+  ],
+  "agents": [
+    {
+      "name": "Wagtail"
+    }
+  ],
+  "allow": ["weight.longest", "weight.trusted", "weight.newcomer", "accept.quorum", "accept.share", "notice.translate", "turn.offer", "decision.continue"],
+  "ballots": {
+    "1": [
+      ["wen", "yes"],
+      ["ines", "yes"],
+      ["uma", "yes"]
+    ]
+  }
+}

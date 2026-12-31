@@ -1,0 +1,11 @@
+# Who Meets. Who gets brought together when a rule is in dispute?
+project who-meets revision 1
+
+axiom meeting "People who live under a rule should meet to change it."
+axiom counting from fair-count revision 1
+axiom reply from right-of-reply revision 1
+
+rule convene:
+  @layer public
+  when reading.disputed topic
+  then meeting.invite members topic

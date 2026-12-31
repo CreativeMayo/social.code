@@ -1,0 +1,13 @@
+# Fair Count. Whose yes counts, and for how much?
+project fair-count revision 1
+
+axiom weight "A voice counts where it has been earned."
+
+rule count_acceptance:
+  @layer public
+  when reading.proposed
+  then weight.longest 1.5
+  then weight.trusted 2
+  then weight.newcomer 0
+  then accept.quorum 3
+  then accept.share 0.75

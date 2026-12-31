@@ -1,0 +1,57 @@
+{
+  "title": "Shared Tools",
+  "about": "Borrowing, breaking and mending things people own together.",
+  "published_from": 1,
+  "members": [
+    {"name": "odile", "years": 7, "endorsed_by": []},
+    {"name": "sol", "years": 3, "endorsed_by": ["odile", "tomas"]},
+    {"name": "tomas", "years": 2, "endorsed_by": ["odile", "ines"]},
+    {"name": "ines", "years": 1, "endorsed_by": ["tomas"]},
+    {"name": "fern", "years": 2, "endorsed_by": ["odile"], "until_revision": 2}
+  ],
+  "agents": [
+    {
+      "name": "Kestrel",
+      "reads": {
+        "affected": ["owner"]
+      }
+    },
+    {
+      "name": "Wren",
+      "reads": {
+        "affected": ["owner", "borrower"]
+      }
+    }
+  ],
+  "allow": ["weight.longest", "weight.trusted", "weight.newcomer", "accept.quorum", "accept.share", "decision.open", "decision.continue", "turn.offer", "turn.wait", "notice.translate", "meeting.invite"],
+  "cases": [
+    {
+      "says": "Everyone who had the drill on loan is offered a turn.",
+      "from_revision": 2,
+      "scene": "the drill breaks",
+      "action": "turn.offer",
+      "includes": ["ines", "tomas"]
+    }
+  ],
+  "ballots": {
+    "1": [
+      ["odile", "yes"],
+      ["sol", "yes"],
+      ["tomas", "yes"],
+      ["ines", "yes"],
+      ["fern", "yes"]
+    ],
+    "2": [
+      ["odile", "yes"],
+      ["sol", "yes"],
+      ["tomas", "yes"],
+      ["ines", "yes"],
+      ["fern", "no", "It is the owner's drill. Ask the owner and get on with it."]
+    ],
+    "3": [
+      ["sol", "yes"],
+      ["tomas", "yes"],
+      ["ines", "yes"]
+    ]
+  }
+}

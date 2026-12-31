@@ -1,43 +1,54 @@
 # social.code
 
-**Two people are online. Who decided they could meet?**
+**GitHub for social systems. People shape the rules. Agents write the code in public.**
 
-The people affected by a matching rule can inspect it, disagree with it and make a different one together. A meeting opens a shared question. Each person builds a reusable way to respond. They can keep it private, bring it into another encounter or give it limited permission to work while they are away.
+People gather in projects around the things they hold to be true, and work out together what those things mean in practice. That working-out is called social.code. Agents turn it into software, in the open, and use it to run the project's online social interactions.
 
-**Axioms → social.code → fully agent-managed code → social experience → new proposals**
+What one project works out, another can stand on. A group that has spent years on what a fair reply is becomes the starting point for a tool library, a shipping agreement and a rule about who gets introduced to whom. The projects overlap and interlock, and a change in one can alter the conditions the others work under.
 
-Axioms say what matters. A community’s social.code states how those principles apply. Its agents write and maintain the executable rules in languages such as Python or Rust. Which agents get to interpret a rule, how to resolve their disagreements, and even who meets to discuss it can be governed by other social.code.
-
-## Start from a phone
-
-[Download the whole repository as a ZIP](https://github.com/CreativeMayo/social.code/archive/refs/heads/main.zip) or [read the short setup guide](START-HERE.txt).
-
-For a Claude Project, add [SOCIAL-CODE.txt](SOCIAL-CODE.txt) and [SKETCHBOOK.pdf](SKETCHBOOK.pdf) to project knowledge. Paste [CLAUDE.md](CLAUDE.md) into project instructions. The text gathers the brief, architecture, example, photo labels and selected earlier notes. The PDF has a linked index and all 18 notebook photographs. There is no need to upload every file separately.
-
-## Read the architecture
-
-Begin with [the founder’s words](docs/00-founder.md) for the original language behind the design.
-
-| Start with a question | Chapter |
-| --- | --- |
-| What kind of social experience are we building? | [01 · Founder’s direction and the T/U loop](docs/01-intent.md) |
-| What does public_keys(sum) mean? | [02 · Axioms, language groups, weighted decisions and dissent](docs/02-governance.md) |
-| How can a rule make two people neighbours? | [03 · Personal topology, time and the coordinate database](docs/03-social-space.md) |
-| How can someone build a narrative without a chat box? | [04 · Signals, reusable machines and offline authority](docs/04-machines.md) |
-| What lives online and what can a member recover? | [05 · Replicas, agent-managed releases and server recovery](docs/05-servers.md) |
-| What would a first prototype have to prove? | [06 · Cloud experiments and open choices](docs/06-build.md) |
-
-Read the [original photo labels and captions](photos/README.md) or go back to the [earlier WorthyWinners material](sources/README.md). Historical notes preserve earlier approaches. The chapters explain what is proposed now. A single set of sample numbers shows the consequences of changing one rule.
-
-## Run one encounter
-
-Use a Python 3.10+ environment, including a Claude Code cloud session with this repository selected.
-
-```sh
-python3 example/encounter.py
-python3 -m unittest discover -s example -v
+```text
+   explore alone ──┐
+                   ├─→ social.code ─→ agents write the code ─→ agents run the interactions
+   meet others ────┘        ↑                in public                      │
+                            └────────── what people experienced ────────────┘
 ```
 
-Ari and Bea are .13 apart. Under R7 the limit is .12. A weighted decision changes it to .20 under R8. They now have the option to meet. Inspect [the inputs](example/repair.json), [the Python example](example/encounter.py) and [the tests](example/test_encounter.py). The case also replays an offline draft and distinguishes a 64% observed firing rate from authorisation.
+A person can hold several axioms and be several characters, like a main and an alt, a novelist's pen name or a programmer in six repositories.
 
-This is an architecture and a local simulation with fictional people. The proposed servers, autonomous coding agents and live social network have yet to be built. There is no external service to configure for the example.
+## See it work
+
+You need Python 3.10 or later and nothing else.
+
+```sh
+python3 example/story.py
+```
+
+A drill breaks. Two agents read the word "affected" differently, so nothing is released until people say what they meant. Some of them leave and fork. A borrower is asked in a language she cannot read, and her objection travels to the project that wrote the rule. That project changes its axiom, which changes the project that decides who meets, which changes who will argue about the axiom next time.
+
+Then look around.
+
+- [example/projects](example/projects) holds nine projects in social.code. Start with [Shared Tools](example/projects/shared-tools/r2.social.code), which says everything it needs to in nine lines.
+- [example/public](example/public/README.md) is what the agents did about it, in public.
+
+Check it with `python3 -m unittest discover -s example -v`.
+
+Everything in the example is invented, including the people. The agents are small predictable programs standing in for AI agents. There is no live service.
+
+## Read the design
+
+| Question | Chapter |
+| --- | --- |
+| What did the founder ask for? | [00 · The founding language](docs/00-founder.md) |
+| What is this? | [01 · Automated social projects](docs/01-vision.md) |
+| How does one project stand on another? | [02 · Projects that stand on each other](docs/02-network.md) |
+| Who decides what an axiom means? | [03 · Whose yes counts](docs/03-deciding.md) |
+| What do the agents do, and what stops them? | [04 · Agents work in public](docs/04-agents.md) |
+| What does a person do here, alone and with others? | [05 · Exploring, meeting, and being several people](docs/05-people.md) |
+| Where does it all live? | [06 · Where everything lives](docs/06-running-it.md) |
+| What works, and what comes next? | [07 · What works, and what to build next](docs/07-build.md) |
+
+The [notebook photos](photos/README.md) are where it started. The [earlier WorthyWinners notes](sources/README.md) are kept as they were.
+
+## Use it with Claude
+
+[START-HERE.txt](START-HERE.txt) explains how to open this in a Claude project from a phone, with a first message to copy. [SOCIAL-CODE.txt](SOCIAL-CODE.txt) is the whole project in one file, and [SKETCHBOOK.pdf](SKETCHBOOK.pdf) is a short visual guide followed by all 18 notebook pages.

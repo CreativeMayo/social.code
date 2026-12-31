@@ -1,0 +1,11 @@
+# Shared Tools. Borrowing, breaking and mending things we own together.
+project shared-tools revision 1
+
+axiom counting from fair-count revision 1
+axiom reply from right-of-reply revision 2
+axiom matching from who-meets revision 1
+
+rule fix_or_replace:
+  when tool.breaks tool
+  then decision.open tool
+  then turn.wait 48

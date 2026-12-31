@@ -1,0 +1,13 @@
+# Revision 2 settles who is affected when a tool breaks.
+project shared-tools revision 2
+
+axiom counting from fair-count revision 1
+axiom reply from right-of-reply revision 2
+axiom matching from who-meets revision 1
+
+means affected owner borrower
+
+rule fix_or_replace:
+  when tool.breaks tool
+  then decision.open tool
+  then turn.wait 48
