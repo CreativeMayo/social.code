@@ -1,0 +1,28 @@
+project still-opens revision 1
+
+axiom openable "A repair is only finished when the next person can open it."
+axiom counting from say-it-back revision 1
+
+fact opened_before "whether somebody has already opened this thing to try to fix it"
+
+rule bring_it:
+  because "Broken is a good reason to come. You don't need another one."
+  when thing.brought thing
+  then bench.offer fixer thing
+
+rule who_was_in_here:
+  because "The last person knows where the odd screw went. No blame, only screws."
+  given "Only if somebody has already opened this thing."
+  when thing.brought thing
+  then note.ask bringer "What did the last one do in here? Tell us before we open it."
+
+rule leave_a_note:
+  because "The next person with a screwdriver might be you."
+  when thing.closed thing
+  then note.keep bringer thing
+
+rule front_page:
+  when app.opened
+  then screen.button "I've got a broken thing" thing.brought
+  then screen.button "It's closed again" thing.closed
+  then screen.say "Afternoons. If it can't be fixed we can still look inside."

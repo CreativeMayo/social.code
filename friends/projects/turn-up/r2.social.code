@@ -1,0 +1,56 @@
+project turn-up revision 2
+
+axiom turning_up "Turning up is nine tenths of it."
+axiom no_story from soft-no revision 1
+axiom leaving from easy-out revision 1
+axiom counting from say-it-back revision 1
+
+fact shoves_on "whether this person has switched shoves on for themselves"
+fact shoves_had "how many shoves this person has already had for this session"
+fact is_out "whether this person has dropped out of this session"
+fact days_quiet "how many days this person has been quiet, counted the way they picked for themselves, either since they last did anything in any project or since they last said they were in, and leaving out days when they stopped the clock"
+fact days_chosen "how many days of quiet this person chose before anyone is told"
+fact named_someone "whether this person has named someone to be told"
+fact already_told "whether the named person has already been told about this quiet spell"
+fact has_left "whether this person has left this project for good"
+
+rule say_you_are_in:
+  @layer public
+  because "Nobody should open up at six to an empty gym."
+  when going.said
+  then plan.in company
+
+rule shove:
+  @layer public
+  because "Nobody says yes to a shove on the morning they need one. So you said yes beforehand."
+  given "Only if they've switched shoves on, they haven't dropped out, and they've had fewer than two shoves for this session."
+  when session.near session
+  then shove.send goer "You said you'd be here. Shoes on, I'll see you there."
+
+rule name_someone:
+  @layer public
+  because "Pick one person, or say nobody out loud. If you pick someone, tell them yourself, and pick what counts as quiet for you."
+  when member.arriving
+  then person.ask arriver
+
+rule porch_light:
+  because "One person, picked by you, told once. Not the whole street."
+  given "Only if they named someone, they haven't left for good, they've been quiet for at least the number of days they chose, and the named person hasn't been told about it yet."
+  when member.quiet
+  then knock.ask named
+
+rule front_page:
+  when app.opened
+  then screen.button "I'm in" going.said
+  then screen.button "Stop my clock for two weeks" clock.stopped
+  then screen.say "Two shoves at most, then it's quiet. None at all unless you switched them on."
+
+rule stop_my_clock:
+  because "Nights, a holiday, whatever. You don't have to say which."
+  when clock.stopped
+  then clock.hold stopper 14
+
+rule evening_kit:
+  because "Half of turning up is having your shoes by the door. Only for them that said they're coming."
+  when going.said
+  then kit.say goer "Bag by the door the night before."

@@ -1,0 +1,41 @@
+project spare-key revision 2
+
+axiom drawer "A tool in a drawer is no use to anyone."
+axiom door from easy-out revision 2
+axiom counting from say-it-back revision 1
+
+fact days_late "how many days past the day it was due back"
+fact borrower_reminders "how many reminders the borrower has had about this tool"
+fact days_since_nudge "how many full days since the borrower had the reminder about this tool"
+fact owner_reminders "how many reminders the owner has had about this tool"
+
+rule who_has_it:
+  because "I'm not losing it, I'm lending it. Write it down."
+  when tool.lent tool due_back
+  then note.keep owner tool due_back
+  then note.keep borrower tool due_back
+
+rule one_nudge:
+  because "People forget. Once is a reminder, twice is a bailiff."
+  given "Only if it's past the day it was due and the borrower hasn't had a reminder about it yet."
+  when tool.late tool
+  then reminder.send borrower tool
+
+rule go_and_get_it:
+  because "Two days to bring it back yourself. After that it's a knock on the door, and a person does that."
+  given "Only if it's past the day it was due, the borrower had a reminder at least two full days ago, and the owner hasn't been told yet."
+  when tool.late tool
+  then reminder.send owner tool
+
+rule say_so_and_we_mend_it:
+  because "Mending it together is half the point of lending."
+  when tool.broken tool
+  then mend.invite owner tool
+  then mend.invite borrower tool
+
+rule front_page:
+  when app.opened
+  then screen.button "I've lent something" tool.lent
+  then screen.button "It's late" tool.late
+  then screen.button "It's broken" tool.broken
+  then screen.say "If you broke it, say so and we'll mend it."

@@ -11,3 +11,5 @@ private.ledger*
 *.zip
 .DS_Store
 Thumbs.db
+app/social
+app/*.exe

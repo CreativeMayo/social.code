@@ -1,0 +1,31 @@
+project easy-out revision 2
+
+axiom door "Leaving should be the easiest thing here."
+axiom counting from say-it-back revision 1
+
+fact things_borrowed "how many things lent in the project being left the person leaving still has"
+
+rule let_them_go:
+  @layer public
+  because "Nobody should have to win an argument to leave."
+  when member.leaving
+  then access.end leaver
+  then data.handover leaver
+  then reminder.stop leaver
+
+rule give_it_back:
+  @layer public
+  because "Your things go with you, other people's go home."
+  given "Only if the person leaving still has at least one thing that was lent in the project they are leaving."
+  when member.leaving
+  then return.ask leaver
+
+rule say_before_joining:
+  @layer public
+  because "You should know what doesn't come back before you sign, not after."
+  when member.arriving
+  then warning.show arriver
+
+rule door_sign:
+  when app.opened
+  then screen.say "You can leave any of this in one step. Nobody will ask you why."

@@ -1,6 +1,6 @@
 # 06 / Where everything lives
 
-**Status.** Proposed. None of this is deployed. The example keeps everything in local files and contacts nothing.
+**Status.** Proposed, and not deployed. [The app](../app/README.md) runs a first version of it on one computer or a local network. The example keeps everything in local files and contacts nothing.
 
 ## Three places
 

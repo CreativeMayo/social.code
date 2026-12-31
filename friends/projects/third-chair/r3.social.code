@@ -1,0 +1,35 @@
+project third-chair revision 3
+
+axiom chair "A witness says what they heard, not who was right."
+axiom counting from say-it-back revision 1
+
+rule fill_the_chairs:
+  @layer public
+  because "Nobody picks the witnesses, not by bringing friends in, and not by asking twice."
+  given "Keep three chairs filled. A chair is held by everyone called who has answered, and by everyone called who has not answered, passed or left and has been silent for less than 4 days. Call just enough people to fill the empty chairs, or everyone who can be called if there are too few, and call nobody once it has been open 10 days or more. The only people who can be called are members who have a vote here, joined before this dispute opened, are not a party, and were never called to this dispute. First come those who heard an earlier dispute about this same rule, by lot. Then those never called to another dispute, or last called 14 days ago or more, by lot. Then the rest, whoever was called longest ago first, ties by lot."
+  when dispute.stands dispute
+  then witness.call chosen dispute "Nobody picked you, it was drawn by rule. How do these words read to you? Say what you hear, not who is right. You can pass, and four days without an answer counts as a pass."
+
+rule let_the_silent_go:
+  @layer public
+  because "Four days of silence is a pass, and nobody is chased for it. Leaving is not a pass."
+  given "Only those called who have not answered, passed or left and have been silent for 4 days or more."
+  when dispute.stands dispute
+  then witness.excuse silent dispute
+
+rule enough_heard:
+  @layer public
+  because "Three voices if we can, fewer if that is all there is. Whoever is called gets their full four days."
+  given "Only if three or more people have answered, or we are waiting for nobody and can call nobody. We wait for everyone called who has not answered, passed or left and has been silent for less than 4 days. We can call nobody once it has been open 10 days or more, or when there is no member left who has a vote here, joined before this dispute opened, is not a party, and was never called to this dispute."
+  when dispute.stands dispute
+  then hearing.close dispute
+
+rule now_a_better_sentence:
+  because "Witnesses settle nothing. The next job is a better sentence, and anyone can write it."
+  when hearing.close dispute
+  then wording.invite members dispute
+
+rule front_page:
+  when app.opened
+  then screen.say "If you're called, say how the words read to you. You can pass, and nobody will ask why. This page won't name you, but the signed record can show it to someone who digs."
+  then screen.say "This is for the words in our rules. If a person is hurt, ring them."

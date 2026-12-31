@@ -1,0 +1,46 @@
+project soft-no revision 2
+
+axiom no_story "You can drop out without a story."
+axiom leaving from easy-out revision 1
+axiom counting from say-it-back revision 1
+
+fact was_cooking "whether the person who is out was cooking or hosting this evening"
+
+rule out_is_out:
+  @layer public
+  because "They need to know you're not coming. They don't need to know why."
+  when evening.dropped
+  then plan.out company
+  then reminder.stop dropper
+
+rule morning_after:
+  @layer public
+  because "Once the evening has gone, the no has gone too. This is trust, not proof."
+  when evening.over
+  then no.forget company
+  then no.forget dropper
+
+rule pot_needs_someone:
+  @layer public
+  because "A plan shouldn't die with one person's name on it. It goes round once."
+  given "Only if the person who is out was cooking or hosting."
+  when evening.dropped
+  then pot.offer company
+
+rule nobody_took_the_pot:
+  because "Then it's off, and it's nobody's fault."
+  when pot.untaken
+  then evening.off company
+
+rule front_page:
+  when app.opened
+  then screen.button "I'm out tonight" evening.dropped
+  then screen.say "One press. Nobody will ask you why. Coming with a child is just coming."
+
+rule how_you_may_ask:
+  @layer public
+  because "Skipping a question is a soft no too. Late nights and the school run are not for questions."
+  when person.asked
+  then ask.quiet 21 9
+  then ask.most 2
+  then ask.skips 1
