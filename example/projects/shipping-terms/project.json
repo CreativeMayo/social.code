@@ -1,0 +1,32 @@
+{
+  "title": "Shipping Terms",
+  "about": "Drafts agreements between companies that move goods.",
+  "published_from": 1,
+  "members": [
+    {"name": "bao", "years": 9, "endorsed_by": []},
+    {"name": "mette", "years": 6, "endorsed_by": ["bao"]},
+    {"name": "joon", "years": 2, "endorsed_by": ["bao"]}
+  ],
+  "agents": [
+    {
+      "name": "Petrel"
+    },
+    {
+      "name": "Skua"
+    }
+  ],
+  "allow": ["weight.longest", "weight.trusted", "weight.newcomer", "accept.quorum", "accept.share", "decision.continue", "notice.send", "turn.wait", "meeting.invite"],
+  "ballots": {
+    "1": [
+      ["bao", "yes"],
+      ["mette", "yes"],
+      ["joon", "yes"]
+    ]
+  },
+  "stays": [
+    {
+      "on": ["right-of-reply", 2],
+      "why": "Our contracts name the language. We will look again at renewal."
+    }
+  ]
+}

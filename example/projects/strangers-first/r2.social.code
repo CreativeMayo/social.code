@@ -1,0 +1,11 @@
+# First try. Anyone outside the room is a stranger.
+project strangers-first revision 2
+
+axiom strangers "Strangers should meet more often than friends."
+
+means stranger outsider
+
+rule only_me:
+  when reading.proposed
+  then accept.quorum 1
+  then accept.share 1

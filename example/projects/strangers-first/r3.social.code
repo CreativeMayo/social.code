@@ -1,0 +1,11 @@
+# Better. A stranger shares no project with anyone in the room.
+project strangers-first revision 3
+
+axiom strangers "Strangers should meet more often than friends."
+
+means stranger unconnected
+
+rule only_me:
+  when reading.proposed
+  then accept.quorum 1
+  then accept.share 1

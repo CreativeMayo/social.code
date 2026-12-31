@@ -1,0 +1,16 @@
+# Revision 2 takes its way of meeting from Who Meets.
+project right-of-reply revision 2
+
+axiom reply "A person affected by a decision deserves a chance to reply."
+axiom counting from fair-count revision 1
+axiom matching from who-meets revision 1
+
+rule offer_turn:
+  @layer public
+  when decision.open topic
+  then turn.offer affected topic
+
+rule passing_is_fine:
+  @layer public
+  when turn.pass topic
+  then decision.continue topic

@@ -1,0 +1,41 @@
+{
+  "title": "Right of Reply",
+  "about": "Works out what a fair chance to answer looks like.",
+  "published_from": 1,
+  "members": [
+    {"name": "rae", "years": 8, "endorsed_by": []},
+    {"name": "sol", "years": 4, "endorsed_by": ["rae", "uma"]},
+    {"name": "uma", "years": 1, "endorsed_by": ["rae"]}
+  ],
+  "agents": [
+    {
+      "name": "Lark"
+    },
+    {
+      "name": "Dunnock"
+    }
+  ],
+  "allow": ["weight.longest", "weight.trusted", "weight.newcomer", "accept.quorum", "accept.share", "decision.continue", "meeting.invite", "notice.translate", "turn.offer"],
+  "ballots": {
+    "1": [
+      ["rae", "yes"],
+      ["sol", "yes"],
+      ["uma", "yes"]
+    ],
+    "2": [
+      ["rae", "yes"],
+      ["sol", "yes"],
+      ["uma", "yes"]
+    ],
+    "3": [
+      ["rae", "yes"],
+      ["sol", "yes"],
+      ["uma", "no", "Nobody has said who does the translating."]
+    ],
+    "4": [
+      ["rae", "yes"],
+      ["sol", "yes"],
+      ["uma", "yes"]
+    ]
+  }
+}

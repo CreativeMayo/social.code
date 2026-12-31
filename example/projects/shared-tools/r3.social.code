@@ -1,0 +1,13 @@
+# Revision 3 takes the new reading of the reply axiom.
+project shared-tools revision 3
+
+axiom counting from fair-count revision 1
+axiom reply from right-of-reply revision 3
+axiom matching from who-meets revision 1
+
+means affected owner borrower
+
+rule fix_or_replace:
+  when tool.breaks tool
+  then decision.open tool
+  then turn.wait 48

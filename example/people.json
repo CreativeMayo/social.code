@@ -1,0 +1,15 @@
+{
+  "note": "Who is behind which characters. No server in this design holds a list like this, and network.py never opens it. It is here so the tests can check that the link never appears in anything public.",
+  "people": {
+    "person-01": [
+      "rae",
+      "nightjar"
+    ],
+    "person-02": [
+      "tomas"
+    ],
+    "person-03": [
+      "fern"
+    ]
+  }
+}

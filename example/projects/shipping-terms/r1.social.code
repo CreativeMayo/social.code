@@ -1,0 +1,15 @@
+# Shipping Terms. Draft agreements between companies that move goods.
+project shipping-terms revision 1
+
+axiom counting from fair-count revision 1
+axiom reply from right-of-reply revision 2
+axiom matching from who-meets revision 1
+
+means affected carrier shipper
+
+# Our own reading of offer_turn. Ten days of silence counts as a pass.
+rule offer_turn:
+  when decision.open topic
+  then notice.send affected topic
+  then turn.wait 240
+  then decision.continue topic

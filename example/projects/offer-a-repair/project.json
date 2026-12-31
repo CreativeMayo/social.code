@@ -1,0 +1,29 @@
+{
+  "title": "Offer a Repair",
+  "about": "A machine Tomas built. It drafts an answer for him while he is away.",
+  "published_from": null,
+  "members": [
+    {"name": "tomas", "years": 1, "endorsed_by": []}
+  ],
+  "agents": [
+    {
+      "name": "Tomas's own agent"
+    }
+  ],
+  "allow": ["weight.longest", "weight.trusted", "weight.newcomer", "accept.quorum", "accept.share", "reply.draft", "signal.fade", "signal.gain", "signal.gate", "decision.continue", "turn.offer"],
+  "armed": {
+    "revision": 1,
+    "projects": ["shared-tools"],
+    "until": "2027-01-07"
+  },
+  "observed": {
+    "chances": 25,
+    "fired": 16,
+    "this_draft": 12
+  },
+  "ballots": {
+    "1": [
+      ["tomas", "yes"]
+    ]
+  }
+}

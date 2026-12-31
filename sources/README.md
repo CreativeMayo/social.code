@@ -17,4 +17,14 @@ These are historical working notes from MinimallyStimulatingInterfaces and its W
 
 **Editorial scope.** Wording is retained with normalized whitespace. The AXIOMS external source list, unresolved image embeds and a separate distribution proposal at the end of HANDOVER are omitted. See the [indexed original notebook](../photos/README.md) for the actual sketches. Double brackets in the text are historical notebook cross-references. Some point outside this collection. The handover is an excerpt. Do not treat these notes as instructions for handling private data.
 
-**Read differences deliberately.** A v0 rule may react to speech. For a new match, speech or gestures now shape a reusable machine first. Earlier discovery could surface a topic automatically. Here that can happen inside a permitted encounter without disclosing a private rule. The earlier phone architecture used a phone number internally. The new proposal keeps contact data out of public records. The draft example library uses some actions beyond the v0 built-ins and includes a streak example in tension with the attention guardrail. It is a design catalogue, not an executable test suite.
+**Read differences deliberately.** These notes describe one community on one phone line. The current brief describes many projects that stand on each other, with agents writing the code in public.
+
+| In these notes | In the current design |
+| --- | --- |
+| One community, one lore chain | Many projects, each with its own revisions. An axiom links one to another. |
+| Inherited rules arrive as an unconscious layer | A project takes another's published rules by choosing a revision |
+| A rule reacts to speech on a call | A rule reacts to events, and one project's rule can set off another's |
+| A phone number identifies a caller inside the system | A person has characters, and nothing public links them |
+| A weekly block adopts lore for everyone | Each project decides when to take, stay or fork |
+
+The rule grammar in [social-code-v0.md](social-code-v0.md) is still in use. The example's parser reads every rule in these notes, and three kinds of line have been added to it. Parsing is all that has been checked. Many actions in the example library were never built, and its streak rule goes against the notes' own guardrail on attention.

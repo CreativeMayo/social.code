@@ -1,0 +1,17 @@
+# Revision 2 brings in the person who objected, and someone new.
+project who-meets revision 2
+
+axiom meeting "People who live under a rule should meet to change it."
+axiom counting from fair-count revision 1
+axiom reply from right-of-reply revision 3
+axiom strangers from strangers-first revision 3
+
+means affected objector
+means stranger from strangers
+
+rule convene:
+  @layer public
+  when reading.disputed topic
+  then meeting.invite members topic
+  then meeting.invite affected topic
+  then meeting.invite stranger topic

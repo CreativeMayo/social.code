@@ -1,0 +1,16 @@
+# Right of Reply. What does a fair chance to answer look like?
+project right-of-reply revision 1
+
+axiom reply "A person affected by a decision deserves a chance to reply."
+axiom counting from fair-count revision 1
+
+# "affected" is left open on purpose. Each project says who that is.
+rule offer_turn:
+  @layer public
+  when decision.open topic
+  then turn.offer affected topic
+
+rule passing_is_fine:
+  @layer public
+  when turn.pass topic
+  then decision.continue topic

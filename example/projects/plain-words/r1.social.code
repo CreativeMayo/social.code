@@ -1,0 +1,11 @@
+# Plain Words. Does the axiom still say the same thing in your language?
+project plain-words revision 1
+
+axiom wording "A translation can disagree with its original."
+axiom counting from fair-count revision 1
+axiom reply from right-of-reply revision 1
+
+rule ask_about_wording:
+  @layer public
+  when notice.unclear topic
+  then notice.translate reader topic

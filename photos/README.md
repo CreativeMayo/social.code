@@ -2,7 +2,7 @@
 
 The 18 JPEGs preserve the original bytes of the labeled December 2026 photos. Short filenames make the collection easier to open on phones. Original labels are reproduced below, including their spelling. Two different labels begin with 05. The suffixes A and B distinguish them here. The photo guide turns pages for readability without changing these files.
 
-Blue indicates vision or experience, pink marks rules and operations, green denotes marketing, and thin pen or pencil holds detail. Labels sometimes contain more information than the page. The second paragraph under each photo is an interpretation or question.
+Blue indicates vision or experience, pink marks rules and operations, green denotes marketing, and thin pen or pencil holds detail. Labels sometimes contain more information than the page. The first paragraph under each photo says what is on the page. The second is a question it raises for the network of projects.
 
 The 16 photos in the corresponding WhatsApp archive are all represented. Fourteen were identical files. Two matched the decoded pixels of 05d and 08 before applying orientation. The separately labeled 09 and 10 complete this set. A loose unnumbered “21.42.43” copy matches 05a. No duplicate views have been counted as extra pages.
 
@@ -10,7 +10,7 @@ The 16 photos in the corresponding WhatsApp archive are all represented. Fourtee
 
 A king, a possible council and several ranks sit on a grid. The little triangles group people differently at the bottom.
 
-Change the rule for who gets seen. Does the same person still look powerful?
+Which project's rule put someone at the top? In how many other projects does that still hold?
 
 Original label `01_status simulation - social hierarchy built via social.code.jpeg`
 
@@ -18,7 +18,7 @@ Original label `01_status simulation - social hierarchy built via social.code.jp
 
 Pink handwriting links automation to the layering and grouping of social status. The blue lettering runs the other way.
 
-Ask which rule assigned this person a place in public.space, and who can change it.
+Ask which rule gave this person a place in public.space, which project wrote it, and who can change it.
 
 Original label `02_public.space groups-sequencing-.jpeg`
 
@@ -26,7 +26,7 @@ Original label `02_public.space groups-sequencing-.jpeg`
 
 A green note proposes using a clip to explain why the author wanted to build a social simulation.
 
-Use this pitch to ask what a different social algorithm would have made possible.
+Ask what the people in the clip could have built if the social rules had been theirs to change.
 
 Original label `03_marketing pin using wow forever clips to demonstrate social layering.jpeg`
 
@@ -34,7 +34,7 @@ Original label `03_marketing pin using wow forever clips to demonstrate social l
 
 Time, focus and symbols appear above a drawing that moves between an environment and a dream.
 
-Someone can give a symbol a private meaning. What survives when a second person uses it differently?
+Someone can give a symbol a private meaning. What happens when another project takes it and reads it differently?
 
 Original label `04_language equals social code.jpeg`
 
@@ -42,7 +42,7 @@ Original label `04_language equals social code.jpeg`
 
 Dots, links and repeated groupings lead to labels. The margin invites the reader to combine axioms.
 
-Hold the points fixed. Change the pattern of links. Which new thing can the group now do?
+Take two axioms from two different projects. What can a group do with both that it could not do with either?
 
 Original label `05_axiom_connection_connection grouping example to start building in worthy winners.jpeg`
 
@@ -50,7 +50,7 @@ Original label `05_axiom_connection_connection grouping example to start buildin
 
 The social ruleset sits below an unfinished loop. Scales appear as a pair, a triangle and a larger group.
 
-The rules that formed a group can become the next subject the group works on.
+The rules that formed a group can become the next thing it works on. Follow that loop through Right of Reply and Who Meets.
 
 Original label `05_social ruleset-social code.jpeg`
 
@@ -58,7 +58,7 @@ Original label `05_social ruleset-social code.jpeg`
 
 A programming language sets guardrails for automation. A group and a sequence lead to constellations of points.
 
-Trace a single rule through a public arrangement into the choices a person can see.
+Read the dots as projects and the lines as axioms. Which one would the others miss most if it disappeared?
 
 Original label `05a_social_ruleset_social code affects public space which effects social interaction and personal preference.jpeg`
 
@@ -66,7 +66,7 @@ Original label `05a_social_ruleset_social code affects public space which effect
 
 A jury sits inside a larger population. Two routes lead to a vote, one political and one legal.
 
-A community can choose a jury for a dispute while keeping changes to the general rule with its members.
+A jury can settle one case while the people change the rule. Which should hear an objection that comes from another project?
 
 Original label `05b_political-legal binary people vote vs jury.vote (social.code grouping for different conflict.resolution).jpeg`
 
@@ -74,7 +74,7 @@ Original label `05b_political-legal binary people vote vs jury.vote (social.code
 
 The page connects user actions to the preferences the system builds and to the mechanics of power.
 
-Keep a record of what happened distinct from what a person authorises next. The filename adds the private ledger.
+What people do teaches the system. Keep that record apart from what they have allowed it to do next. The filename adds the private ledger.
 
 Original label `05c_social_ai_user interactions can build social.code the juristiction lives in the private.ledger of each user - social.code can be perpetual like chess or go states that loop.jpeg`
 
@@ -82,13 +82,13 @@ Original label `05c_social_ai_user interactions can build social.code the jurist
 
 The small slip reads Social AI. The longer label describes people working through mediated voice to inspect and edit the system itself.
 
-Can a pair inspect the match rule, propose a revision and try it in the same medium?
+Can two people open the rule that matched them, propose another and try it in the same place?
 
 Original label `05cc_social_ai_you build with human interaction via mediated voice - that which you build through can itself be seen, inspected, changed, edited, built via the same system starting with worthy winners statu.jpeg`
 
 ## [05d · What carries upward?](05d-scale.jpeg)
 
-Two solo questions lead into one-to-one speech, mediation, a small group and a public space.
+Two solo questions lead into one-to-one speech, mediation, a small group and a public space. The handwriting beside ss2 may say mitigation. The label says mediation.
 
 A promise may still matter in a larger room. Moving rooms need not give everyone its contents.
 
@@ -98,7 +98,7 @@ Original label `05d_scale_rule_for worthy winners scale carries over the rules o
 
 The note links a contract to a lawyer and high trust. The label considers utilitarian or traditional forms of trust.
 
-Let a representative revise a draft. Make the separate decision to accept it visible to both parties.
+Let an agent or a representative revise a draft. Make accepting it a separate step that both sides can see.
 
 Original label `05e_contract_edited_by_high_trust.utilitarian-or-traditional.jpeg`
 
@@ -106,7 +106,7 @@ Original label `05e_contract_edited_by_high_trust.utilitarian-or-traditional.jpe
 
 The green underline frames a personal experiment in social punishment. The label gives the idea a name.
 
-Use it to test limits. Who can issue a challenge, hear an objection or stop an unwanted encounter?
+Use it to test limits. Who can call someone to answer, which project's rule allows it, and how does a person refuse?
 
 Original label `05z_marketing_cuffed and answer - social punishment - made to answer for your actions.jpeg`
 
@@ -114,7 +114,7 @@ Original label `05z_marketing_cuffed and answer - social punishment - made to an
 
 A voice meets a device. Hello, it’s me, I accept and begin appear as distinct moves.
 
-Give each move a specific object. Accepting a rule, meeting someone and publishing have different effects.
+Define yourself. Then do it again under another name. What changes about who you meet?
 
 Original label `06_marketing_define yourself - define who you are I.accept and I.begin are social.code examples that execute code or a social experience.jpeg`
 
@@ -122,7 +122,7 @@ Original label `06_marketing_define yourself - define who you are I.accept and I
 
 The note insists that the system must first work at scale zero and then grow one scale at a time.
 
-Let someone build, play and save a response before a single other person arrives.
+Let someone grow an axiom, try it out and keep it before a single other person arrives.
 
 Original label `07_vision_this service MUST be fun on scale.0 when there are no other users available and smoothly transition to scale.1 where there is someone available - this is the no.1 counter to reverse network effectskiller.jpeg`
 
@@ -130,7 +130,7 @@ Original label `07_vision_this service MUST be fun on scale.0 when there are no 
 
 Two people, a device and public space are linked by arrows. The filename names WE.leftEar and WE.rightEar.
 
-Test the rule by tracing a signal from one ear to the other. What visible change is allowed beyond the pair?
+Follow a signal from one ear to the other. What may leave the pair, and which rule says so?
 
 Original label `08_social_code_example_public_space_diagram connecting two lines to two people working togeather in person is called WE.leftEar and .rightear a social.code example.jpeg`
 
@@ -138,7 +138,7 @@ Original label `08_social_code_example_public_space_diagram connecting two lines
 
 Concentric marks, a range from zero to one hundred and a social force requirement describe the reach of a design.
 
-A private draft, a shared proposal and an adopted default affect different people. Test permission at every step.
+A private axiom, a project's rule and an axiom that fifty projects stand on reach very different numbers of people. Ask for more agreement as the reach grows.
 
 Original label `09_socially_aware_design guardrails_civil.radiation.standards - the network be designed in accordace to the rules of the collective private.ledgers.jpeg`
 
@@ -146,6 +146,6 @@ Original label `09_socially_aware_design guardrails_civil.radiation.standards - 
 
 Two earlier encounters leave entries [aa] and [bb]. A third person can take up a private rule. A missed step returns the journey to the ground floor.
 
-Keep the machine when a step fails. A new partner can try an authorised part without making the whole ledger public.
+Try a private reading with one new person before asking a project to accept it. If they say no, keep it.
 
 Original label `10_vision_steps of faith not leaps of faith - execute private.ledger code with person t3 before it is public - player journey and missed social execution.jpeg`

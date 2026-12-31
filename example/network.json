@@ -1,0 +1,65 @@
+{
+  "note": "Everyone here is invented. So are the votes, the agents and the counts.",
+  "characters": {
+    "rae": {"language": "en"},
+    "sol": {"language": "en"},
+    "uma": {"language": "en"},
+    "hal": {"language": "en"},
+    "wen": {"language": "zh"},
+    "odile": {"language": "en"},
+    "ines": {"language": "fr"},
+    "tomas": {"language": "en"},
+    "fern": {"language": "en"},
+    "gil": {"language": "en", "open_to_strangers": true},
+    "kit": {"language": "en"},
+    "bao": {"language": "zh", "open_to_strangers": true},
+    "mette": {"language": "en"},
+    "joon": {"language": "en"},
+    "nightjar": {"language": "en"}
+  },
+  "scenes": {
+    "the drill breaks": {
+      "event": ["tool.breaks", "the drill"],
+      "circles": {
+        "owner": ["odile"],
+        "borrower": ["ines", "tomas"]
+      },
+      "date": "2026-12-31",
+      "strength": 0.8,
+      "minutes_late": 0
+    },
+    "a drill breaks at Quick Fix": {
+      "event": ["tool.breaks", "the drill"],
+      "circles": {
+        "owner": ["gil"],
+        "borrower": ["fern"]
+      }
+    },
+    "a late delivery fee": {
+      "event": ["decision.open", "the late delivery fee"],
+      "circles": {
+        "carrier": ["bao"],
+        "shipper": ["mette"]
+      }
+    }
+  },
+  "history": [
+    ["fair-count", 1],
+    ["right-of-reply", 1],
+    ["who-meets", 1],
+    ["plain-words", 1],
+    ["right-of-reply", 2],
+    ["shipping-terms", 1],
+    ["offer-a-repair", 1],
+    ["strangers-first", 1],
+    ["strangers-first", 2],
+    ["strangers-first", 3],
+    ["shared-tools", 1],
+    ["shared-tools", 2],
+    ["quick-fix", 1],
+    ["right-of-reply", 3],
+    ["who-meets", 2],
+    ["shared-tools", 3],
+    ["right-of-reply", 4]
+  ]
+}
