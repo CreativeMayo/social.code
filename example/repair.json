@@ -1,0 +1,154 @@
+{
+  "community": "air/repair",
+  "axiom": {
+    "id": "A.reply@1",
+    "text": "A person affected by a repair deserves a chance to reply."
+  },
+  "topic": "Who gets the first chance to fix the shared tool?",
+  "prior": {
+    "release": "R7",
+    "rule": "M.repair@7",
+    "radius": "0.12"
+  },
+  "proposed": {
+    "release": "R8",
+    "rule": "M.repair@8",
+    "radius": "0.20",
+    "tests_passed": true,
+    "dispute_hold": false
+  },
+  "policy": {
+    "longest": "1.5",
+    "trust_endorsements": 2,
+    "trust_multiplier": "2",
+    "quorum": 3,
+    "support": "0.75"
+  },
+  "members": [
+    {
+      "name": "Rae",
+      "years": 8,
+      "endorsed_by": []
+    },
+    {
+      "name": "Sol",
+      "years": 4,
+      "endorsed_by": [
+        "Rae",
+        "Uma"
+      ]
+    },
+    {
+      "name": "Uma",
+      "years": 1,
+      "endorsed_by": [
+        "Rae"
+      ]
+    }
+  ],
+  "ballots": [
+    [
+      "Rae",
+      "yes"
+    ],
+    [
+      "Sol",
+      "yes"
+    ],
+    [
+      "Uma",
+      "no"
+    ]
+  ],
+  "clock_minute": 607,
+  "axes": {
+    "urgency": "0.50",
+    "openness": "0.30",
+    "equal_share": "0.20"
+  },
+  "people": [
+    {
+      "name": "Ari",
+      "axioms": [
+        "A.reply@1"
+      ],
+      "group": "air/repair",
+      "available": [
+        600,
+        615
+      ],
+      "projection": true,
+      "blocked": false,
+      "accept": true,
+      "values": {
+        "urgency": "0.80",
+        "openness": "0.60",
+        "equal_share": "0.50"
+      }
+    },
+    {
+      "name": "Bea",
+      "axioms": [
+        "A.reply@1"
+      ],
+      "group": "air/repair",
+      "available": [
+        605,
+        620
+      ],
+      "projection": true,
+      "blocked": false,
+      "accept": true,
+      "values": {
+        "urgency": "0.70",
+        "openness": "0.80",
+        "equal_share": "0.40"
+      }
+    }
+  ],
+  "machine": {
+    "id": "offer-repair@1",
+    "owner": "Ari",
+    "group": "air/repair",
+    "trigger": "objection",
+    "gain": 0.75,
+    "half_life_minutes": 10,
+    "gate": 0.5,
+    "aim": "fair",
+    "clauses": {
+      "fair": [
+        "I’d like the first chance to fix the shared tool.",
+        "Could we split the work and each take a turn to reply before we decide?"
+      ],
+      "self": [
+        "Could I try the repair first and have until Friday to report back?"
+      ],
+      "axiom": [
+        "Before a vote, could everyone affected be offered a turn, including the option to pass?"
+      ]
+    }
+  },
+  "event": {
+    "id": "evt-123",
+    "group": "air/repair",
+    "kind": "objection",
+    "strength": 0.8,
+    "minute": 610
+  },
+  "grant": {
+    "owner": "Ari",
+    "machine": "offer-repair@1",
+    "release": "R8",
+    "group": "air/repair",
+    "kind": "objection",
+    "start": 608,
+    "end": 2048,
+    "revoked": false,
+    "effect": "private_draft"
+  },
+  "manual_history": {
+    "opportunities": 25,
+    "firings": 16,
+    "narrative_ii": 12
+  }
+}

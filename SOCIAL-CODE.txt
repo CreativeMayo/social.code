@@ -1,0 +1,2196 @@
+social.code
+Axioms → social.code → fully agent-managed code
+Project knowledge   /   31 December 2026
+
+A community can change the very algorithm that determines who will meet to discuss the next change.
+
+HOW TO USE THIS FILE
+
+This is the consolidated copy for a Claude Project. The opening instructions and chapters 00–06 describe the current project. Follow them with the annotated photo index, a small Python case and selected earlier working notes. The older phone-based design is historical context. Where it conflicts with the current brief, call out the difference. Use the companion SKETCHBOOK.pdf for the visual source material.
+
+The repository at https://github.com/CreativeMayo/social.code has the same material in separate files. The example uses fictional people and simulated data. The numerical policy, coordinate model, server layout and offline limits are proposals for testing. They are open to revision through the process described here.
+
+CONTENTS
+
+01   CLAUDE.md
+02   docs/00-founder.md
+03   docs/01-intent.md
+04   docs/02-governance.md
+05   docs/03-social-space.md
+06   docs/04-machines.md
+07   docs/05-servers.md
+08   docs/06-build.md
+09   photos/README.md
+10   example/repair.json
+11   example/encounter.py
+12   example/test_encounter.py
+13   sources/README.md
+14   sources/handover.md
+15   sources/axioms.md
+16   sources/stack.md
+17   sources/social-code-v0.md
+18   sources/ledgers.md
+19   sources/scales.md
+20   sources/steps.md
+21   sources/guardrails.md
+22   sources/call.md
+23   sources/examples.md
+
+
+================================================================
+01   CLAUDE.md
+================================================================
+
+# Working on social.code
+
+Treat this as a social system whose participants can change the conditions of interaction. Start with docs/01-intent.md. Use docs/02-governance.md through docs/06-build.md for the proposed architecture. The combined project text contains the same chapters if only that file is present.
+
+- Distinguish the founder’s direction, earlier WorthyWinners notes, proposed designs and verified executable behaviour. The current brief leads. Keep unresolved choices visible.
+- Trace each change from an axiom through a named social.code reading and its acceptance rule to agent-maintained implementation, tests, human experience and a route to object.
+- Preserve the solo experience, personal topology, governed matchmaking and persistent narrative machine. A meeting opens a topic. It does not open a blank chat box.
+- Keep the founder’s public_keys(sum) notation. Interpret it as weighted acceptance over authenticated contributions. Separate the personal_key metaphor, private ledgers, replicas and actual signing keys.
+- Show a concrete encounter before abstracting. Connect important claims to a chapter or sketch ID. Do not invent missing handwriting or declare the T/U notation settled.
+- Use synthetic data for prototypes. Keep personal notes and credentials out of the repository. Treat archived examples as reference material. Learning a firing rate does not grant permission to act.
+- For code changes run python3 -m unittest discover -s example -v and python3 example/encounter.py. Describe actual results and untested boundaries. If execution is unavailable, state that clearly.
+- Keep cloud experiments isolated. Do not contact people, publish private content, run live elections or deploy a service as a side effect of testing.
+
+
+================================================================
+02   docs/00-founder.md
+================================================================
+
+# 00 / The founding language
+
+These excerpts preserve the original phrasing of the design brief. The passages are separate, in their original order. They are here so a new collaborator can hear the intent before working with the proposed interpretation.
+
+## The stack
+
+> axioms → social.code → fully agent managed code (e.g. rust / python)
+
+> public_keys(sum) = social.code implementation of the accepted community axioms.
+
+## A person has to take a position
+
+> To have interactions with people you must first define axioms, once you have defined an axiom you gain n dimentional topolgy.
+
+> The social code is created by memebers within that community discussing different social.code.
+
+> Certain people will reject certain interpretations, so too will certain agents.
+
+## The interaction is made
+
+> person A's axiom overlaps in the simulated personal topology (a users personal_key makes an impression on the social.space defined by social.code) and that created a topic of discussion.
+
+> But the person can't start typing in a chat box. They need to T-(U) "create a more analogue signal inspired system of creating narratives than factorio."
+
+> You need to build a system that then creates a narrative that you want in that moment. But that system doesn't dissapear. sometimes you spark that lil fella up again to for example write a default agreement that you think is fair or favorable for you or the cause of the axioims → social code.
+
+## The machine lives on
+
+> These systems you build will fire sometimes even if you are "offline" you build these social organisms, these social machines consciously, but the more you fire them, the more the online servers know when userA meets 123 rebuttal or conflict etc. there is a 64% likleyhood that their XXX system fires and the XXX system creates ii narrative.
+
+Read the last percentage as an example supplied to explain the idea. It is not a measured result.
+
+
+================================================================
+03   docs/01-intent.md
+================================================================
+
+# 01 / What can happen between two people?
+
+**Founder’s direction, edited for clarity.** This chapter restates the present brief. Scenes, names, thresholds and technical choices in the following chapters are worked proposals. The earlier notes give the project its vocabulary. Where questions remain, preserve them.
+
+Two people are online. Before either speaks, a third thing has already happened. Something decided they could meet.
+
+In social.code the people who live with that decision can examine it, argue over it, build a different version and try again. The same system that lets them meet also lets them change how meetings become possible.
+
+## Three things people make
+
+1. **Axioms.** What matters here? An axiom can be a principle such as “each person gets to answer an objection” or a primitive a person can express, such as connection. Someone must first define at least one axiom to enter social.space. A person alone can invent one, give it a sign, hear it back and revise it.
+2. **social.code.** What should happen, when, to whom, at what scale and under whose authority? People discuss rival readings of an axiom. They express them in ordinary language, signs and compact rules. A community’s accepted version specifies how to decide, meet, object, share and change those very rules.
+3. **Fully agent-managed code.** How does the rule run? Agents interpret the accepted version, write the matcher, coordinate queries and action handlers in Python, Rust or another language, and maintain tests, deployment and rollback. People steer behaviour through the first two layers. They can challenge an agent’s interpretation without having to patch its source.
+
+Axiom → social.code → agent implementation → encounter → experience → possible change to an axiom or interpretation. The return direction matters. Evidence from an encounter can start a proposal. The community still decides whether to adopt it.
+
+## The social counterpart of building things
+
+The brief uses T-(u) for the comparison with communities that maintain open-source projects and (T)-u for the socially malleable side. It also uses T-(U) in the narrative-building prompt. Retain the variants until their notation is settled. In the earlier framing U means utilitarian, T traditional. A working comparison is the pleasure of composing a working production system in Factorio. Here people compose a system whose output is a social act.
+
+Imagine the value of a machine that produces this particular offer at just the right moment. You can point to the source of a phrase, turn down its insistence, route an objection through a pause or stop the output altogether. Once you have made it, you can start it up again. The object you keep is your way of responding, with a history and a set of permissions.
+
+The older four-part loop gives this a place to live.
+
+| Movement | Earlier description | One experiment |
+| --- | --- | --- |
+| out-U | Act in an uncertain environment | The shared tool breaks before the workshop opens. |
+| in-U | Return to your store | See which spare parts and hours you have. |
+| out-T | Exchange with someone | A neighbour objects to who should do the repair. |
+| in-T | **Open** | Keep the response, rethink a symbol, remember a feeling or revise whom you trust. |
+
+The fourth movement remains a question. Try memory, private language and relationship-specific trust separately before making one of them the universal answer.
+
+## A world of different groups
+
+A group can care about axioms alone. Another can work on what a rule means in English, French or Chinese. A third might spend its time on plug sockets. Another could negotiate draft agreements between shipping companies. Each can have its own matching policy, agents, methods for choosing representatives and ways of rejecting changes. A group can import a particular revision from another group.
+
+There is no requirement that every group sit under a single global ranking. A person may be trusted to compare connector drawings and have no standing to decide the terms of a shipping dispute. A small jury, a public vote and an individual refusal do different jobs.
+
+## From being alone to a public space
+
+The notebook starts at **ss0**. It must be worth coming when nobody else is available. Play with a symbol, feed a synthetic event into the machine and compare two outcomes. Save a version. A real meeting is an invitation to move into **ss1**. **ss2** connects two people and a mediator. **ss3** is a small group. **ss4** is public space, also called the air.
+
+Rules carry upward in the earlier design. A promise to a person can still matter at a group meeting. Its contents and audience have separate permissions. A person can still decline the meeting. The older 4–12 and 13+ size boundaries are examples for WorthyWinners.
+
+## What survives a meeting
+
+In the earlier ledger vocabulary, **unconscious** means inherited rules a person has yet to examine. **Conscious** means rules they have examined or built. **Air** is what they deliberately publish. Discovery brings a rule into attention. Responding marks it examined. A separate choice shares it with named people. Publication puts a version under a group label. Adoption makes a published rule part of shared lore, the community’s history of accepted defaults.
+
+In the “steps of faith” sketch, meetings with t1 and t2 leave [aa] and [bb]. You can bring permitted parts of either to t3 while they remain private. If t3 declines, that step misses. You keep your work. The group can discuss whether the journey resets or simply pauses.
+
+## The shortest demonstration
+
+Define “a person affected by a repair deserves a reply.” Meet someone who asks who gets the first chance to fix a shared tool. Build a machine that drafts a fair proposal. Reuse it during a later objection. Show how a new interpretation changes who would have met. Trace every change back to a named community decision.
+
+See notebook pages 04, 05-A, 05-B, 05cc, 07 and 10. Related notes include sources/axioms.md, sources/stack.md, sources/steps.md and sources/handover.md.
+
+
+================================================================
+04   docs/02-governance.md
+================================================================
+
+# 02 / Who decides what the code means?
+
+## The founding equation
+
+```text
+public_keys(sum) = social.code implementation of the accepted community axioms
+```
+
+The brief imagines a private source of meaning with public pieces distributed among people. Preserve two ideas at once. Each person has a private centre that can make an impression on social.space. A community’s effective rule is reconstructed from member contributions under rules that the community can also change.
+
+**Proposed engineering reading.** Treat the sum as a weighted decision over authenticated statements. Axioms, social.code and personal_key in the social sense carry meaning. Ordinary signing keys have a smaller job. A member uses a private signing key to sign a particular statement. Other parties can verify the signature with that member’s public key. The key alone says nothing about agreement or trust. The sum does no arithmetic on cryptographic keys. See [NIST on public signature verification keys](https://csrc.nist.gov/glossary/term/public_key_public_signature_verification_key).
+
+Keep private signing material with its holder. Keep the public policy and the evidence permitted for replication as data. A person can lose a device and recover a public rule from another replica without recovering anyone’s signing key. If the founder intends a literal shared secret, that is a separate, unresolved requirement.
+
+## How a rule comes to exist
+
+1. **Start somewhere.** A founding group deliberately makes the first axiom, language, membership criteria, amendment procedure and rule for disagreements. Members explicitly accept this initial revision, G0. Record who accepted what. No earlier community policy is assumed.
+2. **Propose.** A person or group proposes a principle, a symbol or a revision. Give it a stable ID, an exact text, examples and counterexamples. A new interpretation can be proposed without changing the axiom.
+3. **Discuss.** Language groups offer readings. A domain group identifies an ambiguous case. Members try the rule privately or in an agreed simulation. Capture minority readings alongside the proposed text.
+4. **Publish and decide.** Publication makes a proposal visible. The currently accepted rules choose who decides, which weights apply, what counts as an objection, the deadline and how much support suffices. Separate votes for a new axiom and its operational reading are possible.
+5. **Implement and test.** Agents produce code tied to the exact accepted reading. A passing vote creates a mandate to implement. Production still uses the previous tested version until the release conditions are met.
+6. **Observe.** An affected person can inspect the reason for an outcome, object, propose a test and ask for a different reading. An agent can also object. Neither observation nor prediction rewrites accepted policy on its own.
+
+## One axiom, several readings
+
+| Record | Example |
+| --- | --- |
+| Axiom A.reply@1 | A person affected by a repair deserves a chance to reply. |
+| English draft | Offer each affected person a turn before closing the proposal. |
+| French draft | Avant de clore la proposition, offrir à chaque personne concernée la possibilité de répondre. |
+| Chinese draft | 在结束提案讨论前，让每位受影响的人都有机会回应。 |
+| Alternative | Wait for every person to speak before closing. |
+| Counterexample | A person explicitly declines a turn. Does the group have to wait forever? |
+
+These are sample translations. Tie each text to the same axiom ID and list its authors, language and status separately. The wording “offer” permits a person to pass. “Wait for everyone to speak” has a different test result. A language group can dispute equivalence. Pin the accepted interpretation and keep the rejected case available for review.
+
+A second rule, M.repair, decides who can meet to discuss a repair. It imports A.reply, an eligibility rule, a coordinate schema, a proximity rule and a topic rule. A separate community can interpret the same axiom through a rotating jury. Keep both versions identifiable.
+
+## A reproducible sum
+
+Suppose release R7 governs the adoption of M.repair@8. R7 imports these illustrative rules.
+
+| Rule under R7 | Meaning for this decision |
+| --- | --- |
+| members@3 | Freeze the eligible set, group and subject at the start. One current statement per member. |
+| age@1 | The longest continuous membership gets a factor of 1.5. Others get 1. Resolve a tie by granting both the factor. |
+| trusted@4 | At least two distinct eligible repair peers have endorsed this member for this subject in the frozen register. A self-endorsement never counts. |
+| multiplier@2 | x = 2 for a trusted member. Others get 1. |
+| tally@6 | Multiply the two factors. At least three people must vote yes or no. Yes needs at least 75% of all eligible weight. Abstentions stay in the denominator. |
+
+| Member | Tenure | Recognised endorsers | Weight | Vote |
+| --- | ---: | --- | ---: | --- |
+| Rae | 8 years | none | 1.5 | yes |
+| Sol | 4 years | Rae, Uma | 2 | yes |
+| Uma | 1 year | Rae | 1 | no |
+
+The total is 4.5. Support is 3.5 / 4.5 = 77.78%. Three members participated, so the proposal passes. A simple headcount would yield only 66.67%. If a different R7 had x = 1, the result would be 2.5 / 3.5 = 71.43% and the proposal would fail. Keep Uma’s objection in either result.
+
+This is one possible meaning of “oldest.” Alternatives include age of an axiom or time holding a relevant role. Membership tenure here is a design choice. A general trust score would lose the subject, scope and expiry of the relationship.
+
+## Which rule decides the rules?
+
+A proposal to change x, trust, membership or voting is itself decided using the previously accepted rules. Snapshot the dependency graph before opening a decision. Pin imports to exact group, ID and revision. If two proposed rules require each other to justify their own adoption, keep the last valid release and ask for a prior rule or an explicit founding choice. Repeating social behaviours may form loops. Definition dependencies for one decision must resolve.
+
+A ballot names the community, motion and revision, electorate snapshot, choice, member, sequence and expiry. Verify the statement and membership, reject duplicates or stale challenges, and record a receipt. A community decides whether a later valid statement replaces an earlier one before closing. The teaching example takes one final statement per member and rejects duplicates. Delegation needs subject, duration, revocation and an explicit rule against counting both delegate and principal for the same right.
+
+## Disagreement has more than one consequence
+
+- **“Do not apply this to me.”** Declining a meeting ends that invitation. Individual control over participation is distinct from authority to veto a community release.
+- **“That is the wrong reading.”** Attach the disputed input, expected effect and proposed reading. A political route can return the question to the people. A legal route in sketch 05b gives a named jury authority over a case. The names describe the sketch.
+- **“My agent refuses this implementation.”** The agent returns the rule ID, counterexample, expected and actual effects. A community may make this advisory, require a second independent reading or suspend the release. A failed runtime permission check always blocks that effect in this proposal.
+- **“We have no procedure for this.”** Report the gap. A proposed fallback keeps R7 for existing safe actions and withholds the ambiguous new action. Forking, a cooling-off interval, mediation or a new founding decision are choices to settle.
+
+A group can change its own dispute procedure. It cannot confer another group’s authority by naming it. Cross-group action needs compatible permissions or a bridge both groups have accepted. A public release should explain what changed and the permitted reasons for the result without exporting everyone’s personal ledger.
+
+Notebook anchors include 05a, 05b and 05e. The earlier rule grammar is in sources/social-code-v0.md.
+
+
+================================================================
+05   docs/03-social-space.md
+================================================================
+
+# 03 / How two people become neighbours
+
+**The founder’s premise.** Defining an axiom gives a person an n-dimensional topology. Their personal_key makes an impression on social.space. Where two impressions overlap in space and time, a topic can appear. Matching is itself a social action governed by social.code. The following coordinate model is a testable interpretation of that idea.
+
+## A point of view can have several neighbourhoods
+
+A personal topology is the set of meaningful relations and possible moves around a person. Think of one axiom as opening a family of dimensions. “A person affected by a repair deserves a reply” might open urgency, willingness to discuss and desired balance of responsibility. “Keep an agreement private” could limit which people or groups are reachable at all.
+
+The number of dimensions can vary by person, axiom, community and moment. It need not equal the number of axioms. A person can be near someone for a repair and far from them for a contract. Another group may represent nearness through a network of introductions or compatible roles, with no numerical distance. A group can even seek useful disagreement.
+
+**personal_key** is the founder’s term for the pattern a person brings. In this proposal the owner keeps definitions, machine settings, local meanings and exceptions in a private ledger. A projection discloses only the part needed for a specific purpose. **social.space** is the changing collection of these permitted impressions and their relations under a version of social.code.
+
+## The social coordinate database
+
+| Stored object | Fields the matching service needs |
+| --- | --- |
+| Dimension definition | Group, version, associated axiom, allowed values, units, meaning of missing values and comparison method |
+| Projection | Short-lived participant reference, group, schema, accepted release, declared axiom references, approved values, permitted topics, allowed uses, expiry |
+| Availability | Start and end time, mode such as live or asynchronous, scale, invitation preferences and withdrawal state |
+| Encounter | Pair of scoped references, topic ID, release ID, decision time, invitation status and reason codes |
+| Permissions | Whose authorisation, scope, permitted effect, revision, valid interval and cancellation state |
+
+A spatial coordinate here describes social relations. Physical location is unnecessary for this example. Time is an interval of availability with a versioned clock policy. For asynchronous communities, a person could leave an explicit invitation valid for a future interval. Their offline machine is never general proof that they are present.
+
+## The path from a rule to an invitation
+
+1. **Define.** Ari and Bea each define or consciously adopt A.reply@1. Require an explicit personal affirmation for adoption in this example. Without a defined axiom they can rehearse alone. They have no discoverable position yet.
+2. **Project.** Each chooses what can participate in matching. A policy handler computes comparable fields in a named schema. Index eligible projections by group, time window and axiom. Re-evaluate the exact rule on each candidate. The index is an optimisation.
+3. **Check boundaries.** Require the same authorised group or bridge, compatible rules, common permitted topic, a live interval, valid permission to be considered and no block. Missing or incomparable required dimensions yield no offer under this rule. A zero value is a real preference.
+4. **Compare.** Use the accepted community algorithm. The example uses weighted distance. A future rule might prefer contrasting viewpoints or require one willing mediator.
+5. **Raise the topic.** A mapped question connects the shared axiom to the current situation. A common symbol whose meanings disagree can itself become a question. Never expose a private statement as a reason the other person sees.
+6. **Offer.** A possibility produces a time-limited invitation. Check permission again when both accept, then open a session and issue WE.meet with the topic. A decline, withdrawal, block, policy invalidation or expiry closes the offer. Avoid disclosing which private condition failed.
+7. **Build.** Give the pair a topic and the means to build a response. There is no empty chat composer. Each controls what, if anything, leaves their machine.
+
+## A worked encounter under R8
+
+Ari is available from 10:00 to 10:15 UTC. Bea is available from 10:05 to 10:20 UTC. The live intersection is [10:05, 10:15). At 10:07 both allow consideration for the repair topic. Each has defined A.reply@1.
+
+| Dimension | Ari | Bea | Weight | Contribution |
+| --- | ---: | ---: | ---: | ---: |
+| Urgency | .80 | .70 | .50 | .050 |
+| Openness to discussion | .60 | .80 | .30 | .060 |
+| Preference for equal responsibility | .50 | .40 | .20 | .020 |
+
+The matcher sums weight × absolute difference. The distance is .130. Under R8 the maximum is .20 inclusive, so the two are near. The question is **“Who gets the first chance to fix the shared tool?”** The difference in what each thinks is fair gives them something to respond to. Nearness alone would leave the topic unspecified.
+
+Replay exactly these inputs with a maximum of .12, as in R7. The pair never gets an invitation. Replay under R8 at 10:15 and the interval has ended. Replay with one person declining and there is no session. A change to social.code changed who could meet, even though neither person changed.
+
+## Making the rule inspectable
+
+Here is a proposed extension using the earlier v0 shape. The syntax is borrowed. The targets below need new, typed action handlers.
+
+```socialcode
+rule consider_pair:
+  @scale ss1
+  @layer public
+  @group air/repair
+  when space.candidate pair
+  then match.consider pair "M.repair@8"
+
+rule open_workbench:
+  @scale ss1
+  when WE.meet topic
+  then machine.offer topic
+```
+
+The matcher checks conditions inside a single handler. Multiple v0 “when” clauses mean alternatives, so writing one clause per required permission would be wrong. The public rule requires publication and activation. WE.meet is emitted only after the two accept. An implementation should produce a decision record with the release, policy reference, topic, checks and permitted explanation. A member can challenge why a rule used seniority without receiving another person’s ledger.
+
+A separate policy governs what happens if several pairs qualify. For instance, a group could rotate the longest-waiting eligible people first and cap repeated invitations. Test who is consistently left waiting. Do not silently add an engagement objective.
+
+Notebook anchors include 01, 02, 04, 05-A, 05a, 06, 07 and 08.
+
+
+================================================================
+06   docs/04-machines.md
+================================================================
+
+# 04 / A machine you can start up again
+
+**The founder’s premise.** When two people meet, neither starts by typing in a box. A person consciously builds something that can produce the narrative they want at that moment. It remains theirs to adjust and fire again. Some of these social organisms can keep working when their owner goes offline.
+
+## The first minute
+
+Ari and Bea are looking at a shared problem. A workshop tool has broken. Ari wants a chance to repair it before the group votes on a replacement. Bea feels that she has been doing all the work.
+
+Ari hears the question raised by the match. The interface offers a connection, an objection, a focus and a possible agreement. Ari brings the objection forward, holds it for a beat, connects it to a turn for each person and sets the output to a private rehearsal. Turning up the weight of mutual responsibility changes the draft. Ari can listen, inspect the pieces, change a connection or let the signal die away.
+
+> I’d like the first chance to fix the shared tool. Could we split the work and each take a turn to reply before we decide?
+
+That sentence is one firing. The thing Ari saves is **Offer a repair**, the arrangement that made it. Bea might build a completely different response. She can decline. An unanswered proposal stays a proposal.
+
+## A signal path you can play
+
+```text
+shared question ────────────────────────────┐
+objection → strength → fading memory → gate ├→ choose terms → render → preview
+my aim ─────────────────────────────────────┘                         │
+              refusal or withdrawal → stop                 separate share choice
+```
+
+| Part | What the person controls | What the runtime does |
+| --- | --- | --- |
+| Source | Select an event, a gesture, a spoken intention or a stored rule. | Check provenance, scope and permission. |
+| Connection | Wire the objection into the offer. | Pass a typed value along an edge. |
+| Gain | How strongly should this matter? | Scale a continuous input. |
+| Memory | Should it linger for a beat, a minute or a day? | Retain and decay state on an agreed clock. |
+| Gate | How much is enough? What must stop it? | Compare with a threshold and honour vetoes. |
+| Terms | Set the aim, bounds, audience and sequence. | Select permitted clauses and fill known slots. |
+| Voice | Listen, use a symbol, a gesture or a written result. | Render one narrative and show its origin. |
+| Output | Save privately, offer to the other person or cancel. | Check the specific effect again and record its receipt. |
+
+This interpretation of “analogue” uses continuous strength, timing and feedback. A finger held longer can keep a signal alive. Releasing it lets the signal weaken. An objection can interrupt a pending output. The earlier hand vocabulary lends itself to this. Touching the thumb to the index can mean focus, middle conflict, ring connection and pinky agreement. The thumb actuates the gesture. A gesture should specify exactly which action it would accept.
+
+**Example values.** An objection arrives at strength .80. The gain is .75, with a ten-minute half-life. After t minutes the level is .80 × .75 × 2^(-t/10). The gate opens at .50 or above. At arrival .60 clears the gate. Ten minutes later .30 is too low. A fresh event or an intentional change can make the same machine useful again. These numbers illustrate one design. Other machines can combine signals, compare, group, sort, sequence, oscillate or rest.
+
+## Same encounter, three aims
+
+| Aim | Generated draft |
+| --- | --- |
+| Fair to both | I’d like the first chance to fix the shared tool. Could we split the work and each take a turn to reply before we decide? |
+| Favour my position | Could I try the repair first and have until Friday to report back? |
+| Advance the axiom | Before a vote, could everyone affected be offered a turn, including the option to pass? |
+
+Each rendering comes from visible choices. A user can reuse a machine that drafts a default agreement. Other people can counteroffer or decline. Keep draft, shared offer and mutual acceptance distinct. If a representative can edit a term under a trust rule, record who changed it and which revision the parties saw. Changing a term invalidates earlier approvals for that draft.
+
+## What persists
+
+Save a stable machine ID, author, revision, layout, connections, input types, settings, clause library, state, scope, permitted outputs, required policy revisions and version history. Separate the design from its individual runs. Let a person duplicate a machine, roll back its design, pause or retire it, inspect prior outputs and erase eligible private history.
+
+Each run records a unique event, machine revision, permitted input references, release, state before and after, outcome and a reason. Keep raw conversation out of the default record. Read an old agreement under the rules and terms in force at the time. Recheck current permissions before using it again.
+
+Constrain feedback loops with a tick delay, maximum firings, a cooldown, resource limits and a stop control. A perpetual game such as the one imagined in 05c can keep its state indefinitely while consuming no work between events. Test two machines that each answer the other. They should come to rest or be paused.
+
+## Firing while offline
+
+The owner can explicitly arm a particular revision for a particular purpose. For example, “For the next day, if an authorised objection arrives in this workshop, make me one private draft per event.” That requires the server to hold a runnable copy or a delegated subset while the device sleeps.
+
+1. An allowed event arrives. Check the owner, machine revision, event kind, group, expiry, cancellation and release.
+2. Claim a unique run for that event and revision. Evaluate approved inputs in an isolated worker with no general messaging permission.
+3. Recheck the grant and current policy when committing the result. Save the private draft and receipt together. A retried event returns the original outcome.
+4. On reconnect, show what fired, why, what was visible, what stayed private and a pause control. An expired or revoked grant stops further effects, even for queued work.
+
+A future community could define a narrow authority to send certain messages. That would need specific owner permission, recipient permission, delivery limits and a way to withdraw. The example grants **private drafts only**. It never signs an agreement, votes, publishes or impersonates a live person.
+
+## The 64% question
+
+In the brief’s example, when user A encounters rebuttal 123, machine XXX fires and produces narrative ii. To examine that claim, first define an opportunity. Count distinct eligible events of that type, in the same scope and time window, where that revision was available. Include occasions when A could have fired the machine and chose not to. Separate assisted, autonomous and manual firings.
+
+Suppose 16 of 25 comparable manual opportunities led A to fire XXX. The observed rate is 64%. If only 12 of those 16 produced narrative ii, the share of all opportunities producing ii through XXX is 12/25, or 48%. The conditional share among firings is 12/16, or 75%. These are invented observations for explanation. They do not measure a real user or establish a forecast.
+
+With opt-in history, the server could suggest the machine next time and explain the sample. Show the count and window, suppress predictions when evidence is thin, separate versions, let the user correct or clear history, and expire old evidence. Log whether the suggestion itself influenced the outcome. A likelihood grants no authority to run anything. A machine can be authorised with no history, and a 100% history can still require silence.
+
+Notebook anchors include 04, 05c, 05cc, 05e, 06, 08 and 10.
+
+
+================================================================
+07   docs/05-servers.md
+================================================================
+
+# 05 / What lives on the servers and what travels with a person
+
+**Proposed deployment.** The system below describes how the project could run. This repository contains design material and a local simulation. There is no live registry, matching service, autonomous agent fleet or deployed store of user records.
+
+## A public rule has three lives
+
+1. **Meaning.** A community registry stores versioned axioms, texts in different languages, social.code sources, imports, tests, proposals, decisions, dissent and the shared lore history.
+2. **Execution.** An agent workspace reads an accepted revision. It generates and maintains the implementation, tests it against the community examples and packages a release. Production serves one named, tested version per community and purpose.
+3. **Replication.** A member’s client stores the current accepted public material and evidence it is allowed to hold, plus the member’s personal position. A community can still inspect its rules and prior decisions while disconnected.
+
+```text
+member device                         community servers
+─────────────                         ─────────────────
+private ledger ── permitted parts ──→ projection store → matcher
+machine editor ── bounded grant ────→ event queue → runner → private inbox
+proposal ───────────────────────────→ discussion → decision → registry
+cached release ←── manifest + diff ── release store ← tests ← agent build
+personal receipt ←─────────────────── decision and execution history
+```
+
+## Concrete storage plan
+
+| Object | Authoritative online copy | Member redundancy and boundaries |
+| --- | --- | --- |
+| Axiom, reading, dependency | Versioned registry and immutable content store | Cache complete adopted texts, language variants and pinned dependencies for joined groups. |
+| Decision | Membership snapshot, policy, evidence, totals, objections and review outcome in a restricted database | Cache public decision and permitted evidence plus one’s own receipt. A private ballot requires an agreed audit process. |
+| Release | Manifest, source revision, agent description, tests, executable identifier and previous release in artifact storage | Verify release identity, keep current and previous manifests, public rules and test cases. Optionally keep the runnable evaluator. |
+| Personal ledger | Owner’s client is primary for private notes. Optional protected backup in the owner’s account. | Keep self-defined axioms, meanings, grants and machines on the owner’s devices. Other members never receive this material by default. |
+| Social coordinates | Short-lived projection store and time index | Owner can inspect and withdraw their own projection. Other users receive only agreed encounter details. |
+| Machine and runs | Versioned opt-in execution copy, restricted event queue, run journal and drafts | Synchronise the owner’s designs, versions and receipts. Keep unarmed designs local. |
+| Learning history | Optional scoped observations with expiry | Keep personal counts and correction controls. Do not copy intimate histories to every member. |
+
+One starting implementation could use a relational database for decisions, grants, projections and unique event IDs, object storage for releases, and a queue for run requests. One process can host the first version if those access boundaries are preserved. Keep authoring agents separate from the production executor. A code-generating agent needs access to a test fixture, not everyone’s private data.
+
+### What exactly can a member reconstruct?
+
+For public voting, a replica with the prior rules, frozen eligibility and trust facts, authorised signed statements and proposal can replay the weighted decision. If ballots are private, a person may only be able to check their receipt and the published totals. State that limitation in the manifest and assign a review process. Public keys alone cannot recover lost text, evidence or private state.
+
+Every joined device should be offered the accepted public bundle and its required history or an agreed checkpoint. A minimal client can retain a checkpoint and fetch older versions on demand. A voice-only user may choose an independent export or a second custodian. A server-side account on the same failed machine is insufficient redundancy.
+
+## From accepted text to running code
+
+Suppose R7 admitted pairs at distance ≤ .12. Members adopt M.repair@8, which allows ≤ .20. A release manifest might contain the following fields. These are illustrative identifiers.
+
+```json
+{
+  "group": "air/repair",
+  "release": "R8",
+  "previous": "R7",
+  "axioms": ["A.reply@1"],
+  "reading": "M.repair@8",
+  "adopted_by": "decision-42",
+  "decision_policy": ["members@3", "age@1", "trusted@4", "multiplier@2", "tally@6"],
+  "projection": "repair-coordinates@1",
+  "test_suite": "repair-cases@8",
+  "implementation": "matcher-python@8",
+  "effect_limit": "invite-only"
+}
+```
+
+An actual manifest would also pin content digests, signing identities, expiry and activation time. Keep decisions and deployments as different events.
+
+| Stage | Agent responsibility | Evidence a member can inspect |
+| --- | --- | --- |
+| Interpret | Read pinned texts and imports. Identify ambiguous claims. | Rule-by-rule reading and counterexamples |
+| Generate | Write or update the Python or Rust handlers, database query and migration. | Source diff tied to the accepted change |
+| Check | Run conformance tests, compare old and new outcomes on synthetic cases and check permission boundaries. | A .13 pair changes, a blocked pair never does |
+| Challenge | A second reading can flag a discrepancy, such as using < instead of ≤. | Failing boundary case and the community’s dispute route |
+| Stage | Run without external effects. Compare counts of new, lost and repeated matches. | Impact report and activation conditions |
+| Activate | Advance the active reference only if its parent is still current and release checks pass. | Exact release, activation receipt and previous version |
+| Maintain | Watch errors, investigate objections, revert faulty code and propose revisions. | Incident, affected decisions and replayable cases |
+
+Agents own the implementation work. The accepted policy determines which agents may release, when competing readings require review and how to halt a bad roll-out. An agent’s permission to write a matcher does not imply permission to change the vote that authorised it. Agent selection, tests and review rules are themselves candidates for social.code changes under a prior revision.
+
+A community can accept code A and dispute code B even when they cite the same sentence. Require agreement on observable outcomes. A Rust implementation should take the same fixture as the Python one and produce the same reason codes, including at the boundary. Define integer units or decimal rounding, ordering, clocks, null handling and tie breaks as part of the contract.
+
+## Failure and recovery
+
+- **Disconnect.** The owner keeps building and rehearsing with the cached release. Display its age. Queue a proposal with its parent revision. A stale copy cannot authorise a fresh outward effect.
+- **Reconnect.** Obtain the latest accepted manifest and missing history from the server or an authorised peer. Verify the lineage from a known release. Reconcile local changes by stable IDs. If a parent changed, offer a replay or a new proposal. Never silently reinterpret a recorded decision.
+- **Divergence.** If peers provide incompatible successors, keep the last agreed state, pause contested actions and invoke the group’s dispute process. A deliberate fork gets a new identity and an explicit choice to join.
+- **Server loss.** Retain independent backups of the registry, restricted decision evidence and permitted owner backups. Restore to a clean environment, replay releases, compare with member-held manifests and test the active version before resuming. Member copies alone may lack private ballots or histories.
+- **Lost device.** Revoke that signing identity and its sessions, use the previously chosen recovery procedure, register the replacement and recover permitted data. Without an owner backup, private machine state can be lost. Other people’s public keys cannot restore it.
+- **Faulty rollout.** Pause effects. Move service to the last compatible safe implementation or halt the affected feature. Preserve adoption history. A technical rollback cannot silently repeal an axiom. If R7 is no longer authorised, an R8 repair must pass checks before resuming.
+- **Privacy and withdrawal.** Keep public version history separate from erasable private content. Expire projections and events, purge withdrawn grants, minimise retained receipts and record the time when backup copies age out. A public copy another person has saved cannot reliably be recalled.
+
+Before a live pilot, decide who holds recovery authority, what must be public, who may audit ballots, how long each class of data survives and what to do when a person cannot be reached. Test restoration, cancellation during a run, contention between releases and refusal by an agent. The simulation makes no security or availability guarantee.
+
+
+================================================================
+08   docs/06-build.md
+================================================================
+
+# 06 / What to build first
+
+## The first complete experience
+
+A person alone can define an axiom, create a symbol, arrange a machine and listen to a result. A second person changes what is possible. Together they can inspect the reason for the encounter, produce different narratives, reach no agreement and still leave with something usable. They can challenge the meeting rule using the same medium.
+
+The supplied Python example is a deterministic model of parts of that experience. It consumes a completed decision fixture. It does not interpret arbitrary natural language, parse v0, train a model, persist secrets, authenticate a ballot, run a live agent or offer a user interface.
+
+## First cloud session
+
+Run these commands from the repository root with Python 3.10 or later. No third-party packages are needed.
+
+```sh
+python3 example/encounter.py
+python3 -m unittest discover -s example -v
+```
+
+Look for R8, a distance of 0.1300, a meeting about the shared tool, a private draft, a quiet result ten minutes later and three observed rates. Decimal values in the trace are printed as strings. Clock values are minutes from midnight UTC on the example day. The offline exercise is a replay of a separate authorised workshop event. It does not assume the meeting is still open.
+
+Copy the fixture to experiment, or edit and revert it in a branch. The tests expect the original fixture.
+
+| Change in example/repair.json | Expected effect |
+| --- | --- |
+| Change policy.trust_multiplier to "1" | Adoption fails. R7 remains active. |
+| Set proposed.dispute_hold to true | Adoption succeeds. Activation waits. |
+| Set proposed.radius to "0.13" | The pair still qualifies on the boundary. |
+| Set people[1].accept to false | No shared topic or live rehearsal. The independent workshop grant remains separate. |
+| Set machine.aim to "axiom" | Rehearse a proposal that offers everyone a turn. In production, edits create a new revision that must be rearmed. |
+| Set grant.revoked to true | Offline work stops, and the live rehearsal remains possible. |
+
+## Ordered experiments
+
+1. **Build the solo instrument.** One touch or voice input per turn. Show the connection, gain, time, gate, terms and output. Let the owner preview, save, reopen, duplicate and pause a machine. Compare two attempts without another person online. No free-text chat composer.
+2. **Add a second simulated participant.** Show only the reason both permitted. Accept or pass on each side. Let one person change their projection. Let either withdraw during the invitation. Demonstrate a missed step without deleting prior work.
+3. **Make the rule editable.** Read a proposed change back in plain language. Preserve the exact revision and alternative reading. Let sample members decide using the current policy. Let an agent raise the equality counterexample. Compare release outcomes before activation.
+4. **Persist and recover.** Store two simulated owner ledgers separately. Pin releases, sync allowed parts to replicas and resume after a disconnect. Prove a stale copy cannot authorise an effect. Exercise an interrupted write and a restore from a clean database.
+5. **Add limited offline execution.** Use a queue, an atomic unique run record, revocation checks inside the committing transaction and a review inbox. Test concurrent retries, a trigger loop, expired consent and a policy update while a draft is pending.
+6. **Only then connect real services.** Assign the people responsible for recovery, review and incident response. Review data retention, access, abuse reporting, account recovery and sandbox boundaries before recruiting participants. Keep production credentials and private ledgers outside the public repository.
+
+## Decisions for the founder and communities
+
+| Question | Current experiment | What a different answer changes |
+| --- | --- | --- |
+| What counts as defining an axiom? | Explicitly affirm a new or inherited one. | Requiring original wording changes onboarding and eligibility. |
+| How does an axiom create dimensions? | A versioned schema projects permitted values. | A graph of roles changes both queries and explanations. |
+| Why are two people near? | Shared principle, compatible time and proximity. | Productive disagreement may require a minimum difference too. |
+| Which person or rule is oldest? | Longest continuous membership in the group. | Age of a rule rewards continuity of ideas instead. |
+| Who defines trust? | Eligible peers endorse within a subject. | A jury or delegation model changes the authority behind the vote. |
+| What does refusal block? | A person can stop their encounter. A disputed build can be held. | A veto, abstention and fork require different remedies. |
+| What is the fourth movement, in-T? | Try saving a personal response. | Memory, dreams, trust and private language remain live alternatives. |
+| What can a sleeping machine do? | Save a private draft when armed. | Sending, voting and committing need separate authority and failure handling. |
+| Who may see the evidence? | Public rules plus scoped receipts. | Private ballots restrict independent replay. |
+| How do groups share a language? | Each reading cites an axiom ID and cases. | Disputed translations may require separate branches or a bridge. |
+
+## A useful test for every new rule
+
+Give one short scene where the new interpretation changes an outcome, one where it must leave the outcome alone, one boundary case and one refusal. Record who proposed it, which revision decided it, what the agent changed and how the people affected can see and challenge the result.
+
+
+================================================================
+09   photos/README.md
+================================================================
+
+# Notebook index
+
+The 18 JPEGs preserve the original bytes of the labeled December 2026 photos. Short filenames make the collection easier to open on phones. Original labels are reproduced below, including their spelling. Two different labels begin with 05. The suffixes A and B distinguish them here. The photo guide turns pages for readability without changing these files.
+
+Blue indicates vision or experience, pink marks rules and operations, green denotes marketing, and thin pen or pencil holds detail. Labels sometimes contain more information than the page. The second paragraph under each photo is an interpretation or question.
+
+The 16 photos in the corresponding WhatsApp archive are all represented. Fourteen were identical files. Two matched the decoded pixels of 05d and 08 before applying orientation. The separately labeled 09 and 10 complete this set. A loose unnumbered “21.42.43” copy matches 05a. No duplicate views have been counted as extra pages.
+
+## [01 · Who holds status?](01-status.jpeg)
+
+A king, a possible council and several ranks sit on a grid. The little triangles group people differently at the bottom.
+
+Change the rule for who gets seen. Does the same person still look powerful?
+
+Original label `01_status simulation - social hierarchy built via social.code.jpeg`
+
+## [02 · Groups make status visible](02-public-space.jpeg)
+
+Pink handwriting links automation to the layering and grouping of social status. The blue lettering runs the other way.
+
+Ask which rule assigned this person a place in public.space, and who can change it.
+
+Original label `02_public.space groups-sequencing-.jpeg`
+
+## [03 · A reason to simulate](03-layering.jpeg)
+
+A green note proposes using a clip to explain why the author wanted to build a social simulation.
+
+Use this pitch to ask what a different social algorithm would have made possible.
+
+Original label `03_marketing pin using wow forever clips to demonstrate social layering.jpeg`
+
+## [04 · Making a symbol](04-language.jpeg)
+
+Time, focus and symbols appear above a drawing that moves between an environment and a dream.
+
+Someone can give a symbol a private meaning. What survives when a second person uses it differently?
+
+Original label `04_language equals social code.jpeg`
+
+## [05-A · Connection as an axiom](05-A-connection.jpeg)
+
+Dots, links and repeated groupings lead to labels. The margin invites the reader to combine axioms.
+
+Hold the points fixed. Change the pattern of links. Which new thing can the group now do?
+
+Original label `05_axiom_connection_connection grouping example to start building in worthy winners.jpeg`
+
+## [05-B · A system looks at itself](05-B-ruleset.jpeg)
+
+The social ruleset sits below an unfinished loop. Scales appear as a pair, a triangle and a larger group.
+
+The rules that formed a group can become the next subject the group works on.
+
+Original label `05_social ruleset-social code.jpeg`
+
+## [05a · From rules to networks](05a-sequences.jpeg)
+
+A programming language sets guardrails for automation. A group and a sequence lead to constellations of points.
+
+Trace a single rule through a public arrangement into the choices a person can see.
+
+Original label `05a_social_ruleset_social code affects public space which effects social interaction and personal preference.jpeg`
+
+## [05b · Who gets to decide?](05b-jurisdiction.jpeg)
+
+A jury sits inside a larger population. Two routes lead to a vote, one political and one legal.
+
+A community can choose a jury for a dispute while keeping changes to the general rule with its members.
+
+Original label `05b_political-legal binary people vote vs jury.vote (social.code grouping for different conflict.resolution).jpeg`
+
+## [05c · Interactions teach the system](05c-preference.jpeg)
+
+The page connects user actions to the preferences the system builds and to the mechanics of power.
+
+Keep a record of what happened distinct from what a person authorises next. The filename adds the private ledger.
+
+Original label `05c_social_ai_user interactions can build social.code the juristiction lives in the private.ledger of each user - social.code can be perpetual like chess or go states that loop.jpeg`
+
+## [05cc · Building through the system](05cc-social-ai.jpeg)
+
+The small slip reads Social AI. The longer label describes people working through mediated voice to inspect and edit the system itself.
+
+Can a pair inspect the match rule, propose a revision and try it in the same medium?
+
+Original label `05cc_social_ai_you build with human interaction via mediated voice - that which you build through can itself be seen, inspected, changed, edited, built via the same system starting with worthy winners statu.jpeg`
+
+## [05d · What carries upward?](05d-scale.jpeg)
+
+Two solo questions lead into one-to-one speech, mediation, a small group and a public space.
+
+A promise may still matter in a larger room. Moving rooms need not give everyone its contents.
+
+Original label `05d_scale_rule_for worthy winners scale carries over the rules of previous scales ss equals social scale eg ss2 is mediation which is 3 users all connected to one another.jpeg`
+
+## [05e · Who can edit an agreement?](05e-contract.jpeg)
+
+The note links a contract to a lawyer and high trust. The label considers utilitarian or traditional forms of trust.
+
+Let a representative revise a draft. Make the separate decision to accept it visible to both parties.
+
+Original label `05e_contract_edited_by_high_trust.utilitarian-or-traditional.jpeg`
+
+## [05z · Being called to answer](05z-answer.jpeg)
+
+The green underline frames a personal experiment in social punishment. The label gives the idea a name.
+
+Use it to test limits. Who can issue a challenge, hear an objection or stop an unwanted encounter?
+
+Original label `05z_marketing_cuffed and answer - social punishment - made to answer for your actions.jpeg`
+
+## [06 · Define yourself](06-define.jpeg)
+
+A voice meets a device. Hello, it’s me, I accept and begin appear as distinct moves.
+
+Give each move a specific object. Accepting a rule, meeting someone and publishing have different effects.
+
+Original label `06_marketing_define yourself - define who you are I.accept and I.begin are social.code examples that execute code or a social experience.jpeg`
+
+## [07 · A reason to come alone](07-solo.jpeg)
+
+The note insists that the system must first work at scale zero and then grow one scale at a time.
+
+Let someone build, play and save a response before a single other person arrives.
+
+Original label `07_vision_this service MUST be fun on scale.0 when there are no other users available and smoothly transition to scale.1 where there is someone available - this is the no.1 counter to reverse network effectskiller.jpeg`
+
+## [08 · Two ears, one WE](08-two-ears.jpeg)
+
+Two people, a device and public space are linked by arrows. The filename names WE.leftEar and WE.rightEar.
+
+Test the rule by tracing a signal from one ear to the other. What visible change is allowed beyond the pair?
+
+Original label `08_social_code_example_public_space_diagram connecting two lines to two people working togeather in person is called WE.leftEar and .rightear a social.code example.jpeg`
+
+## [09 · How far does it travel?](09-reach.jpeg)
+
+Concentric marks, a range from zero to one hundred and a social force requirement describe the reach of a design.
+
+A private draft, a shared proposal and an adopted default affect different people. Test permission at every step.
+
+Original label `09_socially_aware_design guardrails_civil.radiation.standards - the network be designed in accordace to the rules of the collective private.ledgers.jpeg`
+
+## [10 · Steps of faith](10-steps.jpeg)
+
+Two earlier encounters leave entries [aa] and [bb]. A third person can take up a private rule. A missed step returns the journey to the ground floor.
+
+Keep the machine when a step fails. A new partner can try an authorised part without making the whole ledger public.
+
+Original label `10_vision_steps of faith not leaps of faith - execute private.ledger code with person t3 before it is public - player journey and missed social execution.jpeg`
+
+
+================================================================
+10   example/repair.json
+================================================================
+
+{
+  "community": "air/repair",
+  "axiom": {
+    "id": "A.reply@1",
+    "text": "A person affected by a repair deserves a chance to reply."
+  },
+  "topic": "Who gets the first chance to fix the shared tool?",
+  "prior": {
+    "release": "R7",
+    "rule": "M.repair@7",
+    "radius": "0.12"
+  },
+  "proposed": {
+    "release": "R8",
+    "rule": "M.repair@8",
+    "radius": "0.20",
+    "tests_passed": true,
+    "dispute_hold": false
+  },
+  "policy": {
+    "longest": "1.5",
+    "trust_endorsements": 2,
+    "trust_multiplier": "2",
+    "quorum": 3,
+    "support": "0.75"
+  },
+  "members": [
+    {
+      "name": "Rae",
+      "years": 8,
+      "endorsed_by": []
+    },
+    {
+      "name": "Sol",
+      "years": 4,
+      "endorsed_by": [
+        "Rae",
+        "Uma"
+      ]
+    },
+    {
+      "name": "Uma",
+      "years": 1,
+      "endorsed_by": [
+        "Rae"
+      ]
+    }
+  ],
+  "ballots": [
+    [
+      "Rae",
+      "yes"
+    ],
+    [
+      "Sol",
+      "yes"
+    ],
+    [
+      "Uma",
+      "no"
+    ]
+  ],
+  "clock_minute": 607,
+  "axes": {
+    "urgency": "0.50",
+    "openness": "0.30",
+    "equal_share": "0.20"
+  },
+  "people": [
+    {
+      "name": "Ari",
+      "axioms": [
+        "A.reply@1"
+      ],
+      "group": "air/repair",
+      "available": [
+        600,
+        615
+      ],
+      "projection": true,
+      "blocked": false,
+      "accept": true,
+      "values": {
+        "urgency": "0.80",
+        "openness": "0.60",
+        "equal_share": "0.50"
+      }
+    },
+    {
+      "name": "Bea",
+      "axioms": [
+        "A.reply@1"
+      ],
+      "group": "air/repair",
+      "available": [
+        605,
+        620
+      ],
+      "projection": true,
+      "blocked": false,
+      "accept": true,
+      "values": {
+        "urgency": "0.70",
+        "openness": "0.80",
+        "equal_share": "0.40"
+      }
+    }
+  ],
+  "machine": {
+    "id": "offer-repair@1",
+    "owner": "Ari",
+    "group": "air/repair",
+    "trigger": "objection",
+    "gain": 0.75,
+    "half_life_minutes": 10,
+    "gate": 0.5,
+    "aim": "fair",
+    "clauses": {
+      "fair": [
+        "I’d like the first chance to fix the shared tool.",
+        "Could we split the work and each take a turn to reply before we decide?"
+      ],
+      "self": [
+        "Could I try the repair first and have until Friday to report back?"
+      ],
+      "axiom": [
+        "Before a vote, could everyone affected be offered a turn, including the option to pass?"
+      ]
+    }
+  },
+  "event": {
+    "id": "evt-123",
+    "group": "air/repair",
+    "kind": "objection",
+    "strength": 0.8,
+    "minute": 610
+  },
+  "grant": {
+    "owner": "Ari",
+    "machine": "offer-repair@1",
+    "release": "R8",
+    "group": "air/repair",
+    "kind": "objection",
+    "start": 608,
+    "end": 2048,
+    "revoked": false,
+    "effect": "private_draft"
+  },
+  "manual_history": {
+    "opportunities": 25,
+    "firings": 16,
+    "narrative_ii": 12
+  }
+}
+
+
+================================================================
+11   example/encounter.py
+================================================================
+
+"""A deterministic walk through one social.code interpretation. Python 3.10+.
+
+All facts, ballots and grants are synthetic, local and assumed authenticated.
+There is no network, automatic release, geolocation, account or message delivery.
+"""
+from decimal import Decimal as D
+import json
+from pathlib import Path
+
+
+def load_case():
+    return json.loads(Path(__file__).with_name("repair.json").read_text(encoding="utf-8"))
+
+
+def tally(case):
+    """Use the frozen prior policy. Endorsements and ballots are different."""
+    members, policy = case["members"], case["policy"]
+    names = {m["name"] for m in members}
+    if not names or len(names) != len(members):
+        raise ValueError("invalid electorate")
+    votes = {}
+    for who, choice in case["ballots"]:
+        if who not in names or who in votes or choice not in ("yes", "no"):
+            raise ValueError("unknown member, duplicate ballot or invalid choice")
+        votes[who] = choice
+    oldest = max(m["years"] for m in members)
+    weights = {}
+    for member in members:
+        who = member["name"]
+        peers = (set(member["endorsed_by"]) & names) - {who}
+        senior = member["years"] == oldest
+        trusted = len(peers) >= policy["trust_endorsements"]
+        weights[who] = (D(policy["longest"]) if senior else D(1)) * (
+            D(policy["trust_multiplier"]) if trusted else D(1))
+    total = sum(weights.values())
+    yes = sum((weights[n] for n in votes if votes[n] == "yes"), D(0))
+    adopted = len(votes) >= policy["quorum"] and yes >= total * D(policy["support"])
+    return dict(weights=weights, yes=yes, total=total, adopted=adopted)
+
+
+def active_release(case, decision):
+    proposal = case["proposed"]
+    if decision["adopted"] and proposal["tests_passed"] and not proposal["dispute_hold"]:
+        return proposal
+    return case["prior"]
+
+
+def encounter(case, release):
+    """Private test trace. Never expose a participant's rejection reason to a peer."""
+    a, b = case["people"]
+    if a["name"] == b["name"]:
+        return {"outcome": "same person"}
+    for person in (a, b):
+        if not person["axioms"]:
+            return {"outcome": "solo only"}
+        if (case["axiom"]["id"] not in person["axioms"]
+                or person["group"] != case["community"]
+                or not person["projection"] or person["blocked"]):
+            return {"outcome": "ineligible"}
+        start, end = person["available"]
+        if not start <= case["clock_minute"] < end:
+            return {"outcome": "outside time window"}
+    weights = {k: D(v) for k, v in case["axes"].items()}
+    if sum(weights.values()) != 1 or min(weights.values()) < 0:
+        raise ValueError("invalid dimension weights")
+    distance = D(0)
+    for axis, weight in weights.items():
+        x, y = (p["values"].get(axis) for p in (a, b))
+        if x is None or y is None:
+            return {"outcome": "missing dimension"}
+        if not (0 <= D(x) <= 1 and 0 <= D(y) <= 1):
+            raise ValueError("coordinate outside [0,1]")
+        distance += weight * abs(D(x) - D(y))
+    result = {"distance": distance, "rule": release["rule"]}
+    if distance > D(release["radius"]):
+        return dict(result, outcome="too far")
+    if not (a["accept"] and b["accept"]):
+        return dict(result, outcome="offer closed")
+    return dict(result, outcome="meeting", topic=case["topic"])
+
+
+def compose(machine, event, minute):
+    """Local rehearsal or private calculation. A string is a draft only."""
+    if machine["trigger"] != event["kind"] or machine["group"] != event["group"]:
+        return None
+    age = minute - event["minute"]
+    if age < 0 or machine["half_life_minutes"] <= 0 or not 0 <= event["strength"] <= 1:
+        return None
+    level = event["strength"] * machine["gain"] * (2 ** (-age / machine["half_life_minutes"]))
+    if level < machine["gate"]:
+        return None
+    return {"level": round(level, 4), "draft": " ".join(machine["clauses"][machine["aim"]])}
+
+
+def authorised(case, release, minute):
+    g, m, event = case["grant"], case["machine"], case["event"]
+    return (not g["revoked"] and g["start"] <= event["minute"] <= minute < g["end"]
+            and g["machine"] == m["id"] and g["owner"] == m["owner"]
+            and g["kind"] == event["kind"] == m["trigger"]
+            and g["group"] == event["group"] == m["group"] == case["community"]
+            and g["release"] == release["release"] and g["effect"] == "private_draft")
+
+
+def offline(case, minute, journal, before_save=None):
+    """One local worker. This later event has its own scope, separate from a live match."""
+    def permitted():
+        return authorised(case, active_release(case, tally(case)), minute)
+
+    if not permitted():
+        return {"outcome": "not authorised"}
+    key = (case["machine"]["owner"], case["machine"]["id"], case["event"]["id"])
+    if key in journal:
+        return journal[key]
+    draft = compose(case["machine"], case["event"], minute)
+    if before_save is not None:
+        before_save()  # test a revocation between computation and commit
+    if not permitted():
+        return {"outcome": "not authorised"}
+    receipt = dict(outcome="private draft", **draft) if draft else {"outcome": "quiet"}
+    journal[key] = receipt
+    return receipt
+
+
+def rates(history):
+    n, f, ii = (history[k] for k in ("opportunities", "firings", "narrative_ii"))
+    if not 0 <= ii <= f <= n:
+        raise ValueError("inconsistent observation counts")
+    return {"fired": f / n if n else None, "ii": ii / n if n else None,
+            "ii_given_fired": ii / f if f else None}
+
+
+def run(case):
+    decision = tally(case)
+    active = active_release(case, decision)
+    now = case["event"]["minute"]
+    live = encounter(case, active)
+    trace = {"decision": decision, "active": active["release"],
+             "under_previous": encounter(case, case["prior"]), "under_active": live}
+    if live["outcome"] == "meeting":
+        trace["rehearsal"] = compose(case["machine"], case["event"], now)
+    # A separate, pre-authorised workshop event can arrive even without a meeting.
+    trace["offline_replay"] = offline(case, now, {})
+    trace["ten_minutes_later"] = compose(case["machine"], case["event"], now + 10)
+    trace["observed_only"] = rates(case["manual_history"])
+    return trace
+
+
+if __name__ == "__main__":
+    print(json.dumps(run(load_case()), default=str, ensure_ascii=False, indent=2))
+
+
+================================================================
+12   example/test_encounter.py
+================================================================
+
+import unittest
+from decimal import Decimal as D
+
+from encounter import active_release, compose, encounter, load_case, offline, rates, run, tally
+
+
+class RepairCase(unittest.TestCase):
+    def setUp(self):
+        self.c = load_case()
+        self.a, self.b = self.c["people"]
+        self.m = self.c["machine"]
+
+    def match(self):
+        return encounter(self.c, self.c["proposed"])["outcome"]
+
+    def test_decision_and_replay(self):
+        r = run(self.c)
+        self.assertEqual((r["decision"]["yes"], r["decision"]["total"]), (D("3.5"), D("4.5")))
+        self.assertEqual(r["active"], "R8")
+        self.assertEqual(r["under_previous"]["outcome"], "too far")
+        self.assertEqual(r["under_active"]["distance"], D(".13"))
+        self.assertEqual(r["under_active"]["topic"], self.c["topic"])
+
+    def test_multiplier_can_flip_decision(self):
+        self.c["policy"]["trust_multiplier"] = "1"
+        self.assertEqual(run(self.c)["active"], "R7")
+
+    def test_trust_is_distinct_eligible_peers_only(self):
+        self.c["members"][1]["endorsed_by"] = ["Rae", "Rae", "Sol", "unknown"]
+        self.assertEqual(tally(self.c)["weights"]["Sol"], 1)
+
+    def test_abstention_stays_in_total(self):
+        self.c["ballots"].pop()
+        decision = tally(self.c)
+        self.assertEqual(decision["total"], D("4.5"))
+        self.assertFalse(decision["adopted"])
+
+    def test_duplicate_or_unknown_vote_refused(self):
+        for who in ("Rae", "nobody"):
+            self.c["ballots"].append([who, "yes"])
+            with self.assertRaises(ValueError):
+                tally(self.c)
+            self.c["ballots"].pop()
+
+    def test_acceptance_and_activation_are_separate(self):
+        for flag, value in (("dispute_hold", True), ("tests_passed", False)):
+            case = load_case()
+            case["proposed"][flag] = value
+            self.assertTrue(tally(case)["adopted"])
+            self.assertEqual(active_release(case, tally(case))["release"], "R7")
+
+    def test_axiom_and_shared_topic_required(self):
+        self.b["axioms"] = []
+        self.assertEqual(self.match(), "solo only")
+        self.b["axioms"] = ["other"]
+        self.assertEqual(self.match(), "ineligible")
+
+    def test_proximity_is_inclusive(self):
+        self.c["proposed"]["radius"] = ".13"
+        self.assertEqual(self.match(), "meeting")
+        self.c["proposed"]["radius"] = ".1299"
+        self.assertEqual(self.match(), "too far")
+
+    def test_time_is_half_open(self):
+        for minute, ok in [(604, False), (605, True), (614, True), (615, False)]:
+            self.c["clock_minute"] = minute
+            self.assertEqual(self.match() == "meeting", ok)
+
+    def test_no_default_for_missing_dimension(self):
+        del self.a["values"]["urgency"]
+        self.assertEqual(self.match(), "missing dimension")
+
+    def test_block_withdrawal_decline_and_scope(self):
+        for field, value in (("blocked", True), ("projection", False),
+                             ("accept", False), ("group", "other")):
+            case = load_case()
+            case["people"][1][field] = value
+            trace = run(case)
+            self.assertNotIn("topic", trace["under_active"])
+            self.assertNotIn("rehearsal", trace)
+
+    def test_signal_and_reuse(self):
+        event = self.c["event"]
+        self.assertEqual(compose(self.m, event, 610)["level"], .6)
+        self.assertIsNone(compose(self.m, event, 620))
+        self.m["aim"] = "self"
+        self.assertIn("Friday", compose(self.m, event, 610)["draft"])
+        self.assertIsNone(compose(self.m, dict(event, kind="praise"), 610))
+
+    def test_offline_delivery_is_private_and_idempotent(self):
+        log = {}
+        first = offline(self.c, 610, log)
+        self.assertEqual(first["outcome"], "private draft")
+        self.assertEqual(offline(self.c, 630, log), first)
+        self.assertEqual(len(log), 1)
+
+    def test_grant_checked_at_both_ends(self):
+        log = {}
+        def revoke():
+            self.c["grant"]["revoked"] = True
+        self.assertEqual(offline(self.c, 610, log, revoke)["outcome"], "not authorised")
+        self.assertEqual(log, {})
+
+    def test_no_offline_privilege_expansion(self):
+        for key, value in (("owner", "Bea"), ("group", "other"), ("release", "R7"),
+                           ("machine", "changed"), ("effect", "send"), ("end", 610),
+                           ("start", 611), ("kind", "other"), ("revoked", True)):
+            self.c["grant"] = dict(load_case()["grant"], **{key: value})
+            self.assertEqual(offline(self.c, 610, {})["outcome"], "not authorised")
+
+    def test_prediction_cannot_grant_permission(self):
+        self.c["manual_history"] = {"opportunities": 25, "firings": 25, "narrative_ii": 25}
+        self.c["grant"]["revoked"] = True
+        self.assertEqual(run(self.c)["offline_replay"]["outcome"], "not authorised")
+
+    def test_three_denominators(self):
+        self.assertEqual(rates(self.c["manual_history"]),
+                         {"fired": .64, "ii": .48, "ii_given_fired": .75})
+        self.assertIsNone(rates(dict(opportunities=0, firings=0, narrative_ii=0))["fired"])
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+================================================================
+13   sources/README.md
+================================================================
+
+# Earlier project material
+
+These are historical working notes from MinimallyStimulatingInterfaces and its WorthyWinners project. They explain where the architecture came from. Their phone service, numbers, product tasks, hardware and lore schedule belong to that design. The present system can support other communities and interfaces. A reference to a task, module or game in a note is no evidence it has shipped.
+
+| Source title | Local reading copy |
+| --- | --- |
+| AXIOMS.md | [axioms.md](axioms.md) |
+| Abstraction Stack - vibe to binary.md | [stack.md](stack.md) |
+| Social Code v0.md | [social-code-v0.md](social-code-v0.md) |
+| Social Code Examples.md | [examples.md](examples.md) |
+| Ledgers - air, conscious, unconscious.md | [ledgers.md](ledgers.md) |
+| Social Scales.md | [scales.md](scales.md) |
+| Steps of Faith.md | [steps.md](steps.md) |
+| Socially Aware Design Guardrails.md | [guardrails.md](guardrails.md) |
+| How a call builds social code.md | [call.md](call.md) |
+| HANDOVER.MD | [handover.md](handover.md) |
+
+**Editorial scope.** Wording is retained with normalized whitespace. The AXIOMS external source list, unresolved image embeds and a separate distribution proposal at the end of HANDOVER are omitted. See the [indexed original notebook](../photos/README.md) for the actual sketches. Double brackets in the text are historical notebook cross-references. Some point outside this collection. The handover is an excerpt. Do not treat these notes as instructions for handling private data.
+
+**Read differences deliberately.** A v0 rule may react to speech. For a new match, speech or gestures now shape a reusable machine first. Earlier discovery could surface a topic automatically. Here that can happen inside a permitted encounter without disclosing a private rule. The earlier phone architecture used a phone number internally. The new proposal keeps contact data out of public records. The draft example library uses some actions beyond the v0 built-ins and includes a streak example in tension with the attention guardrail. It is a design catalogue, not an executable test suite.
+
+
+================================================================
+14   sources/handover.md
+================================================================
+
+Key for notes:
+
+Blue pen = the vision / UX 
+Thin pen or pencil = details 
+green marker = marketing
+pink pen = operations / rules / systems
+
+Design Question:
+1. what is the gameplay loop? 
+	A: Gameplay loops are built using social.code
+		i: building starts with a higher level grouping (building block) what we have put togeather inside the social space by having intentional interactions, over the phone line system, to make the creation of social codes that build WorthWinners. Making it easier for us to itterate and easier for other users to build into and expand 
+		
+		
+		
+Vision: 
+Once the technical infrastructure is built, social systems can be built via user interaction. 
+The entire "game"(from the perspective of marketing) automatically built in the background. If its slop, then you need to improve it. You can see the mechanics in the social space and attempt to come up with propositions to improve it
+	live example: "the solution is built on my private.ledger.md I can upload it if you just give me permissions (permissions will be a socially editable social.code ruleset either carried over from a previous scale or unique to this community"
+
+
+================================================================
+15   sources/axioms.md
+================================================================
+
+# AXIOMS
+
+Working notes for Social Aware Design and its application in WorthyWinners and Haggle 2. “Axiom” carries two meanings in these notes. It can mean a symbol players can use and combine, or a principle that guides the design of the social ruleset. An operation is something a person, group or interface does with an expression, a relationship or a choice.
+
+## Social operations
+
+| Operation | What changes | Example |
+| --- | --- | --- |
+| **Focus** | Available energy is directed toward a represented point. | A player directs focus inward toward a thought or outward toward another person, a song or a shared topic. |
+| **Compare** | Differences or similarities between points become apparent. | Comparing several expressions reveals possible groupings. |
+| **Sort** | Items take a relative order under a criterion. | A community puts one expression first and another second. |
+| **Group** | People or expressions acquire shared membership. | Players collect related expressions or form a small group around a shared activity. |
+| **Sequence** | Actions or outputs unfold in an order. | An event happens, someone responds, and the response changes what follows. |
+| **Layer** | Groups, roles or ranks occupy different levels. | The status simulation places people and roles across high, mid and low status. |
+| **Label** | A person, action or state gains a name or visible sign. | The interface marks that a prior agreement matters to the current exchange. |
+| **Combine** | Symbols are assembled into an expression. | A player combines familiar signs to respond to what just happened. |
+| **Connect** | A relationship forms between people or groups. | One player brings someone else into an exchange, extending the network. |
+| **Vote** | Individual judgements feed into a collective decision. | A digital town square chooses which expressions it wants to elevate. |
+| **Resolve conflict** | A dispute or decision goes to a group under a rule for who gets to decide. | The 05b sketch shows a people’s vote and a jury vote as two routes. |
+| **Preserve** | Part of an interaction survives its end. | A commitment still affects a later exchange after both players have left the original encounter. |
+| **Propagate** | An effect reaches people beyond the original interaction. | A participant brings a trusted contact into the next round. |
+| **Scale** | The level at which a point or group is viewed changes. | Scale in to see who or what makes up a group. Scale out to see which group a point belongs to. In play, the interaction can also grow from a pair to a public space. |
+
+Sorting, grouping and sequencing are the three operations you explicitly named together when discussing how culture forms. The other entries use labels from the sketches and related conversations, with some consolidated under a single verb.
+
+## Working principles
+
+### Focus = available energy directed toward a represented point
+
+This is a compact rendering of the rule recorded in the WorthyWinners discussion. *Aware Design* describes two directions for focus. Inward, it can illuminate sensations, emotions and thoughts. Outward, it can reveal differences in someone else's world. A point can be a represented moment, concept or system. A group can also become a point of focus when viewed at a wider scale.
+
+### Perspective and value shape the order
+
+In *Aware Design*, noticing differences allows comparison, comparison supports grouping, and groups help form perspectives. Perspectives and values can shape each other. The ordering changes with the value you apply. The document's example puts rock before bread by hardness, and bread before rock by nutrients.
+
+### Give expression something to respond to
+
+An event with an uncertain outcome gives players a shared reason to react. If one player has a stroke of bad luck, the other can answer with an emote or a symbol. The same response can land as curiosity, sympathy or mockery depending on the event and their history. Start with an activity players can understand and let that activity supply the context for expression.
+
+### Private meaning becomes culture through shared use
+
+A player can give a symbol a private meaning or combine symbols into an expression. Shared meaning develops as others encounter it, interpret it and use it themselves. Groups can collect expressions, sort them by what they value, sequence them in public or vote on what to surface. The mechanism that carries a private judgement into a public choice is still open.
+
+### Social code shapes the hierarchy it displays
+
+Automating the “layering & grouping of social status” makes the rules part of how status is produced. Group membership, rank and visibility can each affect who meets whom, whose response gets seen and which choices become available. Treat each of those as a design decision when writing the ruleset.
+
+### Conflict resolution depends on who gets to decide
+
+In 05b, the **political** route is a **people’s vote** and the **legal** route is a **jury vote**. The sketch draws the jury inside the larger group of people. Both routes use voting. The difference is which group is authorised to decide.
+
+### Hand mapping
+
+**Touching the thumb to a finger creates the connection.** In the current explanation, the thumb is the focused point. The finger it touches supplies the label. Thumb to pinky expresses an agreement, contract or promise, like a pinky promise.
+
+The *Project proposal* records all five labels under **Hand**.
+
+| Finger | Label in the proposal |
+| --- | --- |
+| Thumb | Electricity / power / actuation |
+| Index | Focus |
+| Middle | Konflict |
+| Ring | Connection |
+| Pinky | Agreement |
+
+The proposal assigns **Focus** to the index finger and **Connection** to the ring finger. The current explanation also uses focus to describe the thumb's role in making contact. Both formulations are recorded here so the label on the index finger and the role of the thumb remain visible.
+
+The notebook sketches give related examples in social code. The connection sketch groups linked points into patterns. The 05b sketch shows how different groups can resolve conflict. The contract sketch explores agreement through a trusted representative.
+
+### Power changes what someone else can realistically do
+
+In Haggle 2, you explored power as the ability to alter someone else's *feasible set*, meaning the choices they can realistically make in the situation. That can involve moving attention, changing behaviour or choices, creating dependency, gaining recognition, propagating an effect or making it persist. Collaboration can expand the choices people have. Leverage can also make a particular choice easier, costlier or unavailable.
+
+### A relationship can outlast an exchange
+
+A choice can “crystallise the current relationship into a state that survives the interaction.” An earlier agreement, a shared experience or a commitment can give a later encounter its stakes. Your Haggle 2 notes call for the interface to expose the one or two social facts that matter in the moment. You called this ideal **visually intuitive social implications**, or **VISI**.
+
+### Fit the social effect to the setting
+
+The guardrails sketch uses “radiation” to think about how far an interaction's effects reach and how much “social force” a design calls for. An action can have different consequences when it stays private, reaches a small group or enters a public space. Decide who can see, carry forward or act on the result at each scale. Leave room for competitive and collaborative choices as the stakes change.
+
+### Time, focus, trust and status describe different things
+
+The WorthyWinners notes explore how time spent in the system can build focus. Trust concerns a relationship and status concerns a position within a group. The idea of using trust to influence future grouping remains a design hypothesis. The earlier *Social Simulation example outline* proposes a separate mechanic where the pressure of human focus generates a current called “money”. It also sketches a chain of members accepting and sharing a point, with weighted votes for the people in that chain if it reaches the community sorter.
+
+## Open design questions
+
+- **The shared activity.** What can one player do at scale zero that also gives two players a natural reason to interact?
+- **The fourth stage.** The current loop moves from environment (**out–U**) to physical storage (**in–U**), then to social exchange (**out–T**). The role of **in–T** remains open. The notes explore memory, dreams, private symbol-making, trust and cultural judgement.
+- **Private to public.** Which expressions, votes or relationships should travel between a private space, a small group and a public space, and who decides?
+- **Progression.** What justifies moving to a larger group, and how much past context should carry into it?
+
+
+================================================================
+16   sources/stack.md
+================================================================
+
+---
+tags: [vision]
+updated: 2026-12-12
+---
+# Abstraction stack: vibe to binary
+
+| Level | What it is | Who writes it | Is it captured? |
+| --- | --- | --- | --- |
+| **Vibe** | Being human together, the feel of a room | Nobody; it happens | No, and we keep it that way |
+| **Language** | Spoken word, and physical language: hands, gesture, sign | People | Only with consent: call transcripts, hand signals through [[Hardware - light, salvage, one-of-ones]] |
+| **Social code** | Pseudocode that mediates between human intention and the agents | People, by talking; agents help phrase it | Yes: in ledgers ([[Ledgers - air, conscious, unconscious]]) |
+| **Agent code** | Rust, or whatever the runtime is written in (Python for v0) | Agents (the [[Runner]] is one) | Yes: the repository |
+| **Machine code** | Compiled instructions | Compilers | Automated |
+| **Binary** | Ones and zeros | The machine | Automated |
+
+## The two seams that matter
+1. **Language to social code.** A person says "if someone says hello, I say it's me". The line reads back `when someone.says "hello" then I.say "it's me"` and waits for "I accept". Nothing becomes code without the person hearing it back first.
+2. **Social code to agent code.** Social code is small on purpose: rules, events, actions, scales, layers. Agents implement the actions (`ledger.write`, `WE.remind`) in real code, and the runtime never lets social code do anything an action does not allow. See [[Social Code v0#What social code may not do]].
+
+## Physical language
+Language is not only speech. Thumb-to-finger contact is already a vocabulary in the [[Axioms]] (index = focus, middle = konflict, ring = connection, pinky = agreement). Reading hands needs hardware, and hardware has to meet the guardrails: light rather than radio, salvaged rather than new. See [[Hardware - light, salvage, one-of-ones]].
+
+## Why v0 is Python, not Rust
+Speed of iteration and a zero-dependency test suite the cheap models can run. The ledger engine and the lore chain are the first candidates for a Rust rewrite once their behaviour is pinned by tests. The tests carry over; the language underneath can change. That is the point of the stack.
+
+
+================================================================
+17   sources/social-code-v0.md
+================================================================
+
+---
+tags: [vision, social-code, spec]
+updated: 2026-12-12
+version: v0
+---
+# Social Code v0
+
+Social code is the pseudocode between human speech and the agents' code ([[Abstraction Stack - vibe to binary]]). It is small enough to say out loud and strict enough for a machine to run. The parser and runner are built by tasks T-106 and T-107 in [[Build Plan]], and this note is their specification: if the note and the code disagree, the note wins until someone changes the note.
+
+## A first taste
+```socialcode
+# Define yourself (sketch 06)
+rule define_yourself:
+  when someone.says "hello"
+  then I.say "it's me"
+
+rule begin_game:
+  when I.accept
+  then game.begin
+
+# A pinky promise made on the phone
+rule pinky_promise:
+  @scale ss1
+  @layer conscious
+  when I.accept
+  then ledger.write "promise" "call you tomorrow"
+  then WE.remind 24
+
+# Two people, one ear each (sketch 08)
+rule we_listen:
+  @scale ss1
+  @group air/in-person/we
+  when WE.leftEar.speaks message
+  then WE.rightEar.hears message
+```
+
+Spoken, the last rule is: *"When our left ear speaks a message, our right ear hears it."* The line reads code back in plain speech like that; people never have to say the dots.
+
+## Grammar
+```text
+program      := line*
+line         := blank | comment | rule_header | clause
+comment      := optional indent, then "#", then anything (own line only)
+rule_header  := "rule" NAME ":"                (starts at column 0)
+clause       := INDENT ( annotation | "when" call | "then" call )
+annotation   := "@scale" SCALE | "@layer" LAYER | "@group" GROUP
+call         := DOTTED arg*
+arg          := STRING | NUMBER | DOTTED
+
+NAME   := [a-z][a-z0-9_]*
+DOTTED := [A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*)*
+STRING := "..." (double quotes, no escapes, no newline)
+NUMBER := -?[0-9]+(\.[0-9]+)?   (int if no dot, else float)
+SCALE  := ss0 | ss1 | ss2 | ss3 | ss4
+LAYER  := unconscious | conscious | public
+GROUP  := [a-z0-9_-]+(/[a-z0-9_-]+)*
+INDENT := one or more spaces or tabs
+```
+
+Rules for a valid program:
+- A clause line must belong to the rule above it; a clause before any rule is an error.
+- Every rule needs at least one `when` and at least one `then`.
+- Rule names are unique in a program.
+- Defaults: `@scale ss0`, `@layer conscious`, no groups. `@group` may repeat.
+- Errors are reported with a 1-based line number.
+
+## Meaning
+- **Events** have a target (`someone.says`) and arguments (`"hello"`).
+- A `when` matches an event if the targets are equal and each `when` argument matches the event argument in the same position. Extra event arguments are ignored.
+  - A string or number must be equal.
+  - A bare name (like `message`) is a **variable**: it matches anything and remembers the value.
+- Several `when` lines mean *any of these*. The first one that matches supplies the variables.
+- `then` lines run in order. A variable in a `then` is replaced by its remembered value.
+- **Scales carry upward.** A rule written for ss1 also applies at ss2, ss3 and ss4, but not at ss0. See [[Social Scales]].
+
+## Discovery
+The only way an unconscious rule becomes conscious is discovery, and discovery is always run by social code ([[Ledgers - air, conscious, unconscious]]). Forced discovery is raised by the situation; optional discovery is offered.
+```socialcode
+# Forced: when two people meet, the topic is something one of them never looked at
+rule meeting_topic:
+  @scale ss1
+  when WE.meet topic
+  then discovery.force topic
+
+# Optional: alone on a quiet day, the line offers one
+rule quiet_day:
+  when I.begin
+  then discovery.offer
+```
+
+## Groups
+Group labels are lowercase paths: `air/sport/football`. Each `/` goes one level down, like `<h1>` to `<h2>`. A group's parent is the path without its last part. Labels are public even when you cannot see the rules inside.
+
+## Layers
+`@layer` says where a rule lives in its author's ledger ([[Ledgers - air, conscious, unconscious]]). A rule can only be published from `conscious`. A `conscious` rule can still **run** inside an exchange before it is published, if its holder brings it (a step of faith, [[Steps of Faith]]). The runtime refuses to run a `public` rule that was never published.
+
+## Built-in targets (v0)
+| Target | Kind | Meaning |
+| --- | --- | --- |
+| `someone.says` | event | Any other person said something |
+| `I.accept`, `I.begin`, `I.identify`, `I.publish`, `I.retract`, `I.ask` | event | Spoken commands, detected from speech |
+| `I.focus`, `I.object`, `I.connect` (and `I.accept`) | event | Hand signals or keypad keys 1, 2, 3 (and 4); see [[Hardware - light, salvage, one-of-ones]] |
+| `WE.leftEar.speaks`, `WE.rightEar.speaks` | event | In-person pair, one ear each |
+| `I.say` | action | Speak a line on the call |
+| `ledger.write` | action | Append a note to the caller's ledger |
+| `WE.remind` | action | Schedule an outbound reminder in N hours (needs outbound consent) |
+| `game.begin` | action | Start the scale-0 game |
+| `lore.propose` | action | Put a published rule forward for the next lore block |
+| `WE.meet` | event | Two people are connected (scale 1 and up); its argument is the topic |
+| `discovery.force` | action | Raise a rule that is unconscious to one or both people as the topic now |
+| `discovery.offer` | action | Offer one unconscious rule; the caller chooses whether to hear it |
+
+## What social code may not do
+- Move money, or promise money.
+- Read anyone's unconscious or conscious layer without their consent.
+- Call anyone who has not opted in to outbound calls, or call between 21:00 and 08:00 their time.
+- Make the line talk for more than the call limits allow ([[Socially Aware Design Guardrails]]).
+These are enforced by the actions, not by trusting the code.
+
+## Examples to build on
+The library of examples grows in task D-308; the status simulation's rules in D-309. Both are checked by running them through the parser.
+
+
+================================================================
+18   sources/ledgers.md
+================================================================
+
+---
+tags: [vision, ledger]
+updated: 2026-12-12
+---
+# Ledgers: air, conscious, unconscious
+
+Everyone has a **private ledger**. The community shares one **lore chain**. Between them sits an **exchange**, where private rules meet other people.
+
+## The iceberg (one person's ledger)
+
+| Layer | Who can see it | What is in it | How things arrive |
+| --- | --- | --- | --- |
+| **Air** (public) | Anyone | Social code you have published, under public group labels | You say "publish" on a conscious rule |
+| **Conscious** (private, shareable) | You, and whoever you share it with in person, in a debate or an exchange | Community rules you have discovered and responded to, plus social code you wrote yourself | **Discovery** through social code (forced or optional), or you make a rule yourself and say "I accept" |
+| **Unconscious** (private) | Only you, and only if you look | The community's rules that apply to you but you have never looked at (never discovered, never discussed) | Inherited: joining a community gives you its current lore as defaults |
+
+Most of the iceberg is under water. That is deliberate: you are governed by far more rules than you have ever examined. The game is to surface them, one discovery at a time.
+
+### Moves between layers
+```mermaid
+flowchart LR
+  U[Unconscious<br/>inherited rule] -- "discovery<br/>via social code" --> C[Conscious<br/>examined rule]
+  W[Your own words] -- "I accept" --> C
+  C -- "publish + group label" --> A[Air<br/>public rule]
+  A -- "adopted in a lore block" --> L[(Lore chain)]
+  C -- "retract" --> R[Retracted<br/>history kept]
+  A -- "retract" --> R
+```
+
+- **Discovery** lifts an unconscious rule into consciousness, and it is always mediated by social code. It comes in two kinds:
+  - *Forced*: the situation puts the rule in front of you. Two people meet, and the topic they have to talk about is a rule that is unconscious to one or both of them. The social code of the meeting raises it.
+  - *Optional*: the line offers it ("There's a rule you've lived by but never looked at. Want to hear it?") and you choose.
+  Once you respond to a discovered rule (agree, object, ask about it), it sits in your conscious layer. In the ledger that response is stored as a `comment` entry pointing at the rule; agreeing counts as a response, because what matters is that you looked.
+- **Publish** moves a conscious rule into the air (below). Discovery never publishes anything; publishing is always your own move.
+- **Publish** is like turning a GitHub repository public. Only conscious rules can be published, so nobody publishes something they have not examined.
+- **Retract** never deletes. The ledger is append-only; a retraction is a new entry pointing at the old one. You can change your mind; you cannot rewrite the past.
+
+## The air is grouped, and the groups are labelled
+Public rules live under group labels, the way HTML has `<header>`, `<section>` and `<h1>`...`<h6>`. A label is a path: `air/sport/football`, `air/in-person/we`. The labels themselves are public, so anyone can see how the air is divided before they read a word of it. See [[Social Code v0#Groups]].
+
+## The lore chain (the shared block)
+Bitcoin's useful idea, without the money: everyone agrees on the most recent block. Here a block is a small list of published rules the community has adopted as *lore*, plus the hash of the previous block.
+
+- **No mining, no coins.** Adoption is a vote, through the conflict-resolution routes in sketch 05b: a people's vote, or a jury vote for disputes.
+- **Cadence.** One block a week to start ("lore Sunday"). Freezing on a schedule worked for One Million Checkboxes; see [[One Million Checkboxes - scaling and costs]].
+- **Tiny.** A block is a few hashes and a timestamp, so it can be cached at the edge and read by millions at almost no cost; see [[Lessons for the ledger]].
+- **Inheritance.** Adopted lore becomes the default unconscious layer for new members of that community.
+- **Genesis.** The first block comes from founding sessions: the founder and friends having intentional interactions to set up the groups, rules and sequences ([[Steps of Faith#The ground floor was built on purpose]]).
+
+## The exchange (between private and public)
+Rules meet other rules before they meet the public. The exchange runs at social scales ss1 to ss3: you and one person, a mediated three-way, a small group. This is where the operations in [[Axioms]] happen: compare, sort, group, sequence, vote. It is also where most forced discovery happens: meeting someone is the fastest way to find the rules you never noticed you keep. An exchange can end in:
+- an agreement (both parties write the same rule to their conscious layers, each with a `ref` to the other's entry);
+- a proposal to the air (one party publishes, the other endorses);
+- a **step of faith**: you run a conscious rule from an earlier exchange (ledger [aa], [bb] or both) with someone new, before it is public ([[Steps of Faith]]);
+- nothing, which is fine.
+
+## Entry format (v0)
+Each ledger entry is one line of JSON, hashed and chained to the previous one:
+
+| Field | Meaning |
+| --- | --- |
+| `seq` | 0, 1, 2... in this ledger |
+| `author` | The owner's E.164 number, or `community` for inherited rules |
+| `layer` | `unconscious`, `conscious` or `public` |
+| `kind` | `rule`, `comment`, `lore`, `note`, `publish`, `retract` |
+| `text` | The rule in social code, or plain words |
+| `groups` | Group labels (public entries) |
+| `ref` | Hash of the entry this one refers to |
+| `ts` | ISO timestamp |
+| `prev` | Hash of the previous entry |
+| `hash` | SHA-256 of all the above, canonical JSON |
+
+Your private ledger can always be exported as one markdown file (`private.ledger.md`) with the three layers as headings. "The solution is built on my private.ledger.md, I can upload it if you just give me permissions." (Handover)
+
+## Open questions
+- Who can see a conscious rule you shared in person? Proposed: the people present, recorded as a share entry, revocable.
+- Can a community fork its lore? Probably yes, with the fork visible as a labelled branch.
+- What does the fourth stage (in-T) of the [[Axioms]] loop look like in ledger terms?
+
+
+================================================================
+19   sources/scales.md
+================================================================
+
+---
+tags: [vision]
+updated: 2026-12-12
+---
+# Social scales
+
+| Scale | People | Name | On the phone | The question |
+| --- | --- | --- | --- | --- |
+| **ss0** | 1 | Alone | You and the line | *Who am I? What should I do?* |
+| **ss1** | 2 | One-to-one | Both dial in to a room, or leave voice notes for each other | *Who are we?* |
+| **ss2** | 3 | Mediation | Three parties all connected: two people and a mediator (a person or the line) | *How do we settle this?* |
+| **ss3** | 4 to 12 | Small group | A dial-in room with turn-taking | *What do we keep?* |
+| **ss4** | 13+ | Public space | The air: published rules and the lore chain | *What is true here?* |
+
+## Rules carry upward
+A rule made at a lower scale still holds at every higher one, unless a rule at the higher scale overrides it. A promise made one-to-one is still a promise in a group. ([[Social Code v0#Meaning]])
+
+## Scale 0 must be fun on its own
+The number one counter to the reverse network effect (sketch 07). With nobody else around, one caller still gets:
+- a different pair of questions each day ("Who are you today?", "What should you do next?");
+- a small game: turn today's answer into a rule, hear it read back as code, accept it or argue with it;
+- the week's lore block read aloud, so the community is present even when nobody is online;
+- the chance to leave a voice note for the next caller (asynchronous ss1).
+
+When someone else is available, the line offers the step up, never forces it: *"Someone else is playing right now. Want to meet them, or keep going on your own?"*
+
+## Cost rule for scales
+Every person pays for their own leg by dialling in, or the room is asynchronous. The service never bridges a call out to a second number (two paid legs). See [[Socially Aware Design Guardrails]].
+
+
+================================================================
+20   sources/steps.md
+================================================================
+
+---
+tags: [vision, marketing, mechanic]
+updated: 2026-12-13
+source: sketch 10 (blue = vision, green = marketing)
+---
+# Steps of faith
+
+> **Steps of faith, not leaps of faith.**
+
+## The idea
+You build worlds with people. "I want to do this." "I want to do that." You talk an idea through, and then you move forward, and pitch, as if it already exists. Not a leap: a step. You move through the social landscape trusting that the next landing will be there when it's time to step, because someone you spoke with helped put it there.
+
+Your character, your being, your point (your quanta) sits inside the social space. Where you stand is made of the code that has run with you: not money, not followers.
+
+## How it works (from the sketch)
+1. **Speak with person t1.** What you agree goes into private ledger **[aa]**.
+2. **Then speak with person t2.** Into private ledger **[bb]**.
+3. **Speak with person t3, and execute code from [aa] or [bb], or both**, even though it is not public code yet.
+
+Each landing is a **social execution**: the code ran with someone. The **player journey** is the chain of landings, rising from the ground floor. When a step's social execution is **missed** (the next person doesn't take it up), the journey drops back to the **ground floor**.
+
+## The rules of a step
+- **Private code can run before it is public.** A conscious rule can run inside an exchange (scales ss1 to ss3) without being published. That is the step. Publishing stays a separate move ([[Ledgers - air, conscious, unconscious]]).
+- **You carry your own rules.** Rules in your own conscious layer go with you. A rule that lives only in someone else's ledger needs their share; the permissions are themselves social code ("permissions will be a socially editable social.code ruleset", from the handover).
+- **A landing needs the other person.** The code only executes if they take part: an "I accept", a response, an action. A pitch nobody steps onto is a missed execution.
+- **Falling is not punished.** A miss returns the journey to the ground floor; your ledgers keep everything you built. The ground floor is solid by design.
+
+## The ground floor was built on purpose
+Worthy Winners starts from rules defined beforehand by the founder and friends, in intentional interactions run to set up the **groups**, the **rules** and the **sequences**. Those founding sessions become the **genesis lore block**: the first solid ground everyone else steps from. See [[H-506 Founding sessions]].
+
+## In marketing
+A calm line, not a dramatic one. For the landing page, the Emotion and Culture ad angles, TikTok and zines:
+- "Steps of faith, not leaps of faith."
+- "Say what you want to build. Then take one step as if it's already there."
+- "Every step lands on someone."
+- "Missed a step? You're back on the ground floor. The ground is solid."
+
+## In the build
+Task T-128 (player journey) counts landings, resets on a miss, and runs code carried from one or more private ledgers into a new exchange. See [[Build Plan]].
+
+## Open questions
+- Does a miss send the whole journey back to the ground floor, or one step down? The sketch says `Journey[Ground-floor]`, so the build resets to the ground floor for now.
+- How long can a step wait for its landing before it counts as missed? Proposed: the end of that exchange.
+- Is the journey visible to others (status in the simulation) or private (your own climb)?
+
+
+================================================================
+21   sources/guardrails.md
+================================================================
+
+---
+tags: [vision, guardrails]
+updated: 2026-12-12
+---
+# Socially aware design guardrails
+
+The sketch draws a scale from 0 to 100 labelled *radiation*, a *social force requirement*, and an input box (*socially aware design*) that sorts consequences into financial, environmental and "enter your values". The network is designed according to the rules of the collective private ledgers. This note turns that into limits the code enforces.
+
+## 1. Civil radiation: how far an effect reaches
+Every action has a reach, from 0 (stays in your head) to 100 (everyone, forever).
+
+| Reach | Example | Requirement before it happens |
+| --- | --- | --- |
+| 0 to 10 | A thought you say on a solo call | None |
+| 10 to 30 | A rule written to your conscious layer | You hear it read back and say "I accept" |
+| 30 to 60 | Sharing a conscious rule with someone in an exchange | Both people present and agreeing |
+| 60 to 90 | Publishing to the air | Rule is conscious; group label given; 24-hour cool-off before it can enter a lore block |
+| 90 to 100 | Lore adoption | A people's vote, or a jury vote for disputes, with quorum |
+
+The higher the reach, the more *social force* (agreement, time, witnesses) it needs.
+
+## 2. Physical radiation: minimise it
+A personal value of the founder, and a design constraint:
+- **A phone call, not an app.** No background data, no push notifications, no location.
+- **Short calls.** Wrap-up prompt at 10 minutes, hard end at 12.
+- **Works on a corded landline**, which means zero radio at the caller's end. Say so on the landing page.
+- **Encourage speakerphone or a wired headset** in the call script for longer calls.
+- **Hardware uses light, not radio.** See [[Hardware - light, salvage, one-of-ones]].
+
+## 3. Attention: minimally stimulating
+- No streaks, no "you've been missed" calls, no infinite anything.
+- Outbound calls only for things the person asked for (a reminder, a promise check-in), only with consent, never 21:00 to 08:00.
+- One question per turn. Silence is allowed.
+
+## 4. Money: cost limits in the code
+From the phone spec, enforced by the call engine ([[Architecture]]):
+- Single-leg calls only. Never bridge out to a second number.
+- Silence: "Are you still there?" after 10 s of dead air, hang up 15 s later.
+- Max duration: wrap-up at 10 min, hard cut at 12.
+- Spoken replies are one to three sentences.
+- Outbound: answering-machine detection on, one retry per trigger, then a short SMS.
+- A monthly budget guard: when the month's spend passes the budget, outbound stops and inbound calls get a shorter mode. See [[Cost Model and Break-even]].
+
+## 5. Values input ("enter your values")
+Communities can add their own guardrails as social code at `@layer public` under `air/guardrails/...`. They can tighten these limits, never loosen the ones above.
+
+
+================================================================
+22   sources/call.md
+================================================================
+
+---
+tags: [product]
+updated: 2026-12-12
+---
+# How a call builds social code
+
+One inbound call at scale 0, start to finish. Times are illustrative.
+
+```mermaid
+sequenceDiagram
+  participant You
+  participant Line as The line (orchestrator)
+  participant L as Your ledger
+  You->>Line: dial (caller ID +4477...)
+  Line->>Line: look up caller, open audio stream
+  Line-->>You: "Hi Sam, what can I help you with today?"
+  You->>Line: "Who am I today?"
+  Line-->>You: "Today's question: what did you defend this week?"
+  You->>Line: "If someone says hello, I say it's me."
+  Line-->>You: reads back the rule, asks "Accept?"
+  You->>Line: "I accept" (or thumb + pinky, key 4)
+  Line->>L: append conscious rule (hash-chained)
+  Line-->>You: *click* (saved earcon)
+  You->>Line: "Publish that under friends"
+  Line->>L: append publish entry, group air/friends
+  Line-->>You: *two-tone* (published earcon)
+  You->>Line: hang up
+  Line->>L: post-call summary as a conscious note
+```
+
+## Step by step
+1. **Ring and answer.** One or two rings. The caller is looked up by E.164 number ([[Architecture#Modules]]: `ww.phone`, `ww.callers`).
+2. **Greeting.** Known caller: *"Hi Sam, what can I help you with today?"* Unknown caller: *"Hi, this is Worthy Winners. Who am I speaking to?"*, which is "define yourself" (sketch 06).
+3. **The scale-0 game.** Today's pair of questions, a different pair each day (`ww.greeting.scale0_prompt`). The line may also *offer* a discovery: a community rule the caller lives by but has never looked at. Optional: they can say no. (At scale 1 and up, discovery can be *forced*: when two people meet, the topic can be a rule unconscious to one or both. See [[Ledgers - air, conscious, unconscious]].)
+4. **Speaking a rule.** The caller says a rule in plain words. The line turns it into social code ([[Social Code v0]]), reads it back in plain speech, and asks for acceptance.
+5. **Accepting.** "I accept", or the pinky contact on the glove, or key 4. The rule is written to the conscious layer. A short *click* confirms (see the audio cues in [[Design Brief - IKEA-style visual language]]).
+6. **Interrupting.** Talk over the line at any time and it stops (barge-in).
+7. **Publishing.** "Publish that under friends." Only conscious rules can be published; the group label is required ([[Ledgers - air, conscious, unconscious]]).
+8. **Limits.** After 10 s of silence: *"Are you still there?"* 15 s more and the call ends kindly. At 10 minutes, a wrap-up line; at 12, the end. ([[Socially Aware Design Guardrails]])
+9. **After the call.** A summary is written as a conscious note. Next call, the line remembers.
+
+## Outbound calls
+Only for things the caller asked for: a reminder from `WE.remind`, a promise check-in, a lore-Sunday reading they opted into.
+- Never 21:00 to 08:00 local; consent required (UK PECR rules for automated calls; see [[Human Tasks]]).
+- Answering-machine detection: voicemail means hang up (or a 10-second recorded note), one retry, then a short SMS.
+- Opening line states the reason: *"Hi Sam, calling with your 9 AM check-in. Ready when you are."*
+
+
+================================================================
+23   sources/examples.md
+================================================================
+
+---
+tags: [vision, social-code, examples, draft]
+updated: 2026-12-12
+task: D-308
+---
+# Social code examples
+
+Small rules you can copy, change and say out loud. Each one gives the words a caller would use, then the code the line hears. The words and the code say the same thing. They start with one clause and get richer as the scales grow. See [[Social Code v0]] for the grammar and [[Social Scales]] for the scales.
+
+## How to read them
+
+The basics:
+- `rule name:` opens a rule. Every rule needs at least one `when` and one `then`.
+- `when` is the thing that happens. `then` is what follows, in order, top to bottom.
+- `I` is always you, the caller. `I.accept` means you accepted.
+- `line` is the phone line itself. `line.say "..."` is the line speaking to you.
+- `WE` is the people in the room together. `WE.accept` means everyone in the room accepted.
+- `someone` is any other person on the call.
+
+Blanks and values:
+- A bare word like `topic` is a **blank**. It catches whatever was said and carries it into the `then` lines. If you catch something, use it.
+- A word in quotes, like `"hello"`, must match exactly.
+- You can mix them: `someone.says "compare" topic` matches "compare", then catches the next thing said as `topic`.
+- Numbers carry a unit set by the action. The glossary lists each one.
+
+Labels on top of a rule:
+- No `@scale` means scale 0: just you and the line. `@scale ss1` and up open the rule to more people.
+- `@layer` says where the rule lives in your ledger. Default is `conscious`: private, but you have looked at it.
+- `@group` files the rule under a public label, like a folder path. It only matters once a rule is published.
+
+Two more:
+- Two `when` lines mean **either one**. The first that matches fills the blanks.
+- Rules carry upward. Anything written for two people still holds in a group.
+
+The sections map to the scales like this: **Scale 0** is ss0 (you alone), **One-to-one** is ss1 (two), **Mediation** is ss2 (three), **Small group** is ss3 (4 to 12), **Public space** is ss4 (13 and up).
+
+## Glossary
+
+Built into Social Code v0:
+
+| Name | Kind | Meaning |
+| --- | --- | --- |
+| `I.accept`, `I.begin`, `I.identify`, `I.publish`, `I.retract`, `I.ask` | event | Things you say on the call |
+| `I.focus`, `I.object`, `I.connect` | event | Keys 1, 2, 3 (or the hand signs). `I.accept` is key 4 |
+| `someone.says` | event | Another person said something |
+| `WE.meet` | event | Two people got connected. Its blank is the topic |
+| `WE.leftEar.speaks` | event | In-person pair, one ear each |
+| `ledger.write` | action | Add a line to your own ledger. Only you see it |
+| `WE.remind N` | action | Remind you in N **hours**. Only if you said yes to calls, never 21:00 to 08:00 |
+| `game.begin` | action | Start the scale 0 game |
+| `discovery.force`, `discovery.offer` | action | Raise a rule you never looked at. Force puts it on the table. Offer asks first |
+| `lore.propose` | action | Put a published rule forward for Sunday's lore |
+
+Proposed for the example library (the parser accepts any dotted name; the runner in T-107 will add these, each with its limits):
+
+| Name | Kind | Meaning |
+| --- | --- | --- |
+| `line.say` | action | The line speaks. Kept within call limits |
+| `line.quiet` | event | Nobody else is playing right now |
+| `WE.accept` | event | Everyone in the room pressed accept |
+| `WE.rightEar.hears` | action | Play into the other ear |
+| `room.opens`, `room.leave`, `room.silence N` | event / action | A room starts; you leave it; nobody spoke for N **seconds** |
+| `focus.hold` | action | Keep a thought in front of you for the rest of the call |
+| `challenge.give`, `streak.count`, `role.deal`, `role.swap` | action | The playful bits: dares, streaks, roles |
+| `compare.answers` | action | Everyone answers the topic, then hears where they differ |
+| `sequence.turns N`, `sequence.roundrobin`, `sequence.pause N` | action | N turns each; once round in order; quiet for N **seconds** |
+| `sort.ideas`, `sort.turns` | action | Put ideas, or speakers, in order by a value |
+| `group.add` | action | Put an idea in a pile with similar ones |
+| `mediator.restate`, `mediator.decide` | action | The third party says it back, or makes the call |
+| `vote.people`, `vote.jury`, `vote.passed` | action / event | A vote of everyone; a vote of a jury drawn from the group; a vote that passed |
+| `preserve.agreement` | action | Keep an agreement so it counts in later calls |
+| `publish.confirm` | action | Read the rule back and wait for a second "publish" |
+| `limit.check` | action | Refuse public rules that are too long or break a guardrail |
+| `lore.read` | action | Read a lore block aloud |
+
+Nothing here moves funds or calls anyone without their yes.
+
+## Scale 0
+
+Just you and the line. Learn one clause at a time here.
+
+### start_playing
+"When I accept, the game begins."
+```socialcode
+rule start_playing:
+  when I.accept
+  then game.begin
+```
+
+### morning_question
+"When I begin, the line asks who I am today."
+```socialcode
+rule morning_question:
+  when I.begin
+  then line.say "who are you today?"
+```
+
+### keep_my_answer
+"When I name myself, write it down and read it back to me."
+Your first blank: `answer` catches what you said.
+```socialcode
+rule keep_my_answer:
+  when I.identify answer
+  then ledger.write "today I am" answer
+  then line.say "today you are" answer
+```
+
+### focus_and_echo
+"When I press 1 on a thought, the line reads it back and holds it for the rest of the call."
+```socialcode
+rule focus_and_echo:
+  when I.focus thought
+  then line.say thought
+  then focus.hold thought
+```
+
+### quiet_day_discovery
+"When nobody else is on the line, offer me one rule I've never looked at."
+Your first non-person trigger: the line itself noticed it's quiet.
+```socialcode
+rule quiet_day_discovery:
+  when line.quiet
+  then discovery.offer
+```
+
+### draft_a_rule
+"When I accept a rule I made up, keep it private in my conscious layer."
+Your first `@layer`. Conscious means: yours, examined, seen by nobody else unless you share it.
+```socialcode
+rule draft_a_rule:
+  @layer conscious
+  when I.accept rule_text
+  then ledger.write "rule" rule_text
+  then line.say "it's yours. only you can hear it."
+```
+
+### argue_back
+"When I object or ask about a rule, note it and ask if I want to change it."
+Your first pair of `when` lines. Either one fires the rule.
+```socialcode
+rule argue_back:
+  when I.object point
+  when I.ask point
+  then ledger.write "comment" point
+  then line.say "noted. want to change the rule?"
+```
+
+### daily_dare
+"When I say dare, give me one small challenge for today."
+```socialcode
+rule daily_dare:
+  when I.ask "dare"
+  then challenge.give "spot one rule you follow without thinking. call back and name it."
+```
+
+### keep_the_streak
+"When I call back after a dare, tell me how many days in a row I've played."
+```socialcode
+rule keep_the_streak:
+  when I.identify "dare done"
+  then streak.count "days"
+  then line.say "that's your streak. don't break it tomorrow."
+```
+
+### mind_your_own_ledger
+"When I ask to hear someone else's ledger, the line says no."
+A guardrail you can hear. The action refuses anyway; this rule just says why.
+```socialcode
+rule mind_your_own_ledger:
+  when I.ask "read their ledger"
+  then line.say "no. their ledger is theirs, same as yours is yours."
+```
+
+## One-to-one
+
+Two people, each on their own call. The question is: who are we?
+
+### ask_before_meeting
+"When I press 3, ask me first: meet someone, or keep going alone?"
+Your first `@scale`. From here up, other people exist. Nobody gets joined without saying yes.
+```socialcode
+rule ask_before_meeting:
+  @scale ss1
+  when I.connect
+  then line.say "someone else is playing. want to meet them, or keep going alone?"
+```
+
+### say_hello
+"When the other caller says hello, the line answers: it's me."
+```socialcode
+rule say_hello:
+  @scale ss1
+  when someone.says "hello"
+  then line.say "it's me"
+```
+
+### note_for_the_next_caller
+"When I say leave a note, save it for whoever calls next."
+Two people, just not at the same time.
+```socialcode
+rule note_for_the_next_caller:
+  @scale ss1
+  when I.ask "leave a note" note
+  then ledger.write "note" note
+  then line.say "the next caller will hear it"
+```
+
+### meet_on_a_blind_spot
+"When we meet, our topic is a rule one of us never looked at."
+```socialcode
+rule meet_on_a_blind_spot:
+  @scale ss1
+  when WE.meet topic
+  then discovery.force topic
+```
+
+### compare_notes
+"When you say compare and a topic, we both answer and hear where we differ."
+Your first quote-plus-blank: "compare" must match, `topic` catches the rest.
+```socialcode
+rule compare_notes:
+  @scale ss1
+  when someone.says "compare" topic
+  then compare.answers topic
+  then line.say "that's where you two differ on" topic
+```
+
+### pinky_promise
+"When we both accept a promise, write it down and remind us in 24 hours, if we said yes to calls."
+Your first number. For `WE.remind` it means hours.
+```socialcode
+rule pinky_promise:
+  @scale ss1
+  when WE.accept promise
+  then ledger.write "promise" promise
+  then WE.remind 24
+```
+
+### one_ear_each
+"When our left ear speaks, our right ear hears it."
+Your first `@group`: a public label for the rule, if it's ever published.
+```socialcode
+rule one_ear_each:
+  @scale ss1
+  @group air/in-person/we
+  when WE.leftEar.speaks message
+  then WE.rightEar.hears message
+```
+
+### swap_seats
+"When one of us says swap, the asker becomes the answerer."
+```socialcode
+rule swap_seats:
+  @scale ss1
+  when someone.says "swap"
+  then role.swap "asker" "answerer"
+  then line.say "switch. now you ask the questions."
+```
+
+## Mediation
+
+Two people and a third: a person or the line. The question is: how do we settle this?
+
+### hear_both_sides
+"When one of us objects, the mediator gives each side one turn, objector first."
+```socialcode
+rule hear_both_sides:
+  @scale ss2
+  when I.object claim
+  then sequence.turns 1
+  then line.say "one turn each. the objector goes first."
+```
+
+### mediator_restates
+"When someone states a claim, the mediator says it back and checks it."
+```socialcode
+rule mediator_restates:
+  @scale ss2
+  when someone.says "my claim is" claim
+  then mediator.restate claim
+  then line.say "did I get that right?"
+```
+
+### cool_off
+"When someone says too loud, or stop, pause for a minute."
+For `sequence.pause` the number means seconds.
+```socialcode
+rule cool_off:
+  @scale ss2
+  when someone.says "too loud"
+  when someone.says "stop"
+  then sequence.pause 60
+  then line.say "one minute of quiet. then we go on."
+```
+
+### mediator_decides
+"If we're stuck, the mediator makes the call, and we can ask why."
+One mediator decides. That's not a jury; juries come later, in public.
+```socialcode
+rule mediator_decides:
+  @scale ss2
+  when someone.says "we're stuck" issue
+  then mediator.decide issue
+  then line.say "the mediator decides. ask why if you want."
+```
+
+### settle_and_write
+"When we both accept the deal, write it down with the mediator as witness."
+```socialcode
+rule settle_and_write:
+  @scale ss2
+  when WE.accept deal
+  then ledger.write "settled" deal
+  then ledger.write "witness" "mediator"
+```
+
+### leave_any_time
+"When I say leave, take me out. Nothing I didn't share goes with them."
+```socialcode
+rule leave_any_time:
+  @scale ss2
+  when I.ask "leave"
+  then room.leave
+  then line.say "you're out. they keep only what you said out loud."
+```
+
+## Small group
+
+Four to twelve people, taking turns. The question is: what do we keep?
+
+### take_turns
+"When the room opens, go round once in order."
+```socialcode
+rule take_turns:
+  @scale ss3
+  when room.opens
+  then sequence.roundrobin
+  then line.say "one at a time. you'll hear your name."
+```
+
+### secret_keeper
+"When the room opens, one person is secretly dealt the keeper: they must defend one rule, and we guess who."
+```socialcode
+rule secret_keeper:
+  @scale ss3
+  when room.opens
+  then role.deal "keeper"
+  then line.say "one of you is the keeper. find them before the vote."
+```
+
+### sort_the_ideas
+"When someone says sort by a value, rank our ideas by it."
+Change the value, change the order. Rock beats bread on hardness, not on lunch.
+```socialcode
+rule sort_the_ideas:
+  @scale ss3
+  when someone.says "sort by" value
+  then sort.ideas value
+  then line.say "here they are, ranked by" value
+```
+
+### group_the_ideas
+"When someone says sounds like, put that idea in the pile with its twin."
+```socialcode
+rule group_the_ideas:
+  @scale ss3
+  when someone.says "sounds like" idea
+  then group.add idea
+  then line.say "that one joins the pile"
+```
+
+### quiet_voice_first
+"When the room goes quiet for ten seconds, whoever has spoken least goes next."
+```socialcode
+rule quiet_voice_first:
+  @scale ss3
+  when room.silence 10
+  then sort.turns "fewest turns first"
+  then line.say "someone who hasn't said much gets the floor"
+```
+
+### keep_vote
+"When someone asks keep this, we all vote: 4 to keep, 2 to object."
+```socialcode
+rule keep_vote:
+  @scale ss3
+  when someone.says "keep this?" rule_text
+  then vote.people rule_text
+  then line.say "press 4 to keep it, 2 to object"
+```
+
+## Public space
+
+Thirteen and up, in the air. The question is: what is true here?
+
+### publish_my_rule
+"When I say publish, read it back and wait for me to say publish again."
+`@layer conscious` is on purpose: you can only publish a rule you've already looked at. Publishing moves it from conscious to the air.
+```socialcode
+rule publish_my_rule:
+  @scale ss4
+  @layer conscious
+  @group air/promises/kept
+  when I.publish rule_text
+  then publish.confirm rule_text
+  then line.say "say publish again to put it in the air. or hang up and it stays yours."
+```
+
+### short_rules_only
+"When I publish, the line checks it's short and fair, or sends it back."
+```socialcode
+rule short_rules_only:
+  @scale ss4
+  when I.publish rule_text
+  then limit.check rule_text
+  then line.say "one breath long, no names, no calls to strangers. or it stays private."
+```
+
+### take_it_back
+"When I retract, mark it withdrawn. Keep the history."
+```socialcode
+rule take_it_back:
+  @scale ss4
+  when I.retract rule_text
+  then ledger.write "retract" rule_text
+  then line.say "withdrawn. the record stays."
+```
+
+### propose_to_lore
+"When a vote passes on a rule, put it forward for Sunday's lore."
+Your first rule triggered by a vote, not a person.
+```socialcode
+rule propose_to_lore:
+  @scale ss4
+  @layer public
+  @group air/lore/sunday
+  when vote.passed rule_text
+  then lore.propose rule_text
+```
+
+### lore_reading
+"When I begin on a Sunday, read me this week's lore."
+```socialcode
+rule lore_reading:
+  @scale ss4
+  @layer public
+  @group air/lore/sunday
+  when I.begin "sunday"
+  then lore.read "latest"
+  then line.say "that's this week's lore. agree, object, or ask."
+```
+
+### public_dispute
+"When I object to a published rule, a jury drawn from its group decides."
+```socialcode
+rule public_dispute:
+  @scale ss4
+  @layer public
+  @group air/disputes
+  when I.object rule_text
+  then ledger.write "comment" rule_text
+  then vote.jury rule_text
+```

@@ -1,0 +1,40 @@
+social.code  /  Start from a phone
+
+FOR A CLAUDE PROJECT
+
+1. Open https://claude.ai/projects and create a project called social.code.
+2. In project knowledge or Files, add SOCIAL-CODE.txt and SKETCHBOOK.pdf.
+   The text contains the current design, original photo labels, historical notes
+   and example code. The PDF contains a short visual guide and all 18 photos.
+   If space is tight, begin with the text. Extract the ZIP before choosing files.
+3. Paste CLAUDE.md into the project instructions. Its text also appears at the
+   start of SOCIAL-CODE.txt. Save it, then start a conversation in the project.
+
+First message to copy
+
+Walk me through Ari and Bea meeting under R8. Let me play Ari. Give me one
+choice at a time as I define an axiom, make a social impression and assemble
+a response without a chat box. Show what fires if I go offline, what remains
+private and what changes if Bea refuses. Then help us propose a new matching
+rule. Show how our own proposal could change who gets to discuss the next one.
+
+FOR A RUNNABLE CLOUD SESSION
+
+Where Claude Code cloud access is available, open https://claude.ai/code or
+the Claude app’s Code tab. Connect GitHub if needed and select
+CreativeMayo/social.code. Give the session the following task.
+
+Read CLAUDE.md. Run python3 example/encounter.py and python3 -m unittest
+discover -s example -v. Explain the trace. In a separate branch, build the
+smallest phone-friendly solo instrument described in docs/06-build.md.
+Let me change the gain, wait, hear or read a draft, save and replay it.
+Keep all people and actions simulated. Report the tests and preview steps.
+Do not deploy, merge or send any messages.
+
+The project holds the reference material. The Code session can run the
+example against the repository. Neither step deploys an always-on server.
+
+Repository   https://github.com/CreativeMayo/social.code
+Project help https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects
+Upload help  https://support.claude.com/en/articles/8241126-upload-files-to-claude
+Cloud help   https://code.claude.com/docs/en/claude-code-on-the-web
