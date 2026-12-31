@@ -6,7 +6,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FILES = ["CLAUDE.md", *(f"docs/{n}.md" for n in (
-    "00-founder", "01-vision", "02-network", "03-deciding", "04-agents", "05-people", "06-running-it", "07-build")),
+    "00-founder", "01-vision", "02-network", "03-deciding", "04-agents", "05-people", "06-running-it", "07-build", "08-friends")),
+    "app/README.md", "friends/README.md", "friends/agreement.md", "friends/projects/README.md",
+    *(str(max(d.glob("r*.social.code"), key=lambda p: int(p.name[1:].split(".")[0])).relative_to(ROOT).as_posix()) for d in sorted((ROOT / "friends/projects").iterdir()) if d.is_dir()),
     "photos/README.md", *sorted(str(p.relative_to(ROOT).as_posix()) for p in ROOT.glob("example/projects/*/*.social.code")),
     "example/public/README.md", "example/network.json",
     *sorted(str(p.relative_to(ROOT).as_posix()) for p in ROOT.glob("example/projects/*/project.json")), "example/people.json",
@@ -20,8 +22,8 @@ The whole project in one file   /   31 December 2026
 HOW TO USE THIS FILE
 
 This is the combined copy for a Claude project. The opening instructions and
-chapters 00 to 07 describe the current design. After them come the notes on the
-notebook photos, the example network and the earlier working notes. The earlier
+chapters 00 to 08 describe the current design. After them come the app, the
+network that eight invented friends built with it, the notes on the notebook photos, the example network and the earlier working notes. The earlier
 notes describe a phone line for one community. Where they differ from the
 current brief, the brief leads. Use SKETCHBOOK.pdf for the drawings.
 

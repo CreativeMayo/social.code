@@ -1,0 +1,39 @@
+project whos-carrying revision 1
+
+axiom sharing "If the same three people always do it, it isn't sharing."
+axiom leaving from easy-out revision 1
+axiom deciding from say-it-back revision 1
+
+fact people_left "how many people in this project have not been asked about this job yet"
+
+rule go_round:
+  @layer public
+  because "Asking one more person is cheaper than leaning on the usual one."
+  when turn.needed job
+  then turn.offer asked job
+
+rule not_me_this_time:
+  @layer public
+  because "Tired people shouldn't have to make a case for it."
+  given "Only while there is still at least one person who hasn't been asked."
+  when turn.passed job
+  then note.send asker "Not me this time."
+  then turn.offer next job
+
+rule nobody_this_time:
+  because "If nobody can, the job is too big. That's nobody's fault."
+  given "Only if there is nobody left who hasn't been asked."
+  when turn.passed job
+  then note.send asker "Nobody this time. Make it smaller or let it go."
+
+rule it_counts:
+  because "Chasing, explaining and fixing the wording are work, same as cooking."
+  when work.done job
+  then note.keep doer job
+
+rule front_page:
+  when app.opened
+  then screen.button "Something needs doing" turn.needed
+  then screen.button "Not me this time" turn.passed
+  then screen.button "I did a job, even a dull one" work.done
+  then screen.say "Chasing people and explaining things is work too. Your count is yours, nobody else sees it."

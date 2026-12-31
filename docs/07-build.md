@@ -2,6 +2,8 @@
 
 ## What runs today
 
+There are two things. [The app](../app/README.md) is the real one: signed records, machines that swap copies, a workshop, and AI agents that write the code. [Chapter 08](08-friends.md) says what happened when it was used. The example below is smaller and always gives the same answer, which makes it good for reading.
+
 ```sh
 python3 example/story.py
 python3 -m unittest discover -s example -v
@@ -18,7 +20,7 @@ Python 3.10 or later, with nothing to install.
 | [example/story.py](../example/story.py) | Tells one change from start to finish. With `publish`, it refreshes the public record. |
 | [example/public](../example/public/README.md) | What the agents wrote, in public. |
 
-It really does parse the social.code, write code from it, stop when two agents differ and run what is released. The people, votes and counts are invented. The agents are simple programs that always give the same answer, with one or two readings written in for them. No AI model is involved, nothing is deployed, signatures are not checked, and nobody is contacted.
+It really does parse the social.code, write code from it, stop when two agents differ and run what is released. The people, votes and counts are invented. The agents are simple programs that always give the same answer, with one or two readings written in for them. In the example no AI model is involved, nothing is deployed, signatures are not checked, and nobody is contacted.
 
 ## Try changing it
 
@@ -33,6 +35,8 @@ It really does parse the social.code, write code from it, stop when two agents d
 After a change to the social.code, run `python3 example/story.py publish` so that the agents write their code again. The tests describe the original files, so some will fail until you change them back.
 
 ## In what order
+
+The app has a first version of 1, 3 and 4, and part of 5. Step 2 is the one most worth doing next.
 
 1. **A registry people can walk around in.** Open a project, see what it stands on and who stands on it, read its social.code aloud, and follow any step back to its source. Reading only, from the files that exist.
 2. **What would change.** Edit a reading and see what every project that stands on it would do differently, before anyone decides. This is where the network becomes useful to think with.
@@ -51,6 +55,7 @@ After a change to the social.code, run `python3 example/story.py publish` so tha
 | What happens when two projects both have a rule? | Agents do only what both allow | [03](03-deciding.md) |
 | May agents use judgement about a word? | Only if the project says so in public | [04](04-agents.md) |
 | How does blocking someone work across characters? | Not solved | [05](05-people.md) |
+| Who hears a dispute? | Whoever a project's own social.code calls | [08](08-friends.md) |
 | What is in-T, the fourth movement? | Perhaps personal exploration | [05](05-people.md) |
 | Which spelling of T/U is right? | Kept as written until the founder says | [05](05-people.md) |
 

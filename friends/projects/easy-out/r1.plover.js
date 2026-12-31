@@ -1,0 +1,19 @@
+rules["let_them_go"] = function (event, facts, act, who) {
+  act("access.end", who("leaver"));
+  act("data.handover", who("leaver"));
+  act("reminder.stop", who("leaver"));
+};
+
+rules["give_it_back"] = function (event, facts, act, who) {
+  if (facts("things_borrowed") >= 1) {
+    act("return.ask", who("leaver"));
+  }
+};
+
+rules["say_before_joining"] = function (event, facts, act, who) {
+  act("warning.show", who("arriver"));
+};
+
+rules["door_sign"] = function (event, facts, act, who) {
+  act("screen.say", "You can leave any of this in one step. Nobody will ask you why.");
+};

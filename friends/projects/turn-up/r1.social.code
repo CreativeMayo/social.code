@@ -1,0 +1,51 @@
+project turn-up revision 1
+
+axiom turning_up "Turning up is nine tenths of it."
+axiom no_story from soft-no revision 1
+axiom leaving from easy-out revision 1
+axiom counting from say-it-back revision 1
+
+fact shoves_on "whether this person has switched shoves on for themselves"
+fact shoves_had "how many shoves this person has already had for this session"
+fact is_out "whether this person has dropped out of this session"
+fact days_quiet "how many whole days since this person last did anything here"
+fact days_chosen "how many days of quiet this person chose before anyone is told"
+fact named_someone "whether this person has named someone to be told"
+fact already_told "whether the named person has already been told about this quiet spell"
+fact hour "the hour now, 0 to 23"
+
+rule say_you_are_in:
+  @layer public
+  because "Nobody should open up at six to an empty gym."
+  when going.said
+  then plan.in company
+
+rule shove:
+  @layer public
+  because "Nobody says yes to a shove on the morning they need one. So you said yes beforehand."
+  given "Only if they've switched shoves on, they haven't dropped out, and they've had fewer than two shoves for this session."
+  when session.near session
+  then shove.send goer "You said you'd be here. Shoes on, I'll see you there."
+
+rule name_someone:
+  @layer public
+  because "Pick one person, or say nobody out loud. If you pick someone, tell them yourself."
+  when member.arriving
+  then person.ask arriver
+
+rule porch_light:
+  because "One person, picked by you, told once. Not the whole street."
+  given "Only if they named someone, they've been quiet for at least the number of days they chose, and the named person hasn't been told about it yet."
+  when member.quiet
+  then knock.ask named
+
+rule front_page:
+  when app.opened
+  then screen.button "I'm in" going.said
+  then screen.say "Two shoves at most, then it's quiet. None at all unless you switched them on."
+
+rule evening_kit:
+  because "Half of turning up is having your shoes by the door."
+  given "Only from six in the evening onwards."
+  when app.opened
+  then screen.say "Going tomorrow? Bag by the door tonight."

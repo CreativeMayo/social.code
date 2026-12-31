@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One question</title>
+<style>
+@font-face{font-family:Gabarito;src:url(gabarito.woff2);font-weight:400 900}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;background:#0D1130;color:#fff;font:500 23px/1.4 Gabarito,sans-serif;display:flex;flex-direction:column;padding:26px 22px}
+#say{flex:1;display:flex;align-items:center;max-width:32ch;margin:0 auto;text-wrap:pretty;overflow-wrap:anywhere}
+#buttons{display:grid;gap:12px;width:100%;max-width:520px;margin:0 auto}
+button,textarea{font:700 21px Gabarito,sans-serif;border-radius:16px;border:0;padding:17px 18px;width:100%}
+button{background:#FFC531;color:#0D1130;cursor:pointer}
+button.quiet{background:none;color:#B9C1EE;font-weight:500;font-size:18px;padding:11px}
+textarea{background:#fff;color:#0D1130;font-weight:500;min-height:92px}
+.row{display:flex;gap:6px}
+:focus-visible{outline:3px solid #55C43A;outline-offset:3px}
+</style>
+</head>
+<body>
+<p id="say" aria-live="polite">…</p>
+<div id="buttons"></div>
+<script src="pocket.js"></script>
+</body>
+</html>

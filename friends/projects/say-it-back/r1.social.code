@@ -1,0 +1,36 @@
+project say-it-back revision 1
+
+axiom heard "You haven't heard someone until they agree you have."
+
+fact agreed_heard "whether both people said yes, that is what I meant"
+
+rule both_sides:
+  because "Most quarrels are two people answering something nobody said."
+  when objection.raised change
+  then sayback.invite proposer change
+  then sayback.invite objector change
+
+rule keep_the_record:
+  because "If someone never felt heard, we don't tidy that away later."
+  given "Only if the two of them did not both agree they were heard."
+  when hearing.ended change
+  then note.keep members change
+
+rule what_does_that_mean:
+  because "A question about a word is an objection, not a nuisance."
+  when meaning.asked
+  then answer.invite members
+
+rule front_page:
+  when app.opened
+  then screen.button "What does that mean?" meaning.asked
+  then screen.say "Say their side back before you give your own."
+
+rule how_we_count:
+  @layer public
+  because "Everyone is a one, founders too, and silence is not a yes."
+  when reading.proposed
+  then accept.quorum 3
+  then accept.share 0.6
+  then accept.wait 7
+  then vote.vouches 2

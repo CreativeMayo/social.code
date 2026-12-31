@@ -1,0 +1,21 @@
+project third-chair revision 1
+
+axiom chair "A witness says what they heard, not who was right."
+axiom counting from say-it-back revision 1
+
+rule three_chairs:
+  @layer public
+  because "Two people can be stuck in a word. Three others can show them how it sounds."
+  when reading.disputed
+  then witness.call 3
+  then witness.wait 2
+
+rule after_the_chairs:
+  because "Witnesses settle nothing. The next job is a better sentence, and anyone can write it."
+  when witnesses.heard reading
+  then wording.invite members reading
+
+rule front_page:
+  when app.opened
+  then screen.say "If you're called, say how the words read to you. You can pass, and nobody will ask why."
+  then screen.say "This is for the words in our rules. If a person is hurt, ring them."

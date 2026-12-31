@@ -1,0 +1,47 @@
+project in-writing revision 1
+
+axiom while_friendly "Put it in writing while you still like each other."
+axiom door from easy-out revision 2
+axiom counting from say-it-back revision 1
+
+fact both_agreed "whether both people have said yes to exactly the same words"
+fact says_how_it_ends "whether the words say what happens if one of them wants out"
+
+fact both_say_done "whether both people have said it is finished"
+
+rule read_it_first:
+  @layer public
+  because "Nobody has agreed to a thing they were only told about."
+  when terms.written terms
+  then terms.show writer terms
+  then terms.show other terms
+
+rule two_copies:
+  @layer public
+  because "Two yeses, two copies. One yes is a wish."
+  given "Only if both of them have said yes to exactly the same words, and the words say what happens if one of them wants out."
+  when terms.agreed terms
+  then note.keep writer terms
+  then note.keep other terms
+
+rule not_yet:
+  because "Better a dull question now than a bad one later."
+  given "Only if both of them have said yes to exactly the same words, but the words do not say what happens if one of them wants out."
+  when terms.agreed terms
+  then note.send writer "You have not said how it ends. Add a line."
+  then note.send other "You have not said how it ends. Add a line."
+
+rule cross_it_off:
+  @layer public
+  because "What is opened should be closed, and both should say so. One of them saying it is not enough."
+  given "Only if both of them have said it is finished."
+  when terms.done terms
+  then note.close writer terms
+  then note.close other terms
+
+rule front_page:
+  when app.opened
+  then screen.button "Here is what I think we said" terms.written
+  then screen.button "That is what we said" terms.agreed
+  then screen.button "Done, cross it off" terms.done
+  then screen.say "Short is fine. Say who, what, by when, and how it ends."

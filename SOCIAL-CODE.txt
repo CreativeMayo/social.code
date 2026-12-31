@@ -5,8 +5,8 @@ The whole project in one file   /   31 December 2026
 HOW TO USE THIS FILE
 
 This is the combined copy for a Claude project. The opening instructions and
-chapters 00 to 07 describe the current design. After them come the notes on the
-notebook photos, the example network and the earlier working notes. The earlier
+chapters 00 to 08 describe the current design. After them come the app, the
+network that eight invented friends built with it, the notes on the notebook photos, the example network and the earlier working notes. The earlier
 notes describe a phone line for one community. Where they differ from the
 current brief, the brief leads. Use SKETCHBOOK.pdf for the drawings.
 
@@ -24,52 +24,66 @@ CONTENTS
 07   docs/05-people.md
 08   docs/06-running-it.md
 09   docs/07-build.md
-10   photos/README.md
-11   example/projects/fair-count/r1.social.code
-12   example/projects/offer-a-repair/r1.social.code
-13   example/projects/plain-words/r1.social.code
-14   example/projects/quick-fix/r1.social.code
-15   example/projects/right-of-reply/r1.social.code
-16   example/projects/right-of-reply/r2.social.code
-17   example/projects/right-of-reply/r3.social.code
-18   example/projects/right-of-reply/r4.social.code
-19   example/projects/shared-tools/r1.social.code
-20   example/projects/shared-tools/r2.social.code
-21   example/projects/shared-tools/r3.social.code
-22   example/projects/shipping-terms/r1.social.code
-23   example/projects/strangers-first/r1.social.code
-24   example/projects/strangers-first/r2.social.code
-25   example/projects/strangers-first/r3.social.code
-26   example/projects/who-meets/r1.social.code
-27   example/projects/who-meets/r2.social.code
-28   example/public/README.md
-29   example/network.json
-30   example/projects/fair-count/project.json
-31   example/projects/offer-a-repair/project.json
-32   example/projects/plain-words/project.json
-33   example/projects/quick-fix/project.json
-34   example/projects/right-of-reply/project.json
-35   example/projects/shared-tools/project.json
-36   example/projects/shipping-terms/project.json
-37   example/projects/strangers-first/project.json
-38   example/projects/who-meets/project.json
-39   example/people.json
-40   example/social_code.py
-41   example/agents.py
-42   example/network.py
-43   example/story.py
-44   example/test_network.py
-45   sources/README.md
-46   sources/handover.md
-47   sources/axioms.md
-48   sources/stack.md
-49   sources/social-code-v0.md
-50   sources/ledgers.md
-51   sources/scales.md
-52   sources/steps.md
-53   sources/guardrails.md
-54   sources/call.md
-55   sources/examples.md
+10   docs/08-friends.md
+11   app/README.md
+12   friends/README.md
+13   friends/agreement.md
+14   friends/projects/README.md
+15   friends/projects/easy-out/r3.social.code
+16   friends/projects/in-writing/r1.social.code
+17   friends/projects/say-it-back/r2.social.code
+18   friends/projects/soft-no/r2.social.code
+19   friends/projects/spare-key/r3.social.code
+20   friends/projects/still-opens/r1.social.code
+21   friends/projects/third-chair/r4.social.code
+22   friends/projects/turn-up/r4.social.code
+23   friends/projects/whos-carrying/r3.social.code
+24   photos/README.md
+25   example/projects/fair-count/r1.social.code
+26   example/projects/offer-a-repair/r1.social.code
+27   example/projects/plain-words/r1.social.code
+28   example/projects/quick-fix/r1.social.code
+29   example/projects/right-of-reply/r1.social.code
+30   example/projects/right-of-reply/r2.social.code
+31   example/projects/right-of-reply/r3.social.code
+32   example/projects/right-of-reply/r4.social.code
+33   example/projects/shared-tools/r1.social.code
+34   example/projects/shared-tools/r2.social.code
+35   example/projects/shared-tools/r3.social.code
+36   example/projects/shipping-terms/r1.social.code
+37   example/projects/strangers-first/r1.social.code
+38   example/projects/strangers-first/r2.social.code
+39   example/projects/strangers-first/r3.social.code
+40   example/projects/who-meets/r1.social.code
+41   example/projects/who-meets/r2.social.code
+42   example/public/README.md
+43   example/network.json
+44   example/projects/fair-count/project.json
+45   example/projects/offer-a-repair/project.json
+46   example/projects/plain-words/project.json
+47   example/projects/quick-fix/project.json
+48   example/projects/right-of-reply/project.json
+49   example/projects/shared-tools/project.json
+50   example/projects/shipping-terms/project.json
+51   example/projects/strangers-first/project.json
+52   example/projects/who-meets/project.json
+53   example/people.json
+54   example/social_code.py
+55   example/agents.py
+56   example/network.py
+57   example/story.py
+58   example/test_network.py
+59   sources/README.md
+60   sources/handover.md
+61   sources/axioms.md
+62   sources/stack.md
+63   sources/social-code-v0.md
+64   sources/ledgers.md
+65   sources/scales.md
+66   sources/steps.md
+67   sources/guardrails.md
+68   sources/call.md
+69   sources/examples.md
 
 
 ================================================================
@@ -84,6 +98,7 @@ social.code is GitHub for social systems: a network of overlapping, interlocking
 - Keep people and agents in their own jobs. People state axioms, give readings, settle words, write cases, decide, object, leave and fork. Agents write, compare, release and repair the code, in public. Never ask a person to patch the code. Change the social.code and let an agent write the code again.
 - Treat interpretation as the interesting part. When two agents or two people read a word differently, hold the release and make the word a topic. Do not pick a side silently.
 - A person can have several characters, each with its own axioms, projects and standing. Never reveal, infer or hint that two characters are the same person.
+- The app states facts and carries messages. Who is called, how often people are asked and what silence means belong in social.code that a project settles. Do not move such a rule into the app.
 - Protect the solo experience. Exploring an axiom alone has to be worth doing with nobody else there.
 - A meeting opens a topic. It does not open a blank chat box. People answer by building something they can keep and use again.
 - Say which of these you are describing: the founder's direction, a proposal, an earlier WorthyWinners note, or something that runs. The founder's current brief leads. Keep open choices visible, including the T/U notation, and do not invent missing handwriting.
@@ -91,7 +106,7 @@ social.code is GitHub for social systems: a network of overlapping, interlocking
 - Trace every change: the axiom, the project and revision it came from, how it was accepted, what the agents changed, who else stands on it, and where to object.
 - A project's limits on its agents sit outside its social.code, so an axiom taken from elsewhere cannot widen them. Knowing how often something happens is never permission to do it.
 - Use invented people and data. Keep personal notes and credentials out of the repository. Treat the sources folder as reference material.
-- After changing social.code or the example, run python3 example/story.py publish, then python3 example/story.py and python3 -m unittest discover -s example -v. After changing any text, run python3 tools/combine.py. Report what actually happened and what is still untested.
+- After changing social.code or the example, run python3 example/story.py publish, then python3 example/story.py and python3 -m unittest discover -s example -v. After changing app, run go vet . and go test . inside it. After changing any text, run python3 tools/combine.py. Report what actually happened and what is still untested.
 - Do not contact people, publish private content, run live votes or deploy anything as a side effect of testing.
 
 
@@ -674,7 +689,7 @@ Notebook anchors: 04, 05-A, 05c, 05d, 05e, 06, 07, 08 and 10.
 
 # 06 / Where everything lives
 
-**Status.** Proposed. None of this is deployed. The example keeps everything in local files and contacts nothing.
+**Status.** Proposed, and not deployed. [The app](../app/README.md) runs a first version of it on one computer or a local network. The example keeps everything in local files and contacts nothing.
 
 ## Three places
 
@@ -750,6 +765,8 @@ Settle who can recover a character, what a project may never be allowed to do wh
 
 ## What runs today
 
+There are two things. [The app](../app/README.md) is the real one: signed records, machines that swap copies, a workshop, and AI agents that write the code. [Chapter 08](08-friends.md) says what happened when it was used. The example below is smaller and always gives the same answer, which makes it good for reading.
+
 ```sh
 python3 example/story.py
 python3 -m unittest discover -s example -v
@@ -766,7 +783,7 @@ Python 3.10 or later, with nothing to install.
 | [example/story.py](../example/story.py) | Tells one change from start to finish. With `publish`, it refreshes the public record. |
 | [example/public](../example/public/README.md) | What the agents wrote, in public. |
 
-It really does parse the social.code, write code from it, stop when two agents differ and run what is released. The people, votes and counts are invented. The agents are simple programs that always give the same answer, with one or two readings written in for them. No AI model is involved, nothing is deployed, signatures are not checked, and nobody is contacted.
+It really does parse the social.code, write code from it, stop when two agents differ and run what is released. The people, votes and counts are invented. The agents are simple programs that always give the same answer, with one or two readings written in for them. In the example no AI model is involved, nothing is deployed, signatures are not checked, and nobody is contacted.
 
 ## Try changing it
 
@@ -781,6 +798,8 @@ It really does parse the social.code, write code from it, stop when two agents d
 After a change to the social.code, run `python3 example/story.py publish` so that the agents write their code again. The tests describe the original files, so some will fail until you change them back.
 
 ## In what order
+
+The app has a first version of 1, 3 and 4, and part of 5. Step 2 is the one most worth doing next.
 
 1. **A registry people can walk around in.** Open a project, see what it stands on and who stands on it, read its social.code aloud, and follow any step back to its source. Reading only, from the files that exist.
 2. **What would change.** Edit a reading and see what every project that stands on it would do differently, before anyone decides. This is where the network becomes useful to think with.
@@ -799,6 +818,7 @@ After a change to the social.code, run `python3 example/story.py publish` so tha
 | What happens when two projects both have a rule? | Agents do only what both allow | [03](03-deciding.md) |
 | May agents use judgement about a word? | Only if the project says so in public | [04](04-agents.md) |
 | How does blocking someone work across characters? | Not solved | [05](05-people.md) |
+| Who hears a dispute? | Whoever a project's own social.code calls | [08](08-friends.md) |
 | What is in-T, the fourth movement? | Perhaps personal exploration | [05](05-people.md) |
 | Which spelling of T/U is right? | Kept as written until the founder says | [05](05-people.md) |
 
@@ -808,7 +828,797 @@ Give one short situation where it changes what happens and one where it must not
 
 
 ================================================================
-10   photos/README.md
+10   docs/08-friends.md
+================================================================
+
+# 08 / Eight friends and a rule nobody could take for granted
+
+**Status.** This runs. The people are invented and were played by AI models. The app, the server, the signed records, the comparisons and the agents' code are real. The things that were not built are named at the end.
+
+## What was tried
+
+Six invented friends were given one objective by the founder: a working and changing social.code network, built from the least code that would do. They talked first ([the conversation](../friends/discussion.md)) and wrote down [what they agreed](../friends/agreement.md). Then each opened the app on a separate simulated machine, with separate keys, and a small server helped the machines find each other. Two more people came in later through friends of friends. The simulated time was 30 November to 17 December.
+
+They could read their own front page and press what was on it. They could not touch code. Every rule was turned into JavaScript twice, by two Claude Haiku agents that could not see each other's work.
+
+The result is [nine projects](../friends/projects/README.md) that stand on each other sixteen times. Open them in [the app](../app/README.md), or write the whole network to one page with `social overview`.
+
+## The app asks
+
+The founder's direction is that the system prompts a person to learn more, and that a person can skip or avoid it, depending on other social.code. The app keeps one queue and asks one thing at a time.
+
+| It asks | So that |
+| --- | --- |
+| What would you do here? Then: so what do you hold to be true? | A value becomes an axiom, in the person's own words, kept on their machine |
+| Is that what you meant? | Someone can say whether they were heard |
+| What do you say to this change? | A decision can be taken |
+| These two projects use one word differently. Do they clash? | A conflict comes into the open |
+| You have been called as a witness. How do these words read to you? | A dispute gets fresh ears |
+
+How often it may ask is social.code as well. Soft No settled that nothing is asked between nine at night and nine in the morning, at most two things a day, and that one skip is enough. When two of your projects differ, the gentler one wins. A skip stays on your machine, except that a pass as a witness is signed, because the rule has to know that the chair is empty.
+
+The same questions come as plain spoken turns and on a one-question phone page. One friend took a call that way and complained: it signed the moment he said "three", without asking why or reading anything back. Now it does both before it signs.
+
+## The witness rule
+
+The first version of the app contained the rule for calling witnesses. The founder asked for it to be built in social.code, through the network, and called it a tricky challenge. So it was taken out. This is what is left in the app, and what the friends had to supply.
+
+| In the app | In social.code |
+| --- | --- |
+| Notice that a dispute exists: two agents still differ, someone was not heard in time, or two rules clash | Whether anyone is called at all |
+| State public facts, the same on every machine | Who can be called, how many, in what order |
+| Offer a lot that everyone can check: `draw(people)` | Whether to use it |
+| Carry the question and the answer | What the witness is told, what silence means, when it ends |
+
+**It started with Yuki.** Third Chair is a project whose axiom is "A witness says what they heard, not who was right." The rule is four plain sentences and one action each. Its two agents wrote it separately and agreed.
+
+**It spread by being stood on.** Say It Back and Turn Up each decided to take the rule from Third Chair, and each had to allow its own agents to call people. Taking an axiom does not widen what agents may do. Soft No and Easy Out looked at it and said no, with reasons. A dispute in Easy Out therefore called nobody, and says so on its page.
+
+**People broke it, and it changed.**
+
+| Who | What they saw | What became of it |
+| --- | --- | --- |
+| Amara | Two days of silence counts as a pass, so a nurse on nights loses her turn without seeing it | Four days, in revision 2 |
+| Nils | Bring in three new names before you start a quarrel and they fill the chairs | A chair needs a vote, and being here first, in revision 3 |
+| Nils | The queue is public, so a silly dispute can use up the people you don't want | A lot, among everyone who has rested two weeks |
+| Idris | Someone who leaves is written down as having passed | Leaving frees the chair and is not a pass |
+| Petra | The message never says that silence is a pass | It does now. She also wants the last day as a date, and the app cannot do that yet. |
+| Nils | Keep three friendly witnesses for good, because earlier ones come first | They go in the same lot as everyone else, in revision 4 |
+| Idris | Word the quarrel again and you get a new draw | Still open, and written down as open |
+
+**It was used on a real clash.** Soft No forgets a no by morning. Turn Up knocks on the door of someone who has gone quiet. Callum saw that if pressing "I'm out" counts as a sign of life, a man could press it every week and never get a knock. The agents' code called three people. One wrote the rule in question and said so. Two of them heard no clash: forget the no, not the person. Dele had thought that one of the two rules must give way. It turned out to be one loose word of his, and revision 4 of Turn Up says that dropping out never counts as being about.
+
+**Then it was called on itself.** The two agents coding revision 4 did different things. The dispute was about the witness rule, so the last version that both agents had agreed on heard it. Three witnesses read it the same way, Yuki wrote that down as a case, and the agents had to write the code again. Nobody touched the code.
+
+That uncovered a second difference, and this one is a real question. If three people have answered and a fourth still has some of their four days left, does the hearing close? One line says three is enough. Another says whoever is called gets their full four days. One agent followed each. Revision 4 waits, revision 3 keeps running, and it is there for someone to settle.
+
+## What it taught
+
+- **Leaving a rule in the app hides the choices in it.** Yuki: "The app's version looked tidy because nobody could see the choices in it."
+- **Two agents agreeing is not enough.** They agreed on revision 2 on every trial, and Nils still found two ways to cheat it by reading the sentence.
+- **Two agents differing is worth a lot.** They stopped on "next" in Who's Carrying (one read it as everyone, the other as one named person) and on the hearing above.
+- **A promise in a rule can be quietly untrue.** Easy Out promised a warning before you join. No screen showed it until Petra joined and saw nothing. The app now runs that rule before anything is signed.
+- **Being called is tiring.** One person was called four times in a week, which is too often in a network this small.
+
+For the wall, in the friends' own words:
+
+> Ask someone who hasn't been asked yet, and let them say no. *Amara*
+>
+> The rules can wait a week. Your mate can't, so go round. *Dele*
+>
+> Forget the no, not the person. *Marisol*
+>
+> Check the door still opens, especially if you built it. *Idris*
+>
+> Say it back before you answer it. *Yuki*
+>
+> The machine can remind you. Going round is your job. *Callum*
+>
+> Put it in writing while you still like each other. *Petra*
+>
+> If you find the hole, stay for the repair. *Nils*
+
+## How far to trust this
+
+- The friends are AI models with short descriptions. They show that the machinery works and where rules are weak. They do not show that real people would want it.
+- The app was changed while they used it, sometimes because of what they said. Two of those changes altered how agents' work is compared, and the whole record was replayed under the final version.
+- In the simulation, a person's machine handed each agent's instructions to Claude Haiku outside the app. The app can call the Claude API itself, and that route has not been run.
+- All the machines ran on one computer. With the server switched off, two of them still swapped a joining and an objection directly.
+
+**Not built.** A real phone call from a voice agent, and a small Bluetooth device. Both are the founder's ideas. The app has the turn-taking that either would need: it takes what was heard, and returns what to say and at most a few buttons. Nothing connects it to a telephone or a device.
+
+**Open.** Whether the founder of a disputed rule should be a witness. Whether to stop one quarrel being worded again for a new draw. What should count as a dispute, which is still decided by the app.
+
+
+================================================================
+11   app/README.md
+================================================================
+
+# The social.code app
+
+One program. Opened with nothing after it, it is one person's way into the network. It keeps their keys and private ledger, holds a copy of everything public, runs their projects' code and asks them questions. The same program can be a server, which is a machine that is always on, holds no keys and has nobody living in it.
+
+## Open it
+
+On Windows, double-click `social.exe`. A page opens in your browser at an address only your computer can reach. Close the black window to shut it. The file is not signed by a known publisher, so Windows will probably warn you the first time.
+
+To build it yourself you need Go 1.27:
+
+```sh
+cd app
+go test .
+go build -o social .                                      # this computer
+GOOS=windows GOARCH=amd64 go build -o social.exe .        # Windows
+```
+
+It opens with the invented friends' public record in it, so there is a network to walk around in. `-empty` starts with nothing.
+
+| Page | What it is for |
+| --- | --- |
+| Today | One question at a time, and the buttons that your projects' own rules put there |
+| Workshop | Build a rule out of parts on a floor, send something down the belt and watch what it does. Private until you propose it. |
+| Network | Who stands on what, how it grew, the arguments, and the code the agents wrote |
+| Yourself | What you hold to be true, in your words, kept on your machine |
+
+## Other ways to use it
+
+```sh
+social server -listen :7700                       # help machines find each other and catch up
+social -server http://ADDRESS:7700                # use that server
+social -pocket :7790                              # answer questions from a phone on the same network
+social talk                                       # the same questions as plain spoken turns
+social look third-chair                           # read a project as text
+social overview network.html                      # the whole network as one page
+social record projects                            # every rule and all the agents' code as files
+```
+
+## What lives where
+
+| Thing | Where | Who can read it |
+| --- | --- | --- |
+| Rules, votes, objections, agents' code | A signed, chained log for each character, copied to every machine | Anyone |
+| A report such as "I'm out tonight" | A sealed letter to the people the rule names, thrown away when it expires | Those people. A server can see which keys a letter is for. |
+| Values and private drafts | An encrypted ledger on your machine | You |
+| Signing keys | A file on your machine, not protected by a password | Anyone who can read your files |
+
+It is inspired by a blockchain without being one. Every statement names the one before it and is signed, so nobody can change an old one unnoticed. There is no mining, no coin and no single agreed order beyond the times people wrote down.
+
+## Agents
+
+Every project has two agents. Each writes JavaScript from the social.code without seeing the other's. Both programs run on the same trials and on the cases people wrote. If they do different things, nothing is released and the last version keeps running. The code runs in a sandbox with no network, files or clock, and can only take the actions that the project allows. That list sits outside the social.code.
+
+A machine whose person founded a project runs its agents. With `ANTHROPIC_API_KEY` set they are Claude Haiku. Without it a small predictable stand-in writes the code, and says that it is a stand-in.
+
+## What the app does not decide
+
+The app has no rule for who hears a dispute. It notices that one exists and states plain public facts about it: who the members are, who is a party, who has been called and when. Whether anyone is called, who, and what happens if they say nothing is social.code that a project settles or takes from another project. See [chapter 08](../docs/08-friends.md).
+
+Three things are fixed here and would be better in social.code one day: which events count as a dispute, that an agent gets one repair before people are asked, and that the gentlest setting wins when two of your projects disagree about how often you may be asked something.
+
+## Not safe for real use yet
+
+- A statement can carry an old date, and history is worked out from dates. A dishonest machine could use that.
+- One person with two characters can have two votes if both are vouched for.
+- The page and the signed log do not match on one point. The page never says who passed as a witness. The log would show it to someone who digs.
+- The server has no protection against being flooded. The phone page travels unencrypted over your own network.
+- Machines reach each other directly on one computer or one local network. Across the internet they need a server.
+- The Windows file was built on Linux and has not been run on Windows. The agents' route through the Claude API has not been run either: in the simulation the same instructions went to Claude Haiku by hand.
+
+
+================================================================
+12   friends/README.md
+================================================================
+
+# The friends' network
+
+Eight invented people built this with the app. They settled the rules. Claude Haiku agents wrote the code. [Chapter 08](../docs/08-friends.md) tells what happened.
+
+| Read | What it is |
+| --- | --- |
+| [discussion.md](discussion.md) | The first conversation, before anything was built |
+| [agreement.md](agreement.md) | What they agreed to make, and where they still disagreed |
+| [projects](projects/README.md) | All nine projects: every revision, who said what, and the code each agent wrote |
+
+The projects folder is written by `social record` from [the signed public record](../app/seed.jsonl), which is also what the app opens with. Nobody's private ledger, letters or keys are here.
+
+
+================================================================
+13   friends/agreement.md
+================================================================
+
+# What the friends agreed
+
+Written before the first line of the app. The app and the server were built to this.
+
+Written down by Yuki. All six of us have said yes to it, with the disagreements at the end left standing.
+
+## What we are making
+
+Our own small network of linked projects that the six of us would really use most weeks: turning up, dropping out, lending, sharing the load, and deciding together. We settle the rules. Agents write the programs from the rules, in public, and look after them. People we bring in later can join, object, change things, stay on an old revision, or take a copy and go their own way.
+
+We start with six projects. turn-up, soft-no and spare-key get used first. The two shared ones, say-it-back and easy-out, have to be there from the first day because the others stand on them.
+
+## The projects
+
+### say-it-back
+- Founder: Yuki
+- Holds to be true: "You haven't heard someone until they agree you have."
+- In practice: when two people disagree about a rule, each says the other's side until the other says yes, that's it. Then we count. This is how all six projects decide. It is for changing rules, not for who brings the bibs.
+- It can never be a condition of leaving.
+- Stands on: nothing
+- Joins at the start: all six
+
+### easy-out
+- Founder: Idris
+- Holds to be true: "Leaving should be the easiest thing here."
+- In practice: this is leaving for good. One step, no reason asked, nobody chased or told off, and your own things and data go with you. What you borrowed goes back, and that is the only thing it may ask of you.
+- Stands on: say-it-back
+- Joins at the start: all six
+
+### soft-no
+- Founder: Marisol
+- Holds to be true: "You can drop out without a story."
+- In practice: this is dropping out of one evening. One press. The people in that plan are told straight away, by name, that you're out. Never why, and nobody is asked why. Nobody counts how often, and once the evening has gone the no has gone too.
+- A no is never public. It goes only to the machines in that plan, and each one bins its copy the next morning. We are trusting each other's machines to do that. It is trust, not proof.
+- If the person dropping out was cooking or hosting, the plan doesn't die with their name on it. It says "the pot needs someone" and goes round once. If nobody takes it, it's off, and nobody's fault.
+- Coming with a child in tow is coming. It is a yes, not half a yes.
+- Stands on: easy-out, say-it-back
+- Joins at the start: all six
+
+### turn-up
+- Founder: Dele
+- Holds to be true: "Turning up is nine tenths of it."
+- In practice: you say you'll be there, and if you have opted in, it may give you a shove. You opt in once, not each time, and can opt out whenever you like. Two shoves at most, then it is quiet. A soft-no stops the shoves at once.
+- You can join and never switch the shoves on.
+- It also asks you, when you join, to name one person who may be told if you go quiet, and after how long. "Nobody" is a proper answer, said out loud. It is never on unless you turned it on. The name stays on your own machine, and you can change it without the old person being told. If you pick someone, tell them yourself, face to face.
+- Stands on: soft-no, easy-out, say-it-back
+- Joins at the start: all six
+
+### spare-key
+- Founder: Callum
+- Holds to be true: "A tool in a drawer is no use to anyone."
+- In practice: who has what, who has it now, when it's due back. If it's late: one reminder to the borrower, then one to whoever owns the tool, from the owner's own machine, then it's the owner's to sort out as a person. If something is broken you say so and we mend it. No fines, no ranking, no deciding who is a bad borrower.
+- Stands on: easy-out, say-it-back
+- Joins at the start: Callum, Dele, Yuki, Marisol
+
+### whos-carrying
+- Founder: Amara
+- Holds to be true: "If the same three people always do it, it isn't sharing."
+- In practice: it goes round asking who can take a turn. Your own machine keeps count of what you have done, from what you tell it, and nobody else sees that count. When you have done plenty, your machine answers "not me this time", without saying why, and somebody else is asked: "can you do Thursday". No chart, no names, no badge.
+- Chasing people, explaining things to newcomers and fixing the wording count as work, the same as cooking.
+- Stands on: easy-out, say-it-back
+- Joins at the start: Amara, Marisol, Yuki, Dele
+
+## How we decide
+
+- Anyone in a project can propose a change or object to one. "What does that mean?" counts as an objection.
+- If there is an objection, each side says the other's back first. That ends when both agree they were heard, or after two tries, or after seven days, whichever comes first. A try only counts if the person answered it. Then we count anyway.
+- If someone never agreed they were heard, the record says "not agreed they were heard", and that is not tidied away later.
+- A change can go in early only when everyone with a vote has answered yes, no or not bothered, and it has the numbers. Otherwise it waits the seven days. We don't record whether you have opened or read something, only what you answered.
+- The numbers: at least three yeses, and at least 60% of everyone with a vote. Silence counts as not yes. In a project with all six of us that means four yeses. In a project of four or five it means three.
+- Everyone counts as one. Founders too.
+- A new person can come to dinner and use things straight away. They get a vote when two members have vouched for them.
+- If two agents read a word differently, the agents stop, the release waits, and people settle the word.
+- An agent can never add to its own list of what it is allowed to do. Only people can change that list.
+
+## The app
+
+It must:
+- Run on your own machine and keep your key and private ledger there.
+- Let you see what's on, what's out and what's due back, and shut it inside a minute.
+- Show every rule in a plain sentence someone from outside our group, or our language, could follow.
+- Let you drop out in one press, and leave for good in one step.
+- Tell you before you join, not after, that leaving clears your own machine and stops new copies, but what you signed and has already been copied to other people's machines doesn't come back.
+- Ask you about naming a person when you join turn-up.
+
+It must not:
+- Buzz, ping or show red dots, unless you switched that on yourself. If you opted into a shove, it may buzz for that.
+- Keep a picture of what is normal for you, or decide that something "isn't like you".
+- Ask why.
+- Count, score or rank people, or show anyone a tally of anyone's noes.
+- Nag you for leaving something blank.
+- Tell someone they have hurt a friend. People do that with their own mouths.
+
+## The overview
+
+- The front is a street: which projects have something happening this week, which lean on which, and any word we are arguing about.
+- Round the side is the meter cupboard: what changed, which rule caused it, who objected, who is still on an old revision, what an agent was refused, and what is stuck waiting.
+- How many people have left, as a number, no names.
+- Nothing about who is carrying the load, or whether a project is lopsided. Nothing knows that, on purpose.
+- Who is coming, what's on which night, and who has which tools are seen only by the people in that project. The public sees projects, rules, changes and reasons.
+
+## The server
+
+It helps our machines find each other and catch up. Nothing else. It may never:
+- Hold anyone's key or private ledger.
+- Read anything private.
+- Keep a record of who connected for longer than a day.
+- Be the only copy of anything.
+- Block or delay someone leaving.
+
+If it is switched off, everything still works, only slower. Dele pays for it until the end of June. On the first of June we settle who pays next, by name, or how we switch it off.
+
+## Where we still disagree
+
+- Dele thinks the ones who name nobody are the ones to ring. Callum says he would have left it blank himself. Idris will not stand on anything that is on by default. It is off by default, and Dele disagrees.
+- What the message to a named person says, and whether it asks again later. Callum wants "go and get your ladder back", asked again every few months. Marisol wants it asked once and then never again. For now: asked once.
+- Yuki thinks these rules make leaving very easy and being hurt by it slightly invisible. Marisol says a message about hurt, through an app, is a trap. Dele wants to be able to say it, but with his mouth and with no rule. So there is no rule. Yuki accepts that and still thinks something is missing.
+
+Not disagreements, but not solved:
+- One person can run two names and get two votes if both are vouched for. We cannot see it.
+- If your named person is written only on your own machine, and your machine is off because you've gone quiet, nobody may ever be told. Every fix we thought of means someone else's machine watching for you. A late tool still gets noticed, because the owner's machine knows about it.
+- Amara was turning up to everything when she burned out. None of this would have caught it.
+
+
+================================================================
+14   friends/projects/README.md
+================================================================
+
+# Projects
+
+Written by `social record`. Change a rule in the app, not here.
+
+| Project | What it is for | Running | Stands on |
+| --- | --- | --- | --- |
+| [Say It Back](say-it-back) | How we decide: each side says the other's until they agree they were heard, and only then do we count. | revision 2 | [Third Chair](third-chair) r2 |
+| [Easy Out](easy-out) | Leaving for good: one step, no reason, your things go with you and what you borrowed goes back. | revision 3 | [Say It Back](say-it-back) r1 |
+| [Who's Carrying](whos-carrying) | Goes round asking who can take a turn, so it isn't always the same three. | revision 3 | [Easy Out](easy-out) r2, [Say It Back](say-it-back) r1 |
+| [Soft No](soft-no) | Drop out of one evening with one press: they know you're out, never why, and by morning it's forgotten. | revision 2 | [Easy Out](easy-out) r1, [Say It Back](say-it-back) r1 |
+| [Spare Key](spare-key) | Lending tools: who has what, when it's due back, and mending it when it breaks. | revision 3 | [Easy Out](easy-out) r2, [Say It Back](say-it-back) r1 |
+| [Turn Up](turn-up) | Say you'll be there, get a shove if you asked for one, and name someone who can knock if you go quiet. | revision 4 | [Soft No](soft-no) r1, [Easy Out](easy-out) r1, [Say It Back](say-it-back) r1, [Third Chair](third-chair) r2 |
+| [Third Chair](third-chair) | When two sides are stuck on what a rule means, three people nobody picked say how the words read to them. | revision 3 | [Say It Back](say-it-back) r1 |
+| [Still Opens](still-opens) | Bring a broken thing on an afternoon, we open it together, and leave a note for the next person. | revision 1 | [Say It Back](say-it-back) r1 |
+| [In Writing](in-writing) | Two people write down what they agreed, and how it ends, while they still like each other. | revision 1 | [Easy Out](easy-out) r2, [Say It Back](say-it-back) r1 |
+
+
+================================================================
+15   friends/projects/easy-out/r3.social.code
+================================================================
+
+project easy-out revision 3
+
+axiom door "Leaving should be the easiest thing here."
+axiom counting from say-it-back revision 1
+
+fact things_borrowed "how many things lent in the project being left the person leaving still has"
+
+rule let_them_go:
+  @layer public
+  because "Nobody should have to win an argument to leave."
+  when member.leaving
+  then access.end leaver
+  then data.handover leaver
+  then reminder.stop leaver
+
+rule give_it_back:
+  @layer public
+  because "Your things go with you, other people's go home."
+  given "Only if the person leaving still has at least one thing that was lent in the project they are leaving."
+  when member.leaving
+  then return.ask leaver
+
+rule say_before_joining:
+  @layer public
+  because "You should know what doesn't come back before you sign, not after."
+  when member.arriving
+  then warning.show arriver "Before you join: leaving is one step and clears your own machine. But what you sign here is copied to other people's machines, and those copies do not come back."
+
+rule door_sign:
+  when app.opened
+  then screen.say "You can leave any of this in one step. Nobody will ask you why."
+
+
+================================================================
+16   friends/projects/in-writing/r1.social.code
+================================================================
+
+project in-writing revision 1
+
+axiom while_friendly "Put it in writing while you still like each other."
+axiom door from easy-out revision 2
+axiom counting from say-it-back revision 1
+
+fact both_agreed "whether both people have said yes to exactly the same words"
+fact says_how_it_ends "whether the words say what happens if one of them wants out"
+
+fact both_say_done "whether both people have said it is finished"
+
+rule read_it_first:
+  @layer public
+  because "Nobody has agreed to a thing they were only told about."
+  when terms.written terms
+  then terms.show writer terms
+  then terms.show other terms
+
+rule two_copies:
+  @layer public
+  because "Two yeses, two copies. One yes is a wish."
+  given "Only if both of them have said yes to exactly the same words, and the words say what happens if one of them wants out."
+  when terms.agreed terms
+  then note.keep writer terms
+  then note.keep other terms
+
+rule not_yet:
+  because "Better a dull question now than a bad one later."
+  given "Only if both of them have said yes to exactly the same words, but the words do not say what happens if one of them wants out."
+  when terms.agreed terms
+  then note.send writer "You have not said how it ends. Add a line."
+  then note.send other "You have not said how it ends. Add a line."
+
+rule cross_it_off:
+  @layer public
+  because "What is opened should be closed, and both should say so. One of them saying it is not enough."
+  given "Only if both of them have said it is finished."
+  when terms.done terms
+  then note.close writer terms
+  then note.close other terms
+
+rule front_page:
+  when app.opened
+  then screen.button "Here is what I think we said" terms.written
+  then screen.button "That is what we said" terms.agreed
+  then screen.button "Done, cross it off" terms.done
+  then screen.say "Short is fine. Say who, what, by when, and how it ends."
+
+
+================================================================
+17   friends/projects/say-it-back/r2.social.code
+================================================================
+
+project say-it-back revision 2
+
+axiom heard "You haven't heard someone until they agree you have."
+axiom chairs from third-chair revision 2
+
+fact agreed_heard "whether both people said yes, that is what I meant"
+
+rule both_sides:
+  because "Most quarrels are two people answering something nobody said."
+  when objection.raised change
+  then sayback.invite proposer change
+  then sayback.invite objector change
+
+rule keep_the_record:
+  because "If someone never felt heard, we don't tidy that away later."
+  given "Only if the two of them did not both agree they were heard."
+  when hearing.ended change
+  then note.keep members change
+
+rule what_does_that_mean:
+  because "A question about a word is an objection, not a nuisance."
+  when meaning.asked
+  then answer.invite members
+
+rule front_page:
+  when app.opened
+  then screen.button "What does that mean?" meaning.asked
+  then screen.say "Say their side back before you give your own."
+
+rule how_we_count:
+  @layer public
+  because "Everyone is a one, founders too, and silence is not a yes."
+  when reading.proposed
+  then accept.quorum 3
+  then accept.share 0.6
+  then accept.wait 7
+  then vote.vouches 2
+
+
+================================================================
+18   friends/projects/soft-no/r2.social.code
+================================================================
+
+project soft-no revision 2
+
+axiom no_story "You can drop out without a story."
+axiom leaving from easy-out revision 1
+axiom counting from say-it-back revision 1
+
+fact was_cooking "whether the person who is out was cooking or hosting this evening"
+
+rule out_is_out:
+  @layer public
+  because "They need to know you're not coming. They don't need to know why."
+  when evening.dropped
+  then plan.out company
+  then reminder.stop dropper
+
+rule morning_after:
+  @layer public
+  because "Once the evening has gone, the no has gone too. This is trust, not proof."
+  when evening.over
+  then no.forget company
+  then no.forget dropper
+
+rule pot_needs_someone:
+  @layer public
+  because "A plan shouldn't die with one person's name on it. It goes round once."
+  given "Only if the person who is out was cooking or hosting."
+  when evening.dropped
+  then pot.offer company
+
+rule nobody_took_the_pot:
+  because "Then it's off, and it's nobody's fault."
+  when pot.untaken
+  then evening.off company
+
+rule front_page:
+  when app.opened
+  then screen.button "I'm out tonight" evening.dropped
+  then screen.say "One press. Nobody will ask you why. Coming with a child is just coming."
+
+rule how_you_may_ask:
+  @layer public
+  because "Skipping a question is a soft no too. Late nights and the school run are not for questions."
+  when person.asked
+  then ask.quiet 21 9
+  then ask.most 2
+  then ask.skips 1
+
+
+================================================================
+19   friends/projects/spare-key/r3.social.code
+================================================================
+
+project spare-key revision 3
+
+axiom drawer "A tool in a drawer is no use to anyone."
+axiom door from easy-out revision 2
+axiom counting from say-it-back revision 1
+
+fact days_late "how many days past the day it was due back"
+fact borrower_reminders "how many reminders the borrower has had about this tool"
+fact days_since_nudge "how many full days since the borrower had the reminder about this tool"
+fact owner_reminders "how many reminders the owner has had about this tool"
+
+fact owner_has_it "whether the owner says the tool is back with them"
+
+rule who_has_it:
+  because "I'm not losing it, I'm lending it. Write it down."
+  when tool.lent tool due_back
+  then note.keep owner tool due_back
+  then date.ask borrower tool due_back
+
+rule both_know_the_date:
+  because "A date one person wrote is a hope. The borrower says yes to it, then it is a date."
+  when date.agreed tool due_back
+  then note.keep borrower tool due_back
+
+rule back_again:
+  because "What goes out has to come back in, on paper as well."
+  given "Only if the owner says the tool is back with them."
+  when tool.returned tool
+  then note.close owner tool
+  then note.close borrower tool
+  then reminder.stop borrower tool
+
+rule one_nudge:
+  because "People forget. Once is a reminder, twice is a bailiff."
+  given "Only if it's past the day it was due and the borrower hasn't had a reminder about it yet."
+  when tool.late tool
+  then reminder.send borrower tool
+
+rule go_and_get_it:
+  because "Two days to bring it back yourself. After that it's a knock on the door, and a person does that."
+  given "Only if it's past the day it was due, the borrower had a reminder at least two full days ago, and the owner hasn't been told yet."
+  when tool.late tool
+  then reminder.send owner tool
+
+rule say_so_and_we_mend_it:
+  because "Mending it together is half the point of lending."
+  when tool.broken tool
+  then mend.invite owner tool
+  then mend.invite borrower tool
+
+rule front_page:
+  when app.opened
+  then screen.button "I've lent something" tool.lent
+  then screen.button "Yes to that date" date.agreed
+  then screen.button "It's back" tool.returned
+  then screen.button "It's late" tool.late
+  then screen.button "It's broken" tool.broken
+  then screen.say "If you broke it, say so and we'll mend it."
+
+
+================================================================
+20   friends/projects/still-opens/r1.social.code
+================================================================
+
+project still-opens revision 1
+
+axiom openable "A repair is only finished when the next person can open it."
+axiom counting from say-it-back revision 1
+
+fact opened_before "whether somebody has already opened this thing to try to fix it"
+
+rule bring_it:
+  because "Broken is a good reason to come. You don't need another one."
+  when thing.brought thing
+  then bench.offer fixer thing
+
+rule who_was_in_here:
+  because "The last person knows where the odd screw went. No blame, only screws."
+  given "Only if somebody has already opened this thing."
+  when thing.brought thing
+  then note.ask bringer "What did the last one do in here? Tell us before we open it."
+
+rule leave_a_note:
+  because "The next person with a screwdriver might be you."
+  when thing.closed thing
+  then note.keep bringer thing
+
+rule front_page:
+  when app.opened
+  then screen.button "I've got a broken thing" thing.brought
+  then screen.button "It's closed again" thing.closed
+  then screen.say "Afternoons. If it can't be fixed we can still look inside."
+
+
+================================================================
+21   friends/projects/third-chair/r4.social.code
+================================================================
+
+project third-chair revision 4
+
+axiom chair "A witness says what they heard, not who was right."
+axiom counting from say-it-back revision 1
+
+rule fill_the_chairs:
+  @layer public
+  because "Nobody picks the witnesses, not by bringing friends in, and not by asking twice."
+  given "Keep three chairs filled. A chair is held by everyone called who has answered, and by everyone called who has not answered, passed or left and has been silent for less than 4 days. Call just enough people to fill the empty chairs, or everyone who can be called if there are too few, and call nobody once it has been open 10 days or more. The only people who can be called are members who have a vote here, joined before this dispute opened, are not a party, and were never called to this dispute. First, in one lot together, come those who heard an earlier dispute about this same rule, those never called to another dispute, and those last called 14 days ago or more. Then the rest, whoever was called longest ago first, ties by lot."
+  when dispute.stands dispute
+  then witness.call chosen dispute "Nobody picked you, it was drawn by rule. How do these words read to you? Say what you hear, not who is right. If you wrote the rule, say so first. You can pass, and four days without an answer counts as a pass."
+
+rule let_the_silent_go:
+  @layer public
+  because "Four days of silence is a pass, and nobody is chased for it. Leaving is not a pass."
+  given "Only those called who have not answered, passed or left and have been silent for 4 days or more."
+  when dispute.stands dispute
+  then witness.excuse silent dispute
+
+rule enough_heard:
+  @layer public
+  because "Three voices if we can, fewer if that is all there is. Whoever is called gets their full four days."
+  given "Only if three or more people have answered, or we are waiting for nobody and can call nobody. We wait for everyone called who has not answered, passed or left and has been silent for less than 4 days. We can call nobody once it has been open 10 days or more, or when there is no member left who has a vote here, joined before this dispute opened, is not a party, and was never called to this dispute."
+  when dispute.stands dispute
+  then hearing.close dispute
+
+rule now_a_better_sentence:
+  because "Witnesses settle nothing. The next job is a better sentence, and anyone can write it."
+  when hearing.close dispute
+  then wording.invite members dispute
+
+rule front_page:
+  when app.opened
+  then screen.say "If you're called, say how the words read to you. You can pass, and nobody will ask why. This page won't name you, but the signed record can show it to someone who digs."
+  then screen.say "This is for the words in our rules. If a person is hurt, ring them."
+
+
+================================================================
+22   friends/projects/turn-up/r4.social.code
+================================================================
+
+project turn-up revision 4
+
+axiom turning_up "Turning up is nine tenths of it."
+axiom no_story from soft-no revision 1
+axiom leaving from easy-out revision 1
+axiom counting from say-it-back revision 1
+axiom witnesses from third-chair revision 2
+
+fact shoves_on "whether this person has switched shoves on for themselves"
+fact shoves_had "how many shoves this person has already had for this session"
+fact is_out "whether this person has dropped out of this session"
+fact days_quiet "how many days this person has been quiet, counted the way they picked for themselves, either since the last day they said they were in, or since the last day they did anything in any project other than dropping out, and leaving out days when they stopped the clock"
+fact days_chosen "how many days of quiet this person chose before anyone is told"
+fact named_someone "whether this person has named someone to be told"
+fact already_told "whether the named person has already been told about this quiet spell"
+fact has_left "whether this person has left this project for good"
+
+rule say_you_are_in:
+  @layer public
+  because "Nobody should open up at six to an empty gym."
+  when going.said
+  then plan.in company
+
+rule shove:
+  @layer public
+  because "Nobody says yes to a shove on the morning they need one. So you said yes beforehand."
+  given "Only if they've switched shoves on, they haven't dropped out, and they've had fewer than two shoves for this session."
+  when session.near session
+  then shove.send goer "You said you'd be here. Bag, shoes, I'll see you there."
+
+rule name_someone:
+  @layer public
+  because "Pick one person, or say nobody out loud. If you pick someone, tell them yourself, and pick what counts as quiet for you."
+  when member.arriving
+  then person.ask arriver
+
+rule porch_light:
+  because "One person, picked by you, told once. Dropping out never counts as being about, so no machine has to keep a no."
+  given "Only if they named someone, they haven't left for good, they've been quiet for at least the number of days they chose, and the named person hasn't been told about it yet."
+  when member.quiet
+  then knock.ask named
+
+rule front_page:
+  when app.opened
+  then screen.button "I'm in" going.said
+  then screen.button "Stop my clock for two weeks" clock.stopped
+  then screen.say "Two shoves at most, then it's quiet. None at all unless you switched them on."
+
+rule stop_my_clock:
+  because "Nights, a holiday, whatever. You don't have to say which."
+  when clock.stopped
+  then clock.hold stopper 14
+
+
+================================================================
+23   friends/projects/whos-carrying/r3.social.code
+================================================================
+
+project whos-carrying revision 3
+
+axiom sharing "If the same three people always do it, it isn't sharing."
+axiom leaving from easy-out revision 2
+axiom deciding from say-it-back revision 1
+
+fact people_left "how many people in this project have not been asked about this job yet"
+fact lets_it_answer "whether the person being asked has switched on letting their own machine answer for them"
+fact jobs_done "how many jobs the person being asked has told their own machine about in the last four weeks"
+fact plenty "how many jobs in four weeks that person said is plenty for them"
+
+means next next
+
+rule go_round:
+  @layer public
+  because "Asking one more person is cheaper than leaning on the usual one."
+  when turn.needed job
+  then turn.offer asked job
+
+rule not_me_this_time:
+  @layer public
+  because "Tired people shouldn't have to make a case for it. Next is one person, named each time, who hasn't been asked yet. Never the whole room."
+  given "Only while there is still at least one person who hasn't been asked."
+  when turn.passed job
+  then note.send asker "Not me this time."
+  then turn.offer next job
+
+rule let_my_machine_say_it:
+  because "The one who's done plenty is the worst at saying so. It sounds the same as her pressing it, and it never says why."
+  given "Only if the person being asked switched this on, and the jobs they've done in the last four weeks are at least as many as they said is plenty."
+  when turn.weighed job
+  then turn.passed job
+
+rule nobody_this_time:
+  because "If nobody can, the job is too big. That's nobody's fault."
+  given "Only if there is nobody left who hasn't been asked."
+  when turn.passed job
+  then note.send asker "Nobody this time. Make it smaller or let it go."
+
+rule it_counts:
+  because "Chasing, explaining and fixing the wording are work, same as cooking."
+  when work.done job
+  then note.keep doer job
+
+rule asking_is_work_too:
+  because "Some of us are asleep at ten in the morning. Two questions a day, and not before noon."
+  when person.asked
+  then ask.quiet 21 12
+  then ask.most 2
+  then ask.again 3
+  then ask.skips 2
+
+rule front_page:
+  when app.opened
+  then screen.button "Something needs doing" turn.needed
+  then screen.button "Not me this time" turn.passed
+  then screen.button "I did a job, even a dull one" work.done
+  then screen.say "Chasing people and explaining things is work too. Your count is yours, nobody else sees it."
+
+
+================================================================
+24   photos/README.md
 ================================================================
 
 # Notebook index
@@ -965,7 +1775,7 @@ Original label `10_vision_steps of faith not leaps of faith - execute private.le
 
 
 ================================================================
-11   example/projects/fair-count/r1.social.code
+25   example/projects/fair-count/r1.social.code
 ================================================================
 
 # Fair Count. Whose yes counts, and for how much?
@@ -984,7 +1794,7 @@ rule count_acceptance:
 
 
 ================================================================
-12   example/projects/offer-a-repair/r1.social.code
+26   example/projects/offer-a-repair/r1.social.code
 ================================================================
 
 # A machine I built. It answers for me, to me, while I am away.
@@ -1007,7 +1817,7 @@ rule only_me:
 
 
 ================================================================
-13   example/projects/plain-words/r1.social.code
+27   example/projects/plain-words/r1.social.code
 ================================================================
 
 # Plain Words. Does the axiom still say the same thing in your language?
@@ -1024,7 +1834,7 @@ rule ask_about_wording:
 
 
 ================================================================
-14   example/projects/quick-fix/r1.social.code
+28   example/projects/quick-fix/r1.social.code
 ================================================================
 
 # Quick Fix left Shared Tools. Here the owner answers and the work starts.
@@ -1043,7 +1853,7 @@ rule fix_or_replace:
 
 
 ================================================================
-15   example/projects/right-of-reply/r1.social.code
+29   example/projects/right-of-reply/r1.social.code
 ================================================================
 
 # Right of Reply. What does a fair chance to answer look like?
@@ -1065,7 +1875,7 @@ rule passing_is_fine:
 
 
 ================================================================
-16   example/projects/right-of-reply/r2.social.code
+30   example/projects/right-of-reply/r2.social.code
 ================================================================
 
 # Revision 2 takes its way of meeting from Who Meets.
@@ -1087,7 +1897,7 @@ rule passing_is_fine:
 
 
 ================================================================
-17   example/projects/right-of-reply/r3.social.code
+31   example/projects/right-of-reply/r3.social.code
 ================================================================
 
 # Revision 3 answers a borrower who was offered a turn they could not read.
@@ -1111,7 +1921,7 @@ rule passing_is_fine:
 
 
 ================================================================
-18   example/projects/right-of-reply/r4.social.code
+32   example/projects/right-of-reply/r4.social.code
 ================================================================
 
 # Revision 4 keeps the reading and takes the new way of meeting.
@@ -1135,7 +1945,7 @@ rule passing_is_fine:
 
 
 ================================================================
-19   example/projects/shared-tools/r1.social.code
+33   example/projects/shared-tools/r1.social.code
 ================================================================
 
 # Shared Tools. Borrowing, breaking and mending things we own together.
@@ -1152,7 +1962,7 @@ rule fix_or_replace:
 
 
 ================================================================
-20   example/projects/shared-tools/r2.social.code
+34   example/projects/shared-tools/r2.social.code
 ================================================================
 
 # Revision 2 settles who is affected when a tool breaks.
@@ -1171,7 +1981,7 @@ rule fix_or_replace:
 
 
 ================================================================
-21   example/projects/shared-tools/r3.social.code
+35   example/projects/shared-tools/r3.social.code
 ================================================================
 
 # Revision 3 takes the new reading of the reply axiom.
@@ -1190,7 +2000,7 @@ rule fix_or_replace:
 
 
 ================================================================
-22   example/projects/shipping-terms/r1.social.code
+36   example/projects/shipping-terms/r1.social.code
 ================================================================
 
 # Shipping Terms. Draft agreements between companies that move goods.
@@ -1211,7 +2021,7 @@ rule offer_turn:
 
 
 ================================================================
-23   example/projects/strangers-first/r1.social.code
+37   example/projects/strangers-first/r1.social.code
 ================================================================
 
 # Working this out alone.
@@ -1226,7 +2036,7 @@ rule only_me:
 
 
 ================================================================
-24   example/projects/strangers-first/r2.social.code
+38   example/projects/strangers-first/r2.social.code
 ================================================================
 
 # First try. Anyone outside the room is a stranger.
@@ -1243,7 +2053,7 @@ rule only_me:
 
 
 ================================================================
-25   example/projects/strangers-first/r3.social.code
+39   example/projects/strangers-first/r3.social.code
 ================================================================
 
 # Better. A stranger shares no project with anyone in the room.
@@ -1260,7 +2070,7 @@ rule only_me:
 
 
 ================================================================
-26   example/projects/who-meets/r1.social.code
+40   example/projects/who-meets/r1.social.code
 ================================================================
 
 # Who Meets. Who gets brought together when a rule is in dispute?
@@ -1277,7 +2087,7 @@ rule convene:
 
 
 ================================================================
-27   example/projects/who-meets/r2.social.code
+41   example/projects/who-meets/r2.social.code
 ================================================================
 
 # Revision 2 brings in the person who objected, and someone new.
@@ -1300,7 +2110,7 @@ rule convene:
 
 
 ================================================================
-28   example/public/README.md
+42   example/public/README.md
 ================================================================
 
 # What the agents changed, in public
@@ -1327,7 +2137,7 @@ the social.code in `example/projects`, and an agent writes the code again. All o
 
 
 ================================================================
-29   example/network.json
+43   example/network.json
 ================================================================
 
 {
@@ -1398,7 +2208,7 @@ the social.code in `example/projects`, and an agent writes the code again. All o
 
 
 ================================================================
-30   example/projects/fair-count/project.json
+44   example/projects/fair-count/project.json
 ================================================================
 
 {
@@ -1427,7 +2237,7 @@ the social.code in `example/projects`, and an agent writes the code again. All o
 
 
 ================================================================
-31   example/projects/offer-a-repair/project.json
+45   example/projects/offer-a-repair/project.json
 ================================================================
 
 {
@@ -1462,7 +2272,7 @@ the social.code in `example/projects`, and an agent writes the code again. All o
 
 
 ================================================================
-32   example/projects/plain-words/project.json
+46   example/projects/plain-words/project.json
 ================================================================
 
 {
@@ -1491,7 +2301,7 @@ the social.code in `example/projects`, and an agent writes the code again. All o
 
 
 ================================================================
-33   example/projects/quick-fix/project.json
+47   example/projects/quick-fix/project.json
 ================================================================
 
 {
@@ -1520,7 +2330,7 @@ the social.code in `example/projects`, and an agent writes the code again. All o
 
 
 ================================================================
-34   example/projects/right-of-reply/project.json
+48   example/projects/right-of-reply/project.json
 ================================================================
 
 {
@@ -1567,7 +2377,7 @@ the social.code in `example/projects`, and an agent writes the code again. All o
 
 
 ================================================================
-35   example/projects/shared-tools/project.json
+49   example/projects/shared-tools/project.json
 ================================================================
 
 {
@@ -1630,7 +2440,7 @@ the social.code in `example/projects`, and an agent writes the code again. All o
 
 
 ================================================================
-36   example/projects/shipping-terms/project.json
+50   example/projects/shipping-terms/project.json
 ================================================================
 
 {
@@ -1668,7 +2478,7 @@ the social.code in `example/projects`, and an agent writes the code again. All o
 
 
 ================================================================
-37   example/projects/strangers-first/project.json
+51   example/projects/strangers-first/project.json
 ================================================================
 
 {
@@ -1699,7 +2509,7 @@ the social.code in `example/projects`, and an agent writes the code again. All o
 
 
 ================================================================
-38   example/projects/who-meets/project.json
+52   example/projects/who-meets/project.json
 ================================================================
 
 {
@@ -1739,7 +2549,7 @@ the social.code in `example/projects`, and an agent writes the code again. All o
 
 
 ================================================================
-39   example/people.json
+53   example/people.json
 ================================================================
 
 {
@@ -1760,7 +2570,7 @@ the social.code in `example/projects`, and an agent writes the code again. All o
 
 
 ================================================================
-40   example/social_code.py
+54   example/social_code.py
 ================================================================
 
 """Read social.code. Python 3.10+, standard library only.
@@ -1918,7 +2728,7 @@ def _call(text, number):
 
 
 ================================================================
-41   example/agents.py
+55   example/agents.py
 ================================================================
 
 """Agents write each project's code from its social.code, in public.
@@ -2058,7 +2868,7 @@ def changed_lines(old, new):
 
 
 ================================================================
-42   example/network.py
+56   example/network.py
 ================================================================
 
 """Projects that stand on each other, and the people in them. Python 3.10+.
@@ -2315,7 +3125,7 @@ def rates(seen):
 
 
 ================================================================
-43   example/story.py
+57   example/story.py
 ================================================================
 
 """Tell the story of one change crossing the network.
@@ -2527,7 +3337,7 @@ if __name__ == "__main__":
 
 
 ================================================================
-44   example/test_network.py
+58   example/test_network.py
 ================================================================
 
 import contextlib
@@ -2852,7 +3662,7 @@ if __name__ == "__main__":
 
 
 ================================================================
-45   sources/README.md
+59   sources/README.md
 ================================================================
 
 # Earlier project material
@@ -2888,7 +3698,7 @@ The rule grammar in [social-code-v0.md](social-code-v0.md) is still in use. The 
 
 
 ================================================================
-46   sources/handover.md
+60   sources/handover.md
 ================================================================
 
 Key for notes:
@@ -2912,7 +3722,7 @@ The entire "game"(from the perspective of marketing) automatically built in the 
 
 
 ================================================================
-47   sources/axioms.md
+61   sources/axioms.md
 ================================================================
 
 # AXIOMS
@@ -3009,7 +3819,7 @@ The WorthyWinners notes explore how time spent in the system can build focus. Tr
 
 
 ================================================================
-48   sources/stack.md
+62   sources/stack.md
 ================================================================
 
 ---
@@ -3039,7 +3849,7 @@ Speed of iteration and a zero-dependency test suite the cheap models can run. Th
 
 
 ================================================================
-49   sources/social-code-v0.md
+63   sources/social-code-v0.md
 ================================================================
 
 ---
@@ -3166,7 +3976,7 @@ The library of examples grows in task D-308; the status simulation's rules in D-
 
 
 ================================================================
-50   sources/ledgers.md
+64   sources/ledgers.md
 ================================================================
 
 ---
@@ -3250,7 +4060,7 @@ Your private ledger can always be exported as one markdown file (`private.ledger
 
 
 ================================================================
-51   sources/scales.md
+65   sources/scales.md
 ================================================================
 
 ---
@@ -3284,7 +4094,7 @@ Every person pays for their own leg by dialling in, or the room is asynchronous.
 
 
 ================================================================
-52   sources/steps.md
+66   sources/steps.md
 ================================================================
 
 ---
@@ -3334,7 +4144,7 @@ Task T-128 (player journey) counts landings, resets on a miss, and runs code car
 
 
 ================================================================
-53   sources/guardrails.md
+67   sources/guardrails.md
 ================================================================
 
 ---
@@ -3385,7 +4195,7 @@ Communities can add their own guardrails as social code at `@layer public` under
 
 
 ================================================================
-54   sources/call.md
+68   sources/call.md
 ================================================================
 
 ---
@@ -3437,7 +4247,7 @@ Only for things the caller asked for: a reminder from `WE.remind`, a promise che
 
 
 ================================================================
-55   sources/examples.md
+69   sources/examples.md
 ================================================================
 
 ---

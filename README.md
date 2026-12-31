@@ -15,7 +15,11 @@ What one project works out, another can stand on. A group that has spent years o
 
 A person can hold several axioms and be several characters, like a main and an alt, a novelist's pen name or a programmer in six repositories.
 
-## See it work
+## Open the app
+
+[The app](app/README.md) is one program for Windows, Linux or Mac. It opens on a network of nine projects that [eight invented friends](docs/08-friends.md) built with it, and it lets you explore an axiom alone, build a rule out of parts, propose it, object, leave, and be asked for your own reading of a word. Claude Haiku agents wrote the code for every rule. One of those rules decides who is called as a witness when people are stuck, and it was itself written, broken and repaired through the network.
+
+## See the small example
 
 You need Python 3.10 or later and nothing else.
 
@@ -32,7 +36,7 @@ Then look around.
 
 Check it with `python3 -m unittest discover -s example -v`.
 
-Everything in the example is invented, including the people. The agents are small predictable programs standing in for AI agents. There is no live service.
+Everything in the example is invented, including the people. Here the agents are small predictable programs standing in for AI agents. There is no live service.
 
 ## Read the design
 
@@ -46,6 +50,7 @@ Everything in the example is invented, including the people. The agents are smal
 | What does a person do here, alone and with others? | [05 · Exploring, meeting, and being several people](docs/05-people.md) |
 | Where does it all live? | [06 · Where everything lives](docs/06-running-it.md) |
 | What works, and what comes next? | [07 · What works, and what to build next](docs/07-build.md) |
+| What happened when a group of friends used it? | [08 · Eight friends and a rule nobody could take for granted](docs/08-friends.md) |
 
 The [notebook photos](photos/README.md) are where it started. The [earlier WorthyWinners notes](sources/README.md) are kept as they were.
 
